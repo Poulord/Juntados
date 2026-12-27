@@ -22,7 +22,6 @@
   stroke: #17130f;
   stroke-width: 6;
   stroke-linejoin: round;
-  filter: brightness(0.72);
 }
 .si-libre {
   cursor: pointer;
@@ -32,11 +31,11 @@
   opacity: 0.55;
 }
 .si-luz path:first-child {
-  filter: brightness(1.45) drop-shadow(0 0 22px #fff);
   stroke: #fff;
+  stroke-width: 12;
 }
 .si-luz .si-dibujo {
-  fill: #fff;
+  fill: #17130f;
   opacity: 1;
 }
 .si-tecla:focus-visible path:first-child {
@@ -89,5 +88,13 @@
   .si-centro .mz-boton {
     font-size: 15px;
     padding: 6px 10px 9px;
+  }
+}
+
+/* En el móvil manda el nombre: el intento se ve en la barra al jugar. */
+@media (max-width: 600px) {
+  .mz-simon .mz-asientos .mz-muneco,
+  .mz-simon .mz-asientos small {
+    display: none;
   }
 }

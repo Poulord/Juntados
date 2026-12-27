@@ -5,6 +5,7 @@ import { TARJETAS } from "./tarjetas.js";
 export const NIVELES = ["suave", "normal", "fiesta", "picante", "hot"];
 export const TEMAS = ["c", "x", "m"];
 const ADULTO = 3;
+const MINUTO = 60000;
 function prepara(s) {
   const nivel = Math.min(...s.orden.map((id) => s.limites[id].nivel));
   s.nivel = NIVELES[nivel];
@@ -76,12 +77,14 @@ export default motor({
       assert(["verdad", "reto"].includes(tipo), "¿Verdad o reto?");
       s.carta = { tipo, texto: roba(s, tipo), n: (s.carta?.n || 0) + 1 };
       s.phase = "carta";
+      s.desde = Date.now();
       s.last = { type: "elige", player: id, tipo };
     },
     // Cambiar o pasar no cuesta nada ni pide explicaciones.
     cambia(s, _a, id) {
       assert(s.phase === "carta" && s.turn === id, "No es tu tarjeta.");
       s.carta = { ...s.carta, texto: roba(s, s.carta.tipo), n: s.carta.n + 1 };
+      s.desde = Date.now();
       s.last = { type: "cambia", player: id };
     },
     hecho(s, _a, id) {
@@ -126,11 +129,14 @@ export default motor({
     return s.turn === id ? { type: "paso" } : null;
   },
   proyectar(s, id) {
-    const { limites, mazos, vetos, ...resto } = s;
+    const { limites, mazos, vetos, desde, ...resto } = s;
     return {
       ...resto,
       listos: s.orden.filter((p) => limites[p]),
       mio: limites[id] || null,
+      // Solo orienta: al llegar a cero no pasa nada.
+      quedan:
+        s.phase === "carta" ? Math.max(0, desde + MINUTO - Date.now()) : null,
     };
   },
 });

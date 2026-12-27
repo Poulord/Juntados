@@ -78,10 +78,10 @@
   gap: 7%;
 }
 .mz .ve-naipe {
-  width: 36%;
-  max-width: 200px;
+  width: 27%;
+  max-width: 190px;
   aspect-ratio: 0.74;
-  min-height: 150px;
+  min-height: 120px;
   border: 6px solid #17130f;
   border-radius: 20px;
   background: #2e7dd1;
@@ -243,6 +243,18 @@
   color: #17130f;
   text-decoration: none;
 }
+/* La edad y el «hasta aquí» no se pierden de vista. */
+.ve-sella {
+  position: sticky;
+  z-index: 2;
+  bottom: -22px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0 16px;
+}
 .ve-espera span {
   display: grid;
   justify-items: center;
@@ -282,14 +294,14 @@
   .mz .ve-niveles {
     width: 100%;
     grid-template-columns: 1fr;
-    gap: 9px;
+    gap: 7px;
   }
   .mz .ve-niveles button {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 1px 12px;
-    min-height: 62px;
-    padding: 7px 12px;
+    min-height: 54px;
+    padding: 4px 12px;
     text-align: left;
     border-width: 4px;
     box-shadow: 0 4px 0 #17130f;
@@ -306,6 +318,9 @@
   }
   .ve-niveles b {
     font-size: 20px;
+  }
+  .ve-sella {
+    background: #8e2f5c;
   }
   .ve-niveles small {
     font-size: 12.5px;
@@ -334,7 +349,8 @@
     padding: 6px 14px 9px;
   }
   .mz .ve-naipe {
-    font-size: 26px;
+    border-width: 4px;
+    font-size: 20px;
   }
   .ve-pie {
     font-size: 13px;

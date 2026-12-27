@@ -64,6 +64,16 @@ function acaba(s, motivo) {
     );
     return;
   }
+  // Tras un desempate, la marca que se enseña es la de antes más la nueva.
+  s.final = Object.fromEntries(
+    Object.entries(s.previas || s.marcas).map(([p, m]) => [
+      p,
+      {
+        marca: Math.max(0, ...m),
+        extra: s.previas && s.orden.includes(p) ? mejor(s, p) : null,
+      },
+    ]),
+  );
   s.ganadores = empatados;
   s.phase = "finished";
 }
@@ -87,6 +97,7 @@ export default motor({
       assert(s.phase === "listo", "Ya está en marcha.");
       assert(s.turn === id, `Le toca a ${nombre(s, s.turn)}.`);
       s.serie = [];
+      s.tanda = (s.tanda || 0) + 1;
       ensena(s);
       s.last = { type: "empieza", player: id };
     },

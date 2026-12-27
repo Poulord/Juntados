@@ -1360,10 +1360,13 @@
     line-height: 18px;
   }
   .ct .ct-player strong {
+    position: static;
+    font-size: 19px;
     grid-column: 2;
     grid-row: 2;
     justify-self: end;
   }
+  .ct-player strong::after,
   .ct-player strong small {
     display: none;
   }

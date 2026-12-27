@@ -111,9 +111,9 @@
 }
 .pa-estallido {
   position: absolute;
-  top: -75%;
-  left: -75%;
-  width: 250%;
+  top: -45%;
+  left: -45%;
+  width: 190%;
   animation: pa-bum 0.5s cubic-bezier(0.2, 1.7, 0.5, 1);
 }
 .pa-boom .pa-patata {
@@ -175,6 +175,18 @@
 }
 .mz .pa-pregunta button:disabled {
   filter: grayscale(0.7);
+}
+.mz .pa-pregunta button.pa-paso:last-child {
+  min-height: 40px;
+  margin-top: 6px;
+  padding: 2px 12px;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pa-boom .pa-patata {
+  filter: brightness(0.45);
 }
 @media (max-width: 600px) {
   .pa-hueco {

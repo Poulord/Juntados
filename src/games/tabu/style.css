@@ -244,3 +244,33 @@
     font-size: 25px;
   }
 }
+
+/* El loro del equipo charla al lado de la carta cuando hay sitio. */
+.tb-escena {
+  position: relative;
+}
+.tb-habla {
+  display: none;
+}
+@media (min-width: 900px) and (min-height: 620px) {
+  .tb-carta {
+    max-width: 520px;
+  }
+  .tb-habla {
+    display: block;
+    position: absolute;
+    left: calc(50% - 510px);
+    bottom: 12%;
+    width: 200px;
+    transform-origin: 50% 100%;
+    animation: tb-charla 0.5s infinite alternate ease-in-out;
+  }
+}
+@keyframes tb-charla {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(5deg) translateY(-6px);
+  }
+}

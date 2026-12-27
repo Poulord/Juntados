@@ -5,6 +5,7 @@ import Mesa, {
   Reloj,
   colorDe,
   nombreDe,
+  useCuenta,
 } from "../mesa/Mesa.jsx";
 import "./style.css";
 
@@ -127,26 +128,28 @@ function Limites({ s, id, act }) {
           </button>
         ))}
       </div>
-      {mayor && (
+      <div className="ve-sella">
+        {mayor && (
+          <button
+            className="ve-tema ve-edad"
+            aria-pressed={adulto}
+            onClick={() => setAdulto(!adulto)}
+          >
+            Tengo 18 años o más
+          </button>
+        )}
         <button
-          className="ve-tema ve-edad"
-          aria-pressed={adulto}
-          onClick={() => setAdulto(!adulto)}
+          className="mz-boton"
+          disabled={!nivel || (mayor && !adulto)}
+          onClick={() => act({ type: "limite", nivel, vetos, adulto })}
         >
-          Tengo 18 años o más
+          {!nivel
+            ? "Elige un nivel"
+            : mayor && !adulto
+              ? "Confirma tu edad"
+              : "Hasta aquí llego"}
         </button>
-      )}
-      <button
-        className="mz-boton"
-        disabled={!nivel || (mayor && !adulto)}
-        onClick={() => act({ type: "limite", nivel, vetos, adulto })}
-      >
-        {!nivel
-          ? "Elige un nivel"
-          : mayor && !adulto
-            ? "Confirma tu edad"
-            : "Hasta aquí llego"}
-      </button>
+      </div>
     </div>
   );
 }
@@ -179,7 +182,7 @@ export default function Verdad({ room, act }) {
     nivel = s.nivel && NIVEL[s.nivel],
     giro = useRef(0),
     [listo, setListo] = useState(true),
-    [ms, setMs] = useState(null);
+    ms = useCuenta(s.quedan, s.seq);
   const angulo = (p) =>
     (360 * (s.orden.indexOf(p) - s.orden.indexOf(id))) / n + 180;
   // La botella da vueltas de verdad: siempre hacia delante y para en quien toca.
@@ -194,16 +197,6 @@ export default function Verdad({ room, act }) {
     const t = setTimeout(() => setListo(true), 1700);
     return () => clearTimeout(t);
   }, [s.turno, s.turn]);
-  useEffect(() => {
-    if (s.phase !== "carta") return setMs(null);
-    const fin = performance.now() + 60000;
-    setMs(60000);
-    const t = setInterval(
-      () => setMs(Math.max(0, fin - performance.now())),
-      250,
-    );
-    return () => clearInterval(t);
-  }, [s.carta?.texto]);
   return (
     <Mesa
       room={room}
@@ -259,7 +252,7 @@ export default function Verdad({ room, act }) {
           ganadores: [],
           orden: s.orden.map((p) => ({
             id: p,
-            texto: `${s.hechas[p].verdad} verdades, ${s.hechas[p].reto} retos`,
+            texto: `${s.hechas[p].verdad} ${s.hechas[p].verdad === 1 ? "verdad" : "verdades"}, ${s.hechas[p].reto} ${s.hechas[p].reto === 1 ? "reto" : "retos"}`,
           })),
         }
       }

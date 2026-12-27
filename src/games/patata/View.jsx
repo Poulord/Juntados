@@ -136,7 +136,7 @@ export default function PatataCaliente({ room, act }) {
     // La patata queda un poco hacia el centro, delante de quien la tiene.
     lugar =
       quien && s.phase !== "listo"
-        ? [px + (50 - px) * 0.36, py + (47 - py) * 0.36]
+        ? [px + (50 - px) * 0.52, py + (47 - py) * 0.52]
         : [50, 47];
   return (
     <Mesa
@@ -197,13 +197,15 @@ export default function PatataCaliente({ room, act }) {
                 : s.vidas[b] - s.vidas[a] ||
                   s.caidos.indexOf(a) - s.caidos.indexOf(b),
             )
-            .slice(0, 6)
+            .filter((p, i) => i < 5 || p === id)
             .map((p) => ({
               id: p,
               texto:
                 s.modo === "rondas"
-                  ? `${s.vidas[p]} explosiones`
-                  : `${s.vidas[p]} vidas`,
+                  ? `${s.vidas[p]} ${s.vidas[p] === 1 ? "explosión" : "explosiones"}`
+                  : s.vidas[p]
+                    ? `${s.vidas[p]} ${s.vidas[p] === 1 ? "vida" : "vidas"}`
+                    : "fuera",
             })),
         }
       }
@@ -270,6 +272,18 @@ export default function PatataCaliente({ room, act }) {
                   </button>
                 ))}
               </div>
+              {mia && (
+                <button
+                  type="button"
+                  className="pa-paso"
+                  disabled={frena}
+                  onClick={() =>
+                    act({ type: "responde", n: s.pregunta.n, opcion: null })
+                  }
+                >
+                  No la sé, otra
+                </button>
+              )}
             </div>
           )
         )

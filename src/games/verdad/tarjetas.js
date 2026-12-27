@@ -42,7 +42,7 @@ Di tu nombre al revés.
 Salta a la pata coja contando hasta diez.
 Presenta el tiempo como en la tele: hoy llueven caramelos.
 Pon cara de haber chupado un limón.
-Inventa un saludo secreto con quien tengas al lado. [c]
+Inventa un saludo secreto con alguien que se apunte. [c]
 Habla cantando hasta tu próximo turno.
 Haz de robot que se queda sin batería.
 Di un trabalenguas tres veces seguidas.
@@ -67,7 +67,7 @@ Haz el aplauso más silencioso del mundo.
 ¿Qué costumbre de tu familia creías que era normal y no lo era?
 ¿En qué eres mejor que todos los de esta mesa?
 ¿Cuál ha sido tu peor corte de pelo?
-¿Qué consejo te dieron y no seguiste, y ojalá?
+¿Qué consejo te dieron que ojalá hubieras seguido?
 ¿De qué has cambiado de opinión hace poco?
 ¿Cuál fue la última búsqueda que hiciste en internet? [m]
 ¿Qué aplicación borrarías si tuvieras fuerza de voluntad? [m]
@@ -132,7 +132,7 @@ Haz una coreografía de tres pasos y que la mesa la repita.
 Pídele perdón a una silla, con sentimiento.
 Haz una foto de grupo en la que nadie salga normal. [m]
 Deja que la mesa te ponga un nombre artístico y úsalo toda la partida.
-Choca las manos con todos en menos de diez segundos. [c]
+Choca las manos en menos de diez segundos con quien quiera. [c]
 `),
   },
   picante: {
@@ -143,10 +143,10 @@ Choca las manos con todos en menos de diez segundos. [c]
 ¿Con qué personaje de ficción tendrías una cita?
 ¿Has tonteado alguna vez por puro aburrimiento?
 ¿Qué detalle te conquista sin remedio?
-¿Y cuál te quita las ganas al momento?
+¿Qué detalle te quita las ganas al momento?
 ¿Cómo fue tu primer beso? [x]
 ¿Te has inventado un plan para coincidir con alguien?
-¿Cuánto has llegado a mirar hacia atrás en el perfil de alguien? [m]
+¿Hasta qué año has bajado en el perfil de alguien? [m]
 ¿Qué prefieres: que te miren o que te escriban?
 ¿Has vuelto alguna vez con alguien jurando que no? [x]
 ¿Cuál sería tu cita perfecta con veinte euros?
@@ -207,8 +207,8 @@ Di tres cosas que te atraen de alguien de la mesa.
 Quítate un accesorio como si fuera una escena de película.
 Da un masaje en los hombros de un minuto a quien lo acepte. [c]
 Lee la etiqueta de una botella con tu voz más sugerente.
-Acércate a un palmo de alguien que acepte y aguantad diez segundos sin tocaros.
-Manda a tu pareja un mensaje que le saque los colores, si tienes y quieres. [m]
+Acércate a un palmo de alguien que acepte y aguantad diez segundos sin tocaros. [c]
+Lee en voz alta el mensaje más atrevido que te atrevas a inventar.
 Propón un plan para dos sin decir para qué es.
 Da un beso donde elija quien lo reciba. Puede elegir la mano. [c]
 Cuenta una escena de película que te subiera la temperatura.
@@ -216,7 +216,7 @@ Recorre con un dedo el brazo de quien acepte, muy despacio. [c]
 Haz una pregunta atrevida a quien quieras. Puede no contestar.
 Escribe tres deseos en un papel y dáselo a quien tú quieras.
 Elegid pareja y miraos veinte segundos. Quien se ría, dice un piropo.
-Pon nombre a tu perfume si lo vendieran solo de noche.
+Pon nombre a un cóctel que te describa de noche.
 `),
   },
 };

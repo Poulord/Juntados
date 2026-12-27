@@ -4,10 +4,38 @@ import { tono } from "../mesa/sonido.js";
 import "./style.css";
 
 const TECLAS = [
-  { nombre: "verde, estrella", color: "#2FA36B", hz: 392, x: 142, y: 142 },
-  { nombre: "rojo, corazón", color: "#EE4B2B", hz: 330, x: 358, y: 142 },
-  { nombre: "azul, luna", color: "#2E7DD1", hz: 262, x: 142, y: 358 },
-  { nombre: "amarillo, sol", color: "#FFC629", hz: 196, x: 358, y: 358 },
+  {
+    nombre: "verde, estrella",
+    color: "#1F7A4E",
+    luz: "#8BF5B8",
+    hz: 392,
+    x: 132,
+    y: 132,
+  },
+  {
+    nombre: "rojo, corazón",
+    color: "#B53419",
+    luz: "#FF9A80",
+    hz: 330,
+    x: 368,
+    y: 132,
+  },
+  {
+    nombre: "azul, luna",
+    color: "#1F5C9E",
+    luz: "#9BD0FF",
+    hz: 262,
+    x: 132,
+    y: 368,
+  },
+  {
+    nombre: "amarillo, sol",
+    color: "#C4930F",
+    luz: "#FFF0A6",
+    hz: 196,
+    x: 368,
+    y: 368,
+  },
 ];
 const DIBUJOS = [
   "M0-36L10-12L36-11L16 6L23 32L0 17L-23 32L-16 6L-36-11L-10-12Z",
@@ -26,7 +54,10 @@ export default function Simon({ room, act }) {
     id = room.me,
     mio = s.turn === id,
     [luz, setLuz] = useState(null),
-    [lista, setLista] = useState([]),
+    // Al recargar a media ronda se sigue por donde ibas.
+    [lista, setLista] = useState(() =>
+      s.phase === "repite" ? s.serie.slice(0, s.pulsadas) : [],
+    ),
     envio = useRef({}),
     vista = useRef(""),
     apaga = useRef(0),
@@ -40,7 +71,13 @@ export default function Simon({ room, act }) {
     apaga.current = setTimeout(() => setLuz(null), dura * 0.8);
   }
   // La demostración: la ven y la oyen todos a la vez.
-  const ronda = s.serie.length + "·" + s.turn + "·" + s.marcas[s.turn].length;
+  const ronda = s.serie.length + "·" + s.tanda;
+  // Entre turnos y partidas no puede quedar nada pulsado de antes.
+  useEffect(() => {
+    if (["mira", "repite"].includes(s.phase)) return;
+    vista.current = "";
+    setLista([]);
+  }, [s.phase]);
   useEffect(() => {
     if (s.phase !== "mira" || vista.current === ronda) return;
     vista.current = ronda;
@@ -77,7 +114,14 @@ export default function Simon({ room, act }) {
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   });
-  const mejor = (p) => Math.max(0, ...s.marcas[p]);
+  const mejor = (p) => Math.max(0, ...s.marcas[p]),
+    marcado = (p) => {
+      const { marca, extra } = s.final[p];
+      return (
+        `${marca} ${marca === 1 ? "color" : "colores"}` +
+        (extra == null ? "" : ` y ${extra} en el desempate`)
+      );
+    };
   return (
     <Mesa
       room={room}
@@ -111,7 +155,7 @@ export default function Simon({ room, act }) {
           ? s.orden.includes(p.id)
             ? "desempata"
             : ""
-          : `intento ${Math.min(s.intentos, s.marcas[p.id].length + (s.turn === p.id ? 1 : 0))} de ${s.intentos}`,
+          : `${Math.min(s.intentos, s.marcas[p.id].length + (s.turn === p.id ? 1 : 0))} de ${s.intentos}`,
       }))}
       avisar={(n) => {
         const e = n.last;
@@ -130,7 +174,7 @@ export default function Simon({ room, act }) {
         fin && {
           titulo:
             s.players.length === 1
-              ? `Tu marca: ${mejor(id)}`
+              ? `Tu marca: ${s.final[id].marca}`
               : s.ganadores.length > 1
                 ? "¡Memoria compartida!"
                 : s.ganadores[0] === id
@@ -141,9 +185,10 @@ export default function Simon({ room, act }) {
             .sort(
               (a, b) =>
                 s.ganadores.includes(b.id) - s.ganadores.includes(a.id) ||
-                mejor(b.id) - mejor(a.id),
+                s.final[b.id].marca - s.final[a.id].marca ||
+                (s.final[b.id].extra ?? -1) - (s.final[a.id].extra ?? -1),
             )
-            .map((p) => ({ id: p.id, texto: `${mejor(p.id)} colores` })),
+            .map((p) => ({ id: p.id, texto: marcado(p.id) })),
         }
       }
       ayuda={
@@ -195,11 +240,11 @@ export default function Simon({ room, act }) {
                 }
               }}
             >
-              <path d={PETALOS[i]} fill={t.color} />
+              <path d={PETALOS[i]} fill={luz === i ? t.luz : t.color} />
               <path
                 d={DIBUJOS[i]}
                 className="si-dibujo"
-                transform={`translate(${t.x - (i % 2 ? -18 : 18)} ${t.y - (i > 1 ? -18 : 18)}) scale(1.2)`}
+                transform={`translate(${t.x} ${t.y}) scale(1.15)`}
               />
             </g>
           ))}

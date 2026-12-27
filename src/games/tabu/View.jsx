@@ -202,8 +202,9 @@ export default function Tabu({ room, act }) {
               <Loro color={EQUIPOS[s.turno].color} abierto />
               <h2>{explico ? "Te toca explicar" : `Explica ${quien}`}</h2>
               <p>
-                Adivinan {EQUIPOS[s.turno].nombre}. Tenéis {s.segundos}{" "}
-                segundos.
+                {miTurno
+                  ? `Adivináis vosotros. Tenéis ${s.segundos} segundos.`
+                  : `Adivinan ${EQUIPOS[s.turno].nombre}. Tú vigilas las prohibidas.`}
               </p>
               {explico && (
                 <button
@@ -240,6 +241,11 @@ export default function Tabu({ room, act }) {
               </div>
             ))}
           {s.phase === "corre" && s.carta && (
+            <div className="tb-habla" aria-hidden="true">
+              <Loro color={EQUIPOS[s.turno].color} abierto />
+            </div>
+          )}
+          {s.phase === "corre" && s.carta && (
             <div className="mz-fila">
               {explico ? (
                 <>
@@ -247,7 +253,7 @@ export default function Tabu({ room, act }) {
                     className="mz-boton mz-claro"
                     onClick={() => act({ type: "paso", carta: s.carta.id })}
                   >
-                    Paso{s.suave ? "" : " (−1)"}
+                    {s.suave ? "Paso" : "Paso (+1 a ellos)"}
                   </button>
                   <button
                     className="mz-boton tb-si"
@@ -273,8 +279,9 @@ export default function Tabu({ room, act }) {
                 style={{ "--eq": EQUIPOS[s.turno].color }}
               >
                 <h2>
-                  {s.jugadas.filter((j) => j.como === "acierto").length}{" "}
-                  acertadas
+                  {((n) => `${n} ${n === 1 ? "acertada" : "acertadas"}`)(
+                    s.jugadas.filter((j) => j.como === "acierto").length,
+                  )}
                 </h2>
                 <ul className="tb-resumen">
                   {s.jugadas.map((j, i) => (

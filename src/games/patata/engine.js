@@ -22,7 +22,8 @@ const vivos = (s) =>
   s.orden.filter((id) => s.modo === "rondas" || s.vidas[id] > 0);
 function pregunta(s) {
   if (!s.mazo.length) s.mazo = baraja(RAPIDAS.map((q) => q.id));
-  const q = RAPIDAS.find((x) => x.id === s.mazo.pop()),
+  const toca = s.mazo.pop(),
+    q = RAPIDAS.find((x) => x.id === toca),
     tf = q.kind === "tf",
     orden = tf ? [0, 1] : baraja(q.options.map((_, i) => i));
   s.pregunta = {
@@ -68,6 +69,17 @@ export default motor({
     };
   },
   acciones: {
+    // Por alguien ausente: la patata pasa sin castigo ni pregunta.
+    suelta(s, _a, id) {
+      assert(s.phase === "corre" && s.tiene === id, "No tienes la patata.");
+      assert(s.ausente === id, "Tendrás que contestar.");
+      s.ausente = null;
+      if (Date.now() >= s.explota) return explota(s);
+      s.tiene = siguienteVivo(s, id);
+      s.frena = 0;
+      s.last = { type: "pasa", player: id, a: s.tiene };
+      pregunta(s);
+    },
     empieza(s, _a, id) {
       assert(s.phase === "listo", "La patata ya está en marcha.");
       assert(s.host === id, "La enciende el anfitrión.");
@@ -100,13 +112,9 @@ export default motor({
     },
   },
   auto(s, id) {
-    if (s.phase !== "corre" || s.tiene !== id || Date.now() < s.frena)
-      return null;
-    return {
-      type: "responde",
-      n: s.pregunta.n,
-      opcion: azar(s.pregunta.opciones.length),
-    };
+    if (s.phase !== "corre" || s.tiene !== id) return null;
+    s.ausente = id;
+    return { type: "suelta" };
   },
   wakeAt: (s) =>
     s.phase === "corre" ? s.explota : s.phase === "boom" ? s.hasta : null,
