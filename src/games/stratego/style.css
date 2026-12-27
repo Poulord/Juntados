@@ -1,0 +1,275 @@
+.mz-stratego {
+  --mz-fondo: #56793a;
+  --mz-barra: #2e431d;
+}
+.st-tablero {
+  position: absolute;
+  top: 1%;
+  right: 1%;
+  bottom: 1%;
+  left: 1%;
+  border: 6px solid #17130f;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.st-suelo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.st-huella {
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  background: #ffc62977;
+}
+.mz .st-casilla {
+  position: absolute;
+  z-index: 20;
+  width: 10%;
+  height: 10%;
+  touch-action: none;
+}
+.st-puede::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  bottom: 6%;
+  left: 6%;
+  border: 4px solid #ffc629;
+  border-radius: 9px;
+  background: #ffc62955;
+  box-shadow: 0 0 0 2px #17130f;
+  animation: mz-late 0.6s infinite alternate;
+}
+.st-casilla.ct-over {
+  background: #fff9;
+}
+.st-en {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10%;
+  height: 10%;
+  padding: 0.35%;
+  pointer-events: none;
+  transition: transform 0.35s ease-in-out;
+}
+.st-cogida {
+  opacity: 0.35;
+}
+/* Torre de plástico con peana: frente, canto y sombra. */
+.st-pieza {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 92%;
+  border: 2.5px solid #17130f;
+  border-radius: 24% 24% 9% 9%;
+  background:
+    linear-gradient(100deg, #ffffff55 0 16%, transparent 17%), var(--c);
+  box-shadow:
+    0 4px 0 var(--o),
+    0 4px 0 2px #17130f;
+}
+.st-pieza svg {
+  width: 84%;
+  height: 100%;
+  overflow: visible;
+}
+.st-pieza b {
+  position: absolute;
+  right: -7%;
+  bottom: -9%;
+  min-width: 44%;
+  padding: 0 3px;
+  border: 2px solid #17130f;
+  border-radius: 7px;
+  background: #fff;
+  color: #17130f;
+  font-size: clamp(9px, 1.7vmin, 17px);
+  line-height: 1.25;
+  text-align: center;
+}
+.st-pieza b:empty {
+  display: none;
+}
+.st-movida .st-pieza::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  right: 8%;
+  width: 16%;
+  height: 16%;
+  border: 2px solid #17130f;
+  border-radius: 50%;
+  background: #ffc629;
+}
+.st-duelo {
+  position: absolute;
+  z-index: 30;
+  top: 50%;
+  left: 50%;
+  width: 78%;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 5% 4%;
+  transform: translate(-50%, -50%);
+  border: 6px solid #17130f;
+  border-radius: 22px;
+  background: #ffe7a3;
+  color: #17130f;
+  text-align: center;
+  pointer-events: none;
+  animation: st-abre 0.25s;
+}
+@keyframes st-abre {
+  from {
+    transform: translate(-50%, -50%) scaleY(0);
+  }
+}
+.st-duelo > b {
+  font:
+    400 clamp(18px, 3.6vmin, 34px) / 1.1 "Bagel Fat One",
+    Rubik,
+    sans-serif;
+}
+.st-duelo > span {
+  display: block;
+  aspect-ratio: 0.95;
+  height: auto;
+}
+.st-ataca {
+  animation: st-embiste 0.5s 0.25s;
+}
+.st-defiende {
+  animation: st-embiste 0.5s 0.25s reverse;
+}
+@keyframes st-embiste {
+  50% {
+    transform: translateX(45%) rotate(8deg);
+  }
+}
+.st-pierde .st-ataca,
+.st-gana .st-defiende,
+.st-bandera .st-defiende,
+.st-igual > span {
+  filter: grayscale(1);
+  opacity: 0.45;
+  transition: 0.3s 0.8s;
+}
+.st-duelo .st-pieza b {
+  font-size: 22px;
+}
+.st-campamento {
+  padding: 0 10px;
+}
+.st-formar {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(10, 1fr);
+  gap: 1.2%;
+  padding: 1.5%;
+  border: 6px solid #17130f;
+  border-radius: 14px;
+  background: #9abb5c;
+}
+.mz .st-formar button {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.st-formar .st-pieza {
+  height: 88%;
+}
+.mz .st-formar .st-sel,
+.mz .st-formar .ct-over {
+  transform: translateY(-7px);
+  background: #ffc629;
+  border-radius: 12px;
+}
+.st-elegida {
+  background: #ffc629aa;
+}
+.st-arrastra {
+  width: 62px;
+  height: 66px;
+}
+.st-dice {
+  flex: 1 1 260px;
+  font-weight: 700;
+  text-align: center;
+}
+.st-guia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+.st-guia > div {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.st-guia .st-pieza,
+.st-bajas .st-pieza {
+  width: 48px;
+  height: 50px;
+}
+.st-guia .st-pieza b,
+.st-bajas .st-pieza b {
+  font-size: 14px;
+}
+.st-bajas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.st-bajas small {
+  display: block;
+  padding-top: 9px;
+  text-align: center;
+}
+.st-ninguna {
+  opacity: 0.35;
+}
+@media (max-width: 600px) {
+  .st-tablero {
+    border-width: 3px;
+    left: 0;
+    right: 0;
+  }
+  .st-pieza {
+    border-width: 1.5px;
+    box-shadow:
+      0 2px 0 var(--o),
+      0 2px 0 1.5px #17130f;
+  }
+  .st-pieza b {
+    border-width: 1.5px;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.1;
+  }
+  .st-campamento {
+    padding: 0 3px;
+  }
+  .st-formar {
+    border-width: 3px;
+    padding: 1%;
+  }
+  .st-guia {
+    grid-template-columns: 1fr;
+  }
+  .st-duelo {
+    width: 92%;
+    border-width: 4px;
+  }
+}

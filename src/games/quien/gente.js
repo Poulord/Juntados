@@ -1,0 +1,82 @@
+// Los 24 personajes y las preguntas. Datos públicos: los usan el motor y la vista.
+// nombre, piel, color de pelo, peinado, ojos y rasgos sueltos.
+const P = (nombre, piel, pelo, peinado, ojos, ...rasgos) => ({
+  nombre,
+  piel,
+  pelo,
+  peinado,
+  ojos,
+  rasgos,
+});
+export const GENTE = [
+  P("Amparo", 1, "blanco", "mono", "marrones", "gafas", "pendientes"),
+  P("Bruno", 3, "negro", "corto", "marrones", "barba", "bigote"),
+  P("Carmen", 2, "pelirrojo", "largo", "verdes", "pecas", "pendientes"),
+  P("Damián", 1, "rubio", "calvo", "azules", "bigote", "nariz"),
+  P("Elvira", 2, "castaño", "rizado", "marrones", "gafas", "collar"),
+  P("Fermín", 1, "blanco", "calvo", "azules", "barba", "gafas"),
+  P("Greta", 1, "rubio", "largo", "azules", "sombrero"),
+  P("Hakim", 4, "negro", "corto", "marrones", "gafas", "corbata"),
+  P("Irene", 3, "negro", "mono", "verdes", "pendientes", "collar"),
+  P("Jacobo", 2, "pelirrojo", "rizado", "marrones", "barba", "pecas"),
+  P("Kike", 2, "castaño", "corto", "verdes", "sombrero", "pecas"),
+  P("Lola", 2, "negro", "largo", "marrones", "pendientes", "nariz"),
+  P("Mamadou", 4, "negro", "rizado", "marrones", "sombrero", "barba"),
+  P("Nuria", 1, "castaño", "largo", "azules", "pecas", "gafas"),
+  P("Olegario", 2, "blanco", "corto", "marrones", "bigote", "corbata", "nariz"),
+  P("Pilar", 1, "blanco", "rizado", "verdes", "collar", "sombrero"),
+  P("Quique", 2, "rubio", "rizado", "marrones", "corbata"),
+  P("Rosa", 4, "negro", "rizado", "marrones", "pendientes", "collar"),
+  P("Simón", 3, "castaño", "calvo", "marrones", "barba", "corbata"),
+  P("Tecla", 1, "pelirrojo", "mono", "azules", "nariz", "gafas"),
+  P("Ulises", 2, "castaño", "corto", "azules", "bigote", "sombrero"),
+  P("Vera", 3, "rubio", "mono", "marrones", "pecas", "collar"),
+  P("Wenceslao", 1, "pelirrojo", "calvo", "verdes", "bigote", "corbata"),
+  P("Zoe", 4, "castaño", "largo", "verdes", "sombrero", "pendientes"),
+];
+const rasgo = (id, texto, corto) => ({
+  id,
+  texto,
+  corto,
+  grupo: "Lleva",
+  si: (p) => p.rasgos.includes(id),
+});
+export const PREGUNTAS = [
+  rasgo("gafas", "¿Lleva gafas?", "Gafas"),
+  rasgo("sombrero", "¿Lleva sombrero?", "Sombrero"),
+  rasgo("pendientes", "¿Lleva pendientes?", "Pendientes"),
+  rasgo("collar", "¿Lleva collar?", "Collar"),
+  rasgo("corbata", "¿Lleva corbata?", "Corbata"),
+  { ...rasgo("barba", "¿Tiene barba?", "Barba"), grupo: "Cara" },
+  { ...rasgo("bigote", "¿Tiene bigote?", "Bigote"), grupo: "Cara" },
+  { ...rasgo("pecas", "¿Tiene pecas?", "Pecas"), grupo: "Cara" },
+  { ...rasgo("nariz", "¿Tiene la nariz grande?", "Narizota"), grupo: "Cara" },
+  ...["negro", "castaño", "rubio", "pelirrojo", "blanco"].map((c) => ({
+    id: "pelo-" + c,
+    texto:
+      c === "pelirrojo" ? "¿Es pelirrojo o pelirroja?" : `¿Tiene el pelo ${c}?`,
+    corto: c[0].toUpperCase() + c.slice(1),
+    grupo: "Color de pelo",
+    si: (p) => p.pelo === c,
+  })),
+  ...[
+    ["calvo", "¿Es calvo?", "Calva"],
+    ["corto", "¿Tiene el pelo corto?", "Corto"],
+    ["largo", "¿Tiene el pelo largo?", "Largo"],
+    ["rizado", "¿Tiene el pelo rizado?", "Rizado"],
+    ["mono", "¿Lleva moño?", "Moño"],
+  ].map(([id, texto, corto]) => ({
+    id: "peinado-" + id,
+    texto,
+    corto,
+    grupo: "Peinado",
+    si: (p) => p.peinado === id,
+  })),
+  ...["marrones", "azules", "verdes"].map((c) => ({
+    id: "ojos-" + c,
+    texto: `¿Tiene los ojos ${c}?`,
+    corto: c[0].toUpperCase() + c.slice(1),
+    grupo: "Ojos",
+    si: (p) => p.ojos === c,
+  })),
+];

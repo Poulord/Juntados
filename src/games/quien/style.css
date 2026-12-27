@@ -1,0 +1,180 @@
+/* Dos tableros de plástico con fichas que se abaten. */
+.mz-quien {
+  --mz-fondo: #2e7dd1;
+  --mz-barra: #17467c;
+}
+.mz .qu-tablero {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
+  gap: 10px 9px;
+}
+.qu-tablero li {
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  perspective: 600px;
+  border-bottom: 8px solid #17467c;
+  border-radius: 0 0 8px 8px;
+}
+.mz .qu-ficha {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  max-width: 150px;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.6, 1.3);
+}
+.qu-cara,
+.qu-dorso {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  border: 4px solid #17130f;
+  border-radius: 12px 12px 5px 5px;
+  background: #fff;
+  color: #17130f;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.qu-cara {
+  display: flex;
+  flex-direction: column;
+}
+.qu-cara .qu-retrato {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: #ffe7a3;
+}
+.qu-cara b {
+  flex: none;
+  padding: 2px 0 3px;
+  border-top: 3px solid #17130f;
+  font-size: 14px;
+  line-height: 1.15;
+  background: #ffc629;
+}
+.qu-dorso {
+  display: grid;
+  place-items: center;
+  background: #ee4b2b;
+  color: #ffc629;
+  font:
+    400 44px/1 "Bagel Fat One",
+    Rubik,
+    sans-serif;
+  transform: rotateX(180deg);
+}
+.mz .qu-baja {
+  transform: rotateX(-180deg) translateY(-62%) scaleY(0.42);
+  opacity: 0.75;
+}
+.qu-retrato {
+  display: block;
+}
+.qu-era .qu-cara {
+  border-color: #ffc629;
+  box-shadow: 0 0 0 5px #ffc629;
+}
+.qu-senala .qu-ficha:not(.qu-baja) .qu-cara {
+  border-color: #ffc629;
+}
+@media (hover: hover) {
+  .mz .qu-ficha:not(.qu-baja):hover {
+    transform: translateY(-6px);
+  }
+}
+.qu-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  max-width: 1200px;
+  min-height: 74px;
+  margin: 0 auto;
+}
+.qu-mio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.2;
+}
+.qu-mio .qu-retrato {
+  width: 60px;
+  border: 3px solid #17130f;
+  border-radius: 9px;
+}
+.qu-preguntas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mz .qu-preguntas button {
+  min-height: 46px;
+  padding: 6px 15px;
+  border: 3px solid #17130f;
+  border-radius: 12px;
+  background: #bfe6f5;
+  font-weight: 700;
+}
+.mz .qu-preguntas button:disabled {
+  background: #eee;
+  opacity: 0.7;
+}
+.qu-preguntas small {
+  margin-left: 6px;
+}
+.qu-duda {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.qu-duda .qu-retrato {
+  width: 170px;
+  border: 4px solid #17130f;
+  border-radius: 14px;
+}
+@media (max-width: 800px) {
+  .mz .qu-tablero {
+    grid-template: repeat(6, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    padding: 6px 8px;
+  }
+  .qu-cara,
+  .qu-dorso {
+    border-width: 3px;
+  }
+  .qu-cara b {
+    font-size: 11.5px;
+    border-top-width: 2px;
+  }
+  .qu-tablero li {
+    border-bottom-width: 5px;
+  }
+  .qu-pie {
+    min-height: 60px;
+    font-size: 14px;
+  }
+  .qu-mio .qu-retrato {
+    width: 44px;
+  }
+  .qu-pie .mz-boton {
+    padding: 6px 10px 9px;
+    font-size: 14px;
+  }
+  .qu-pie .mz-fila {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+}

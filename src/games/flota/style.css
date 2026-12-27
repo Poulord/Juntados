@@ -1,0 +1,189 @@
+.mz-flota {
+  --mz-fondo: #14547c;
+  --mz-barra: #0b3350;
+}
+.fl-mar {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fl-red {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.38;
+  stroke-width: 1.5;
+}
+.fl-letra text {
+  text-anchor: middle;
+  font:
+    700 14px Rubik,
+    sans-serif;
+  fill: #5b3a10;
+}
+.fl-ola {
+  fill: none;
+  stroke: #bfe6f5;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.55;
+  animation: fl-ola 3.4s infinite alternate ease-in-out;
+}
+@keyframes fl-ola {
+  to {
+    transform: translateX(10px);
+    opacity: 0.2;
+  }
+}
+.fl-barco {
+  stroke: #17130f;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.fl-barco .fl-sombra {
+  fill: #0b3350;
+  stroke: none;
+  opacity: 0.45;
+}
+.fl-pista {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-dasharray: 9 7;
+}
+.fl-caido {
+  opacity: 0.55;
+}
+.fl-fuego {
+  fill: #ffc629;
+  stroke: #ee4b2b;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.fl-agua circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.fl-ultimo > * {
+  animation: fl-pum 0.6s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+@keyframes fl-pum {
+  from {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+.fl-caja {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.mz .fl-asa {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 10px;
+}
+.mz .fl-sel {
+  box-shadow: inset 0 0 0 3px #ffc629;
+}
+.mz .fl-espera {
+  position: absolute;
+  top: 40%;
+  left: 8%;
+  right: 8%;
+  padding: 16px;
+  border: 4px solid #17130f;
+  border-radius: 14px;
+  background: #fff;
+  color: #17130f;
+  font-weight: 700;
+  font-size: 19px;
+  text-align: center;
+}
+.fl-mares {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  padding: 8px 18px 0;
+}
+.fl-mares > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  text-align: center;
+}
+.fl-mares h3 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.fl-casillas {
+  position: absolute;
+  top: 5.19%;
+  left: 5.19%;
+  width: 94.34%;
+  height: 94.34%;
+  display: grid;
+  grid-template: repeat(10, 1fr) / repeat(10, 1fr);
+}
+.fl-apunta button:not(:disabled) {
+  cursor: crosshair;
+}
+@media (hover: hover) {
+  .fl-apunta button:hover:not(:disabled) {
+    background: #ffffff70;
+    box-shadow: inset 0 0 0 3px #ee4b2b;
+    border-radius: 50%;
+  }
+}
+.mz .fl-lista {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 12px;
+}
+.fl-lista svg {
+  display: block;
+  max-width: 100%;
+}
+.fl-abajo {
+  opacity: 0.35;
+  transform: rotate(14deg);
+}
+.fl-pestanas {
+  display: none;
+}
+@media (max-width: 800px) {
+  .fl-pestanas {
+    flex: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px;
+  }
+  .fl-pestanas button {
+    min-height: 44px;
+    border: 3px solid #17130f;
+    border-radius: 11px;
+    background: #0b3350;
+    font-weight: 700;
+  }
+  .fl-pestanas button[aria-pressed="true"] {
+    background: #fff;
+    color: #17130f;
+  }
+  .fl-mares {
+    grid-template-columns: 1fr;
+    padding: 0 4px;
+  }
+  .fl-mares h3,
+  .fl-ver-suyo .fl-propio,
+  .fl-ver-tuyo .fl-enemigo {
+    display: none !important;
+  }
+}

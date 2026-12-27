@@ -1,0 +1,96 @@
+/* Una pizarra de escuela con su marco de madera. */
+.mz-tres {
+  --mz-fondo: #26594a;
+  --mz-barra: #6d4322;
+  background:
+    radial-gradient(ellipse at 22% 30%, #ffffff17, transparent 34%),
+    radial-gradient(ellipse at 76% 68%, #ffffff14, transparent 40%),
+    var(--mz-fondo);
+  border: solid #8c5a30;
+  border-width: 0 12px;
+}
+.tr-pizarra {
+  padding: 12px;
+}
+.tr-tablero {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tr-rejilla {
+  stroke: #f3f0e4;
+  stroke-width: 5;
+  opacity: 0.9;
+}
+.tr-aspa path,
+.tr-aro path {
+  stroke-width: 9;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  animation: tr-pinta 0.45s ease-out;
+}
+.tr-aspa path {
+  stroke: #ffe27a;
+}
+.tr-aro path {
+  stroke: #ff9ec4;
+}
+@keyframes tr-pinta {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+.tr-ganadora {
+  stroke: #fff;
+  stroke-width: 11;
+  stroke-dasharray: 100;
+  animation: tr-pinta 0.5s 0.3s both ease-out;
+}
+.tr-casillas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+}
+.tr-casillas svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .tr-casillas button:hover svg {
+    opacity: 0.35;
+  }
+}
+.mz-tres .mz-pie {
+  background: #8c5a30;
+  border-top: 5px solid #6d4322;
+}
+.tr-repisa {
+  min-height: 56px;
+  font-weight: 700;
+}
+.tr-tiza {
+  width: 46px;
+  height: 11px;
+  border-radius: 4px;
+  background: #ffe27a;
+  transform: rotate(-7deg);
+}
+.tr-rosa {
+  background: #ff9ec4;
+  transform: rotate(5deg);
+}
+.tr-borrador {
+  width: 62px;
+  height: 24px;
+  border-radius: 4px;
+  border-top: 13px solid #c98b5a;
+  background: #e9e4d6;
+}

@@ -1,0 +1,67 @@
+/* El juguete de plástico, en la playa. */
+.mz-cuatro {
+  --mz-fondo: #8fd3f4;
+  --mz-barra: #123f78;
+  background:
+    radial-gradient(circle at 88% 16%, #ffc629 0 46px, transparent 47px),
+    linear-gradient(#8fd3f4 0 62%, #3aa3cf 62% 74%, #ffe0a0 74%);
+}
+.cu-juego {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cu-patas {
+  fill: none;
+  stroke: #17130f;
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.cu-borde {
+  fill: none;
+  stroke: #17130f;
+  stroke-width: 5;
+}
+.cu-brillo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.cu-cae {
+  animation: cu-cae 0.5s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+@keyframes cu-cae {
+  from {
+    transform: translateY(var(--desde));
+  }
+}
+.cu-gana {
+  animation: cu-late 0.5s 0.4s infinite alternate;
+}
+@keyframes cu-late {
+  to {
+    opacity: 0.55;
+  }
+}
+.cu-apagada {
+  opacity: 0.45;
+}
+.cu-columnas {
+  position: absolute;
+  top: 0;
+  bottom: 6%;
+  left: 3.95%;
+  right: 3.95%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.cu-columnas button {
+  border-radius: 20px;
+}
+@media (hover: hover) {
+  .cu-columnas button:hover:not(:disabled) {
+    background: #ffffff2e;
+  }
+}
