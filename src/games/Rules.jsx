@@ -1072,7 +1072,328 @@ function Enlace({ id }) {
   );
 }
 
+const nombres = { 10: "Sota", 11: "Caballo", 12: "Rey" };
+function MesaEscalera() {
+  // Cada palo, con lo que hay puesto y lo que entraría ahora por cada punta.
+  const filas = [
+    ["oros", [3, 4, 5, 6, 7], [2, 10]],
+    ["copas", [4, 5, 6], [3, 7]],
+    ["espadas", [5], [4, 6]],
+    ["bastos", [], [5]],
+  ];
+  const orden = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12];
+  return (
+    <figure className="g-corro">
+      <svg
+        viewBox="0 0 560 330"
+        role="img"
+        aria-label="Cuatro escaleras, una por palo"
+      >
+        <rect width="560" height="330" rx="16" fill={T.verde} />
+        {filas.map(([palo, puestas, entran], f) =>
+          orden.map((n, i) => {
+            const esta = puestas.includes(n),
+              cabe = entran.includes(n);
+            if (!esta && !cabe) return null;
+            return (
+              <g key={palo + n} opacity={esta ? 1 : 0.45}>
+                <Carta
+                  palo={palo}
+                  n={String(n)}
+                  transform={`translate(${34 + i * 54.5} ${46 + f * 79}) scale(.62)`}
+                />
+              </g>
+            );
+          }),
+        )}
+      </svg>
+      <figcaption>
+        Las cartas apagadas son las que se pueden poner ahora. Detrás del 7 de
+        oros va la sota: en esta baraja no hay ochos ni nueves.
+      </figcaption>
+    </figure>
+  );
+}
+function Escalera() {
+  return (
+    <>
+      <p className="g-entrada">
+        Una escalera por palo, en el centro de la mesa. Gana quien se quede
+        antes sin cartas.
+      </p>
+      <MesaEscalera />
+      <h3>Preparar</h3>
+      <ol className="g-pasos">
+        <li>Baraja española de 40 cartas, de 2 a 6 personas.</li>
+        <li>
+          Se reparte entera. A alguien le puede tocar una carta más; mala
+          suerte.
+        </li>
+        <li>
+          Empieza quien tenga el <b>5 de oros</b>, y lo pone en el centro.
+        </li>
+      </ol>
+      <h3>En tu turno</h3>
+      <p>Pones una carta, solo una. Vale una de estas dos cosas:</p>
+      <ul className="g-lista">
+        <li>
+          <b>Un cinco</b>, que abre la escalera de su palo.
+        </li>
+        <li>
+          <b>La siguiente por arriba o por abajo</b> de una escalera abierta,
+          del mismo palo y sin dejar huecos.
+        </li>
+      </ul>
+      <p>
+        El orden es as, 2, 3, 4, 5, 6, 7, {nombres[10].toLowerCase()},{" "}
+        {nombres[11].toLowerCase()} y {nombres[12].toLowerCase()}. Si puedes
+        poner, tienes que poner. Si no puedes, pasas.
+      </p>
+      <p className="g-ejemplo">
+        En copas están el 4, el 5 y el 6. Entran el 3 y el 7. El 2 todavía no:
+        falta el 3.
+      </p>
+      <h3>Con mala leche</h3>
+      <p>
+        Si tienes dos cartas que valen, elige la que menos abra camino a los
+        demás. Ese 6 de espadas que solo tienes tú puede esperar.
+      </p>
+      <h3>Final</h3>
+      <p>
+        Quien pone su última carta gana la mano. Para una tarde entera, jugad
+        cinco manos y apuntad las cartas que le quedan a cada cual. Gana quien
+        menos sume.
+      </p>
+      <p>Para aprender, jugad la primera con las cartas boca arriba.</p>
+    </>
+  );
+}
+
+function VasoPalmera({ mal }) {
+  // [giro, cuánto asoma, palo, número]
+  const cartas = mal
+    ? [
+        [4, 0, "oros", "4"],
+        [-3, 0, "copas", "6"],
+      ]
+    : [
+        [168, 30, "oros", "4"],
+        [12, 32, "copas", "6"],
+        [84, 24, "espadas", "3"],
+      ];
+  return (
+    <svg viewBox="0 0 260 210" role="img" aria-hidden="true">
+      <rect width="260" height="210" rx="14" fill={T.sol} />
+      <Tinta>
+        <ellipse cx="130" cy="184" rx="112" ry="18" fill={T.verde} />
+        <path d="M96 184L108 96H152L164 184Z" fill="#CDEBF7" />
+      </Tinta>
+      {cartas.map(([r, asoma, palo, n]) => (
+        <Carta
+          key={palo}
+          palo={palo}
+          n={n}
+          transform={`translate(130 86) scale(1 .66) rotate(${r}) translate(${asoma} 0) rotate(90) scale(1.1)`}
+        />
+      ))}
+      {mal && (
+        <path
+          d="M206 24l34 34M240 24l-34 34"
+          stroke={T.tomate}
+          strokeWidth="11"
+          strokeLinecap="round"
+        />
+      )}
+    </svg>
+  );
+}
+function Palmera() {
+  return (
+    <>
+      <p className="g-entrada">
+        Un vaso boca abajo, un corro de cartas y pulso de cirujano. Entre todos
+        montáis una palmera de cartas encima del vaso. Quien la tire, pierde.
+      </p>
+      <h3>Montar la mesa</h3>
+      <ol className="g-pasos">
+        <li>Poned un vaso boca abajo en el centro.</li>
+        <li>
+          Repartid las cartas españolas boca abajo, en círculo, alrededor del
+          vaso.
+        </li>
+      </ol>
+      <h3>En tu turno</h3>
+      <ol className="g-pasos">
+        <li>Coges la carta del corro que quieras y la enseñas.</li>
+        <li>La dejas sobre la base del vaso. Los reyes, boca arriba.</li>
+        <li>
+          Al menos <b>dos esquinas</b> de tu carta tienen que quedar al aire,
+          sin apoyarse en otras cartas.
+        </li>
+        <li>Hacéis lo que diga la carta. Y sigue la siguiente persona.</li>
+      </ol>
+      <ul className="g-vinetas g-vinetas-2">
+        <li>
+          <VasoPalmera />
+          <p>Bien. Cada carta asoma por su lado, como las hojas.</p>
+        </li>
+        <li>
+          <VasoPalmera mal />
+          <p>Mal. Si tapa a la otra y no asoma, no vale.</p>
+        </li>
+      </ul>
+      <h3>Qué hace cada carta</h3>
+      <div className="g-cartas">
+        {[
+          [
+            "copas",
+            "4",
+            "Copas u oros",
+            "Bebes tú tantos como marque. El 4, cuatro.",
+          ],
+          [
+            "bastos",
+            "6",
+            "Bastos o espadas",
+            "Mandas tantos como marque. Los repartes como quieras.",
+          ],
+          ["oros", "10", "Sota", "Inventas una norma para todos."],
+          [
+            "espadas",
+            "11",
+            "Caballo",
+            "Haces una pregunta. Quien falle, bebe uno.",
+          ],
+          [
+            "copas",
+            "12",
+            "Rey",
+            "No pasa nada… salvo que sea el cuarto. Quien saque el cuarto rey, pierde.",
+          ],
+        ].map(([palo, n, titulo, texto]) => (
+          <div key={titulo}>
+            <svg viewBox="-34 -48 68 96" aria-hidden="true">
+              <Carta palo={palo} n={n} />
+            </svg>
+            <p>
+              <b>{titulo}.</b> {texto}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p className="g-ejemplo">
+        Con el caballo hay otra versión: en vez de quien falla, beben todos.
+        Decididlo antes de empezar.
+      </p>
+      <h3>Cómo se pierde</h3>
+      <ul className="g-lista">
+        <li>Tiras una carta de la palmera, la tuya u otra.</li>
+        <li>Sacas el cuarto rey.</li>
+      </ul>
+      <p>
+        Quien pierde llena el vaso y se lo bebe. De agua también cuenta, y
+        cantar una canción entera, más.
+      </p>
+      <h3>Para ponerse de acuerdo antes</h3>
+      <ul className="g-lista">
+        <li>Cuánto vale un as: lo normal es uno.</li>
+        <li>
+          Hasta cuándo dura la norma de la sota: por ejemplo, hasta la siguiente
+          sota.
+        </li>
+        <li>Si vale tirar una carta del corro. Aquí solo cuenta la palmera.</li>
+      </ul>
+    </>
+  );
+}
+
+const pruebas = [
+  [
+    "Palabra clave",
+    "Se anuncia una palabra. Los equipos dicen por turnos títulos de canciones que la lleven.",
+    "El último que siga sin repetir.",
+    ["amor", "noche", "corazón", "calle", "luna", "bailar"],
+  ],
+  [
+    "Colores",
+    "Igual, pero el título tiene que llevar un color.",
+    "El último en pie.",
+    ["rojo", "azul", "negro", "blanco", "verde", "cualquiera"],
+  ],
+  [
+    "Tema musical",
+    "Canciones de una película, una época o un tema.",
+    "El último en pie. En las dudosas decide quien arbitra.",
+    ["los 80", "verano", "Disney", "desamor", "anuncios", "bodas"],
+  ],
+  [
+    "Sigue la canción",
+    "Suena una canción, se corta y el equipo la continúa.",
+    "Quien clave el trozo que habíais acordado.",
+    null,
+  ],
+  [
+    "Tarareo",
+    "Una persona tararea 30 segundos, sin letra. Su equipo adivina el título.",
+    "Quien lo adivine.",
+    null,
+  ],
+  [
+    "Karaoke",
+    "Actuación corta de cada equipo.",
+    "Hasta un punto por ir a la vez, otro por participar todos y otro por cumplir la consigna.",
+    null,
+  ],
+];
+function Furor() {
+  return (
+    <>
+      <p className="g-entrada">
+        Equipos, canciones y poca vergüenza. Hacen falta de 6 a 30 personas y
+        alguien que presente y ponga paz.
+      </p>
+      <h3>Antes de empezar</h3>
+      <ol className="g-pasos">
+        <li>Haced de dos a cuatro equipos.</li>
+        <li>Elegid a quien presenta: también arbitra y apunta los puntos.</li>
+        <li>Preparad ocho rondas, mezclando las pruebas de abajo.</li>
+        <li>
+          Decid antes de cada prueba qué respuestas valen y cuánto tiempo hay.
+        </li>
+      </ol>
+      {pruebas.map(([titulo, como, gana, ideas], i) => (
+        <Ronda key={titulo} n={i + 1} titulo={titulo}>
+          <p>{como}</p>
+          <p>
+            <b>Gana:</b> {gana}
+          </p>
+          {ideas && (
+            <p className="g-ejemplo">Para arrancar: {ideas.join(", ")}.</p>
+          )}
+        </Ronda>
+      ))}
+      <h3>Para todas las pruebas</h3>
+      <ul className="g-lista">
+        <li>
+          En las de títulos, diez segundos por respuesta. Pasado el tiempo,
+          fallo.
+        </li>
+        <li>Lo que ya se ha dicho en esa ronda no se repite.</li>
+        <li>Cada ronda ganada, un punto. Gana quien más tenga al acabar.</li>
+        <li>Nadie está obligado a salir solo: se puede cantar en grupo.</li>
+      </ul>
+      <p>
+        La música la ponéis vosotros. Las tres primeras pruebas se juegan solo
+        de viva voz, así que valen para un autobús.
+      </p>
+    </>
+  );
+}
+
 const guias = {
+  escalera: Escalera,
+  palmera: Palmera,
+  furor: Furor,
   el40: El40,
   camavinga: Camavinga,
   cinquillo: Cinquillo,
@@ -1083,7 +1404,7 @@ export default function LocalRules({ game }) {
   return (
     <article className="guide">
       {Guia ? <Guia /> : enlaces[game] ? <Enlace id={game} /> : null}
-      {["el40", "camavinga"].includes(game) && (
+      {["el40", "camavinga", "palmera"].includes(game) && (
         <p className="g-aviso">
           Un sorbo puede ser de agua, un punto en contra o una flexión. Si
           bebéis, sin prisa y sin coger el coche.

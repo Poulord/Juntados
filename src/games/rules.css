@@ -243,3 +243,18 @@
     font-size: 21px;
   }
 }
+
+.g-cartas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px 22px;
+}
+.g-cartas > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.g-cartas svg {
+  flex: none;
+  width: 58px;
+}
