@@ -1,5 +1,6 @@
 // La tapa de la caja de cada juego. Todas dibujadas a mano en SVG, sin imágenes.
 import React from "react";
+import nuevas from "./tapas-nuevas.jsx";
 import {
   T,
   Tinta,
@@ -1033,16 +1034,39 @@ const Dni = () => (
     )}
   />
 );
-const Palmera = () => (
+const Pasapalabra = () => (
+  <Paquete
+    papel={T.azul}
+    cuerda={T.papel}
+    nombre="Pasapalabra"
+    w={160}
+    size={27}
+    dibujo={lunares("#4F97E0", "M0-14A14 14 0 1 0 .1-14ZM0-8A8 8 0 1 1-.1-8Z")}
+  />
+);
+const Cifras = () => (
+  <Paquete
+    papel="#6CC08B"
+    cuerda={T.sol}
+    nombre="Cifras y letras"
+    w={166}
+    size={25}
+    dibujo={lunares(
+      "#0F5B45",
+      "M-13-10H-5V10H-9V-6H-13ZM0-10H12V10H8V3H4V10H0ZM4-6V-1H8V-6Z",
+    )}
+  />
+);
+const PartyGo = () => (
   <Paquete
     papel={T.sol}
-    cuerda={T.verde}
-    nombre="La palmera"
+    cuerda={T.tomate}
+    nombre="Party & Co."
     w={156}
-    size={30}
+    size={28}
     dibujo={lunares(
       "#F58A1F",
-      "M-2 14Q2 4-1-2Q-12-6-14 3Q-13-10-3-6Q-10-14-1-13Q6-16 5-6Q15-10 14 4Q9-6 2-2Q5 6 3 14Z",
+      "M0-14L4-4 14-4 6 3 9 14 0 7-9 14-6 3-14-4-4-4Z",
     )}
   />
 );
@@ -1077,8 +1101,11 @@ const tapas = {
   cinquillo: Cinquillo,
   tute: Tute,
   dni: Dni,
-  palmera: Palmera,
   oros: Oros,
+  pasapalabra: Pasapalabra,
+  cifras: Cifras,
+  partygo: PartyGo,
+  ...nuevas,
 };
 export default function Tapa({ id }) {
   const Dibujo = tapas[id];

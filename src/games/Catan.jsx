@@ -20,6 +20,7 @@ import {
   listing,
 } from "./Cards.jsx";
 import { useDrag } from "./drag.js";
+import { Peon } from "../home/dibujos.jsx";
 import "./catan.css";
 
 const total = (b) => Object.values(b).reduce((a, v) => a + v, 0);
@@ -587,7 +588,7 @@ export default function Catan({ room, act }) {
         )}
         <div className="ct-tools">
           <button
-            className={s.undoable?.length && !undo ? "" : "ct-off"}
+            className={s.undoable?.length && !undo && !over ? "" : "ct-off"}
             onClick={askUndo}
           >
             Atrás
@@ -682,7 +683,7 @@ export default function Catan({ room, act }) {
           Banco
         </button>
         <button
-          className="ct-used"
+          className={"ct-used" + (setup ? " ct-early" : "")}
           onClick={() => setSheet({ type: "devs" })}
           aria-label={`Tus cartas de desarrollo: ${played.length} jugadas y ${me.development.length} en la mano`}
         >
@@ -951,13 +952,36 @@ export default function Catan({ room, act }) {
         )}
         {over && (
           <div className="ct-panel ct-offer ct-final">
-            <h3>{mine ? "¡Has ganado!" : `¡Gana ${current.name}!`}</h3>
+            <h3>{mine ? "¡La isla es tuya!" : `¡Gana ${current.name}!`}</h3>
             <ol>
               {[...s.players]
                 .sort((a, b) => b.points - a.points)
-                .map((p) => (
-                  <li key={p.id} style={{ "--seat": colorOf(s, p.id) }}>
-                    <b>{p.name}</b> {p.points} puntos
+                .map((p, i) => (
+                  <li
+                    key={p.id}
+                    style={{
+                      "--seat": colorOf(s, p.id),
+                      "--alto": Math.max(14, 78 - i * 22) + "px",
+                    }}
+                  >
+                    <svg viewBox="-38 -102 76 124" aria-hidden="true">
+                      <Peon
+                        color={colorOf(s, p.id)}
+                        cara={i ? [2, 4, 5][i - 1] : 1}
+                        corona={i === 0}
+                      />
+                    </svg>
+                    <b>{p.id === id ? "Tú" : p.name}</b>
+                    <strong>{p.points}</strong>
+                    <small>
+                      {[
+                        s.longest === p.id && "gran ruta",
+                        s.army === p.id && "gran ejército",
+                        p.knights > 0 && s.army !== p.id && `${p.knights} cab.`,
+                      ]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </small>
                   </li>
                 ))}
             </ol>
@@ -1111,7 +1135,7 @@ export default function Catan({ room, act }) {
               ))}
             </div>
           ) : (
-            <p>Ninguna. Se compran con piedra, trigo y oveja.</p>
+            <p>Ninguna. Se compran con mineral, trigo y lana.</p>
           )}
           {[me, ...s.players.filter((p) => p.id !== id)].map((p) => (
             <div

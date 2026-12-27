@@ -37,16 +37,21 @@
     transform: translateY(var(--desde));
   }
 }
-.cu-gana {
-  animation: cu-late 0.5s 0.4s infinite alternate;
+.cu-gana > g:first-child {
+  animation: cu-late 0.35s 0.4s infinite alternate ease-out;
 }
 @keyframes cu-late {
   to {
-    opacity: 0.55;
+    transform: scale(1.14) rotate(9deg);
   }
 }
+.cu-marca {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+}
 .cu-apagada {
-  opacity: 0.45;
+  opacity: 0.3;
 }
 .cu-columnas {
   position: absolute;

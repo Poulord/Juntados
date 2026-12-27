@@ -54,7 +54,7 @@ export function destinos(fichas, p) {
       if (at < 0 || LAGOS.includes(at)) break;
       const otra = en[at];
       if (otra?.lado === p.lado) break;
-      if (!oscila(p, at)) out.push(at);
+      if (otra || !oscila(p, at)) out.push(at);
       if (otra) break;
     }
   }
@@ -138,6 +138,10 @@ export default motor({
         lado,
         tipo,
       }));
+      assert(
+        nuevas.some((f) => destinos(nuevas, f).length),
+        "Así no puede salir nadie: aparta alguna bomba de la primera fila.",
+      );
       s.fichas.push(...nuevas);
       s.listos.push(id);
       s.last = { type: "listo", player: id };
@@ -168,6 +172,8 @@ export default motor({
         otra = s.fichas.find((f) => f.at === a);
       s.choque = null;
       s.jugada = { de, a };
+      // La cuenta es de jugadas seguidas: mover otra pieza la pone a cero.
+      for (const f of s.fichas) if (f.lado === lado && f !== p) delete f.pasos;
       p.pasos = [...(p.pasos || []), de].slice(-5);
       p.movida = true;
       s.last = { type: "mueve", player: id };

@@ -2,7 +2,7 @@
 // Cada juego pone sus colores con variables --mz-* en su propio style.css.
 import React, { useEffect, useRef, useState } from "react";
 import { Peon } from "../../home/dibujos.jsx";
-import { Sheet, useSay, useSize } from "../uno/kit.jsx";
+import { Sheet, useSize } from "../uno/kit.jsx";
 import { callado, callar, suena } from "./sonido.js";
 import "./mesa.css";
 
@@ -24,6 +24,44 @@ export const colorDe = (s, id) =>
   COLORES[s.players.findIndex((p) => p.id === id) % COLORES.length];
 export const nombreDe = (s, id, yo) =>
   id === yo ? "Tú" : s.players.find((p) => p.id === id)?.name || "";
+
+// Avisos del centro. Los de una jugada nueva quitan los que quedaban de la anterior.
+function useAvisos(ms) {
+  const [lista, pon] = useState([]),
+    n = useRef(0),
+    ahora = lista[0];
+  useEffect(() => {
+    if (!ahora) return;
+    const t = setTimeout(() => pon((l) => l.slice(1)), ms);
+    return () => clearTimeout(t);
+  }, [ahora?.key]);
+  return [
+    ahora,
+    (l) => l.length && pon(l.map((a) => ({ ...a, key: ++n.current }))),
+  ];
+}
+// Guarda lo que aún no se ha enviado (una colocación, por ejemplo) por si se recarga la página.
+export function useBorrador(clave, crea) {
+  const k = "juntamos-borrador-" + clave,
+    [v, setV] = useState(() => {
+      try {
+        return JSON.parse(sessionStorage.getItem(k)) || crea();
+      } catch {
+        return crea();
+      }
+    });
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(k, JSON.stringify(v));
+    } catch {}
+  }, [v]);
+  const borra = () => {
+    try {
+      sessionStorage.removeItem(k);
+    } catch {}
+  };
+  return [v, setV, borra];
+}
 
 // La cara de cada persona, siempre la misma en toda la partida.
 export function Muneco({ s, id, color, corona, className = "" }) {
@@ -174,7 +212,7 @@ export default function Mesa({
   const s = room.state,
     yo = room.me,
     antes = useRef(null),
-    [aviso, di] = useSay(1700),
+    [aviso, di] = useAvisos(1700),
     [hoja, setHoja] = useState(false),
     [mudo, setMudo] = useState(callado),
     [visto, setVisto] = useState(false),
@@ -189,11 +227,11 @@ export default function Mesa({
       return;
     }
     const a = avisar?.(s, old);
-    for (const x of [].concat(a || [])) {
-      const { texto, tono, sonido } = typeof x === "string" ? { texto: x } : x;
-      if (texto) di(texto, tono);
-      suena[sonido]?.();
-    }
+    const lista = []
+      .concat(a || [])
+      .map((x) => (typeof x === "string" ? { texto: x } : x));
+    di(lista.filter((x) => x.texto));
+    lista.forEach((x) => suena[x.sonido]?.());
     if (fin && old.phase !== "finished") suena.gana();
   }, [s]);
   const eraMio = useRef(miTurno);
@@ -280,11 +318,11 @@ export default function Mesa({
         {children}
         {aviso && (
           <div
-            className={"mz-aviso mz-" + (aviso.tone || "normal")}
+            className={"mz-aviso mz-" + (aviso.tono || "normal")}
             key={aviso.key}
             role="status"
           >
-            {aviso.text}
+            {aviso.texto}
           </div>
         )}
       </div>

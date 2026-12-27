@@ -286,16 +286,34 @@ textarea {
     0 calc(100% - 5px)
   );
 }
-.b-mesa,
-.b-fiesta {
-  margin-top: 5px;
+/* La cuerda hace panza: cada banderín cuelga a su altura. */
+.banderin:nth-of-type(1),
+.banderin:nth-of-type(8) {
+  margin-top: 3px;
 }
-.b-rato,
-.b-apuestas {
-  margin-top: 10px;
+.banderin:nth-of-type(2),
+.banderin:nth-of-type(7) {
+  margin-top: 8px;
 }
-.b-cartas {
-  margin-top: 12px;
+.banderin:nth-of-type(3),
+.banderin:nth-of-type(6) {
+  margin-top: 11px;
+}
+.banderin:nth-of-type(4),
+.banderin:nth-of-type(5) {
+  margin-top: 13px;
+}
+.banderines .cuerda-2 {
+  display: none;
+}
+.b-equipo::before {
+  background: #5ec8d8;
+}
+.b-campamento::before {
+  background: #b9d645;
+}
+.b-tele::before {
+  background: #c9a0e0;
 }
 .b-mesa::before {
   background: var(--tomate);
@@ -470,12 +488,14 @@ textarea {
   list-style: none;
 }
 .balda-cartas ul,
-.balda-apuestas ul,
-.balda-fiesta ul {
+.balda-apuestas ul {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
-.balda-mesa ul {
-  grid-template-columns: 1.24fr 1.24fr 1fr;
+/* Arriba, las tres cajas grandes; debajo, las demás. */
+.sitio-catan,
+.sitio-trivial,
+.sitio-monopoly {
+  grid-column: span 2;
 }
 .sitio {
   display: flex;
@@ -496,8 +516,10 @@ textarea {
   transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.6, 1);
 }
 .balda-mesa .tapa-boton {
-  width: calc(100% - 46px);
-  margin-left: 12px;
+  width: calc(100% - 30px);
+}
+.sitio-monopoly .tapa-boton {
+  margin-left: 40px;
 }
 .sitio-monopoly .tapa-boton {
   max-width: 300px;
@@ -637,10 +659,7 @@ textarea {
   width: 100%;
   height: auto;
 }
-.adorno-cartas svg {
-  width: 190%;
-}
-.adorno-apuestas {
+.adorno {
   grid-column: span 2;
 }
 .vacio {
@@ -1301,12 +1320,41 @@ button.modal-close {
 /* Ajustes de la partida, en la sala de espera. */
 .ajustes {
   display: grid;
-  gap: 12px;
-  margin: 6px 0 20px;
+  gap: 8px;
+  margin: 16px 0 0;
 }
-.ajustes b {
-  display: block;
-  margin-bottom: 6px;
+.ajustes > div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  grid-gap: 14px;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .ajustes > div {
+    display: block;
+  }
+  .ajustes b {
+    display: block;
+    margin-bottom: 5px;
+  }
+  /* «Empezar» siempre a mano, aunque haya QR, fichas y ajustes por encima. */
+  .salida {
+    position: fixed;
+    z-index: 5;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    padding: 12px 16px 8px;
+    background: var(--sol);
+    line-height: 1.25;
+  }
+  .sala .llegada {
+    padding-bottom: 110px;
+  }
+  .salida .button {
+    margin-bottom: 6px;
+  }
 }
 .ajustes span {
   display: flex;
@@ -1341,11 +1389,8 @@ button.modal-close {
   .balda-fiesta ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .adorno-cartas {
-    display: none;
-  }
-  .adorno-apuestas {
-    grid-column: auto;
+  .adorno {
+    grid-column: span 2;
   }
   .cartel {
     grid-template-columns: minmax(0, 1fr) 330px;
@@ -1372,9 +1417,11 @@ button.modal-close {
     width: 100%;
     margin: 0 0 12px;
   }
-
   .balda-mesa ul {
-    grid-template-columns: 1.24fr 1.24fr 1fr;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .balda-mesa .sitio {
+    grid-column: span 2;
   }
 }
 @media (max-width: 760px) {
@@ -1388,14 +1435,41 @@ button.modal-close {
     padding-left: 4px;
     padding-right: 4px;
   }
+  .banderines {
+    flex-wrap: wrap;
+  }
+  .banderines .cuerda-2 {
+    display: block;
+    top: 66px;
+  }
   .banderin {
-    flex: 1 1 0;
-    margin-left: 2px;
-    margin-right: 2px;
+    flex: 0 0 calc(25% - 6px);
+    margin-left: 3px;
+    margin-right: 3px;
     padding-left: 0;
     padding-right: 0;
-    height: 62px;
-    font-size: 14px;
+    height: 58px;
+    font-size: 15px;
+  }
+  .banderin:nth-of-type(4n + 1),
+  .banderin:nth-of-type(4n) {
+    margin-top: 5px;
+  }
+  .banderin:nth-of-type(4n + 2),
+  .banderin:nth-of-type(4n + 3) {
+    margin-top: 10px;
+  }
+  .sala .room-header {
+    position: relative;
+  }
+  .sala .room-header .button {
+    position: absolute;
+    top: -6px;
+    right: 0;
+  }
+  .sala-juego {
+    padding-right: 150px;
+    line-height: 1.2;
   }
   .cartel {
     display: block;
@@ -1465,10 +1539,18 @@ button.modal-close {
   .balda h2 {
     font-size: 32px;
   }
-  .adorno-cartas {
-    display: none;
+  .adorno {
+    grid-column: 1 / -1;
   }
-  .adorno-apuestas {
+  .sitio-escape ~ .adorno,
+  .sitio-furor ~ .adorno {
+    grid-column: auto;
+  }
+  .sitio-escape ~ .adorno svg,
+  .sitio-furor ~ .adorno svg {
+    width: 175%;
+  }
+  .balda-mesa .sitio {
     grid-column: auto;
   }
   .balda ul,
@@ -1478,9 +1560,12 @@ button.modal-close {
   .balda-mesa ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .sitio-catan,
-  .sitio-trivial {
+  .balda-mesa .sitio-catan,
+  .balda-mesa .sitio-trivial {
     grid-column: 1 / -1;
+  }
+  .sitio-monopoly .tapa-boton {
+    max-width: none;
   }
   .balda-mesa .tapa-boton {
     margin-left: 6px;

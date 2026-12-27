@@ -10,7 +10,12 @@
   border-width: 0 12px;
 }
 .tr-pizarra {
-  padding: 12px;
+  margin: 10px;
+}
+@media (max-width: 600px) {
+  .tr-repisa .mz-boton ~ i {
+    display: none;
+  }
 }
 .tr-tablero {
   width: 100%;

@@ -13,12 +13,19 @@ export function useDrag({ onDrop, onHover }) {
     stop.current?.();
     moved.current = false;
     const { clientX: sx, clientY: sy, pointerId: id, currentTarget } = e,
-      // Con el dedo, la pieza va por encima para que se vea dónde cae.
-      lift = e.pointerType === "touch" ? 48 : 0;
+      // Con el dedo, la pieza va por encima para que se vea dónde cae. Sube poco a poco:
+      // si no, un temblor al tocar ya la soltaría en la casilla de arriba.
+      lift = ({ clientX, clientY }) =>
+        e.pointerType === "touch"
+          ? Math.min(
+              48,
+              Math.max(0, (Math.hypot(clientX - sx, clientY - sy) - 16) * 2),
+            )
+          : 0;
     let over = null;
     if (currentTarget.hasPointerCapture?.(id))
       currentTarget.releasePointerCapture(id);
-    const point = (ev) => ({ x: ev.clientX, y: ev.clientY - lift });
+    const point = (ev) => ({ x: ev.clientX, y: ev.clientY - lift(ev) });
     const zoneAt = ({ x, y }) =>
       document.elementFromPoint(x, y)?.closest("[data-drop]") || null;
     const mark = (zone) => {

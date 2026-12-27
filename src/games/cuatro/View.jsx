@@ -49,7 +49,12 @@ export default function Cuatro({ room, act }) {
         marca: s.puntos[p.id],
         nota: `a ${s.serie} ${s.serie === 1 ? "victoria" : "victorias"}`,
       }))}
-      final={final(s, id, (n) => `${n} ${n === 1 ? "victoria" : "victorias"}`)}
+      final={final(
+        s,
+        id,
+        (v) => `${v} ${v === 1 ? "victoria" : "victorias"}`,
+        (p) => TONOS[n(p)][0],
+      )}
       ayuda={
         <>
           <p>
@@ -123,6 +128,9 @@ export default function Cuatro({ room, act }) {
                       tono={TONOS[n(who)]}
                       cara={s.raya?.includes(i) ? 1 : (i * 5 + n(who)) % 6}
                     />
+                    {(s.raya ? s.raya.includes(i) : s.ultima === i) && (
+                      <circle r="37" className="cu-marca" />
+                    )}
                   </g>
                 </g>
               ),

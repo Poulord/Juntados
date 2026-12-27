@@ -17,6 +17,10 @@
   user-select: none;
   -webkit-user-select: none;
 }
+/* La mesa mide lo que la pantalla, aunque el contenido pida más. */
+.table-shell .room-shell > section.mz {
+  flex: none;
+}
 .mz *,
 .mz *::before,
 .mz *::after {

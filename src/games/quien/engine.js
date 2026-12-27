@@ -85,6 +85,16 @@ export default motor({
     if (s.phase === "play" && s.turn === id) {
       const hechas = s.preguntas[id].map((p) => p.cual),
         libres = PREGUNTAS.filter((q) => !hechas.includes(q.id));
+      // Con todo preguntado solo queda arriesgarse.
+      if (!libres.length)
+        return {
+          type: "adivina",
+          quien: GENTE.findIndex((p) =>
+            s.preguntas[id].every(
+              (h) => PREGUNTAS.find((q) => q.id === h.cual).si(p) === h.si,
+            ),
+          ),
+        };
       return { type: "pregunta", cual: libres[azar(libres.length)].id };
     }
     return null;

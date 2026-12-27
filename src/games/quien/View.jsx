@@ -145,7 +145,17 @@ export default function Quien({ room, act }) {
               <>
                 <Retrato p={GENTE[s.mio]} i={s.mio} />
                 <span>
-                  Escondes a <b>{GENTE[s.mio].nombre}</b>
+                  <span className="qu-escondes">
+                    Escondes a <b>{GENTE[s.mio].nombre}</b>
+                  </span>
+                  {q && s.phase === "play" && (
+                    <span className="qu-ultima">
+                      {q.corto}
+                      <b className={ultima.si ? "qu-si" : ""}>
+                        {ultima.si ? "Sí" : "No"}
+                      </b>
+                    </span>
+                  )}
                 </span>
               </>
             ) : (
@@ -194,14 +204,6 @@ export default function Quien({ room, act }) {
                 </button>
               </>
             )}
-            {s.phase === "pausa" && (
-              <button
-                className="mz-boton"
-                onClick={() => act({ type: "otra" })}
-              >
-                Otra ronda
-              </button>
-            )}
           </div>
         </div>
       }
@@ -233,6 +235,30 @@ export default function Quien({ room, act }) {
           );
         })}
       </ul>
+      {s.phase === "pausa" && (
+        <div className="qu-revela" role="status">
+          <h2>
+            {s.ganador === id
+              ? "Esta la ganas tú"
+              : `Esta la gana ${rival.name}`}
+          </h2>
+          <div>
+            {[
+              [`${rival.name} escondía a`, s.suyo],
+              ["Tú escondías a", s.mio],
+            ].map(([t, n]) => (
+              <p key={t}>
+                <Retrato p={GENTE[n]} i={n} />
+                <span>{t}</span>
+                <b>{GENTE[n].nombre}</b>
+              </p>
+            ))}
+          </div>
+          <button className="mz-boton" onClick={() => act({ type: "otra" })}>
+            Otra ronda
+          </button>
+        </div>
+      )}
       {hoja === "preguntas" && mio && (
         <Hoja titulo="¿Qué preguntas?" cerrar={() => setHoja(null)}>
           {grupos.map((g) => (

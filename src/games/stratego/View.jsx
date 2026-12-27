@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import Mesa, { Encaja, Hoja, nombreDe } from "../mesa/Mesa.jsx";
+import Mesa, { Encaja, Hoja, nombreDe, useBorrador } from "../mesa/Mesa.jsx";
 import { useDrag } from "../drag.js";
 import { LAGOS, TIPOS, destinos, formacion } from "./engine.js";
 import "./style.css";
@@ -243,8 +243,8 @@ function Tablero({ children }) {
   );
 }
 
-function Colocar({ s, id, act }) {
-  const [orden, setOrden] = useState(formacion),
+function Colocar({ s, id, act, sala }) {
+  const [orden, setOrden, olvida] = useBorrador(sala + "-stratego", formacion),
     [sel, setSel] = useState(null),
     tono = TONOS[s.lado],
     cambia = (a, b) => {
@@ -308,7 +308,10 @@ function Colocar({ s, id, act }) {
             </button>
             <button
               className="mz-boton"
-              onClick={() => act({ type: "listo", orden })}
+              onClick={() => {
+                olvida();
+                act({ type: "listo", orden });
+              }}
             >
               ¡A formar!
             </button>
@@ -498,7 +501,7 @@ export default function Stratego({ room, act }) {
       }
     >
       {s.phase === "colocar" ? (
-        <Colocar s={s} id={id} act={act} />
+        <Colocar s={s} id={id} act={act} sala={room.code} />
       ) : (
         <Encaja ratio={1} max={900}>
           <div className="st-tablero">
@@ -573,7 +576,19 @@ export default function Stratego({ room, act }) {
               })}
             </Tablero>
             {duelo && (
-              <div className={"st-duelo st-" + duelo.r} role="status">
+              <button
+                type="button"
+                className={
+                  "st-duelo st-" +
+                  duelo.r +
+                  (duelo.r === "igual"
+                    ? ""
+                    : (duelo.lado === s.lado) === (duelo.r !== "pierde")
+                      ? " st-bien"
+                      : " st-mal")
+                }
+                onClick={() => setDuelo(null)}
+              >
                 <span className="st-ataca">
                   <Pieza f={{ tipo: duelo.ataca }} tono={TONOS[duelo.lado]} />
                 </span>
@@ -596,11 +611,25 @@ export default function Stratego({ room, act }) {
                     tono={TONOS[1 - duelo.lado]}
                   />
                 </span>
-              </div>
+              </button>
             )}
           </div>
         </Encaja>
       )}
+      {s.phase !== "colocar" &&
+        [s.lado, 1 - s.lado].map((l, k) => (
+          <div key={l} className={"st-lateral st-lateral-" + k}>
+            <h3>{k ? rival.name : "Tus bajas"}</h3>
+            <div>
+              {[...s.caidas]
+                .filter((c) => c.lado === l)
+                .sort((a, b) => (+b.tipo || 0) - (+a.tipo || 0))
+                .map((c, i) => (
+                  <Pieza key={i} f={c} tono={TONOS[l]} />
+                ))}
+            </div>
+          </div>
+        ))}
       {drag.ghost && s.phase === "batalla" && (
         <div
           className="mz-fantasma st-arrastra"

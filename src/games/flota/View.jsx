@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import Mesa, { Encaja, nombreDe } from "../mesa/Mesa.jsx";
+import Mesa, { Encaja, useBorrador } from "../mesa/Mesa.jsx";
 import { useDrag } from "../drag.js";
 import { BARCOS, LADO, cabe, casillas, flotaAzar } from "./engine.js";
 import "./style.css";
@@ -58,6 +58,20 @@ export function Barco({ i, caido }) {
           <path d="M20 12h22l8 8-8 8H20z" fill="#fff" />
           <path d="M38 14l7 6-7 6z" fill="#8fd3f4" />
         </>
+      )}
+      {caido && (
+        <g className="fl-humo">
+          <path d={`M${L / 2 - 4} 2l7 11-9 7 10 9-6 9`} className="fl-grieta" />
+          {[0.25, 0.5, 0.75].map((x, k) => (
+            <circle
+              key={k}
+              cx={L * x}
+              cy="14"
+              r={9 + k * 2}
+              style={{ animationDelay: k * -0.7 + "s" }}
+            />
+          ))}
+        </g>
       )}
     </g>
   );
@@ -132,9 +146,9 @@ function Mar({ barcos, tiros = [], ultimo, fantasma, children, etiqueta }) {
   );
 }
 
-function Colocar({ s, id, act }) {
+function Colocar({ s, id, act, sala }) {
   const caja = useRef(null),
-    [flota, setFlota] = useState(flotaAzar),
+    [flota, setFlota, olvida] = useBorrador(sala + "-flota", flotaAzar),
     [sel, setSel] = useState(null),
     [sombra, setSombra] = useState(null),
     agarre = useRef(0);
@@ -198,10 +212,12 @@ function Colocar({ s, id, act }) {
   }
   if (s.mapas[id].listo)
     return (
-      <Encaja ratio={1} max={620}>
-        <Mar barcos={s.mapas[id].barcos} />
-        <p className="fl-espera">Flota lista. Esperando al enemigo…</p>
-      </Encaja>
+      <>
+        <Encaja ratio={1} max={620}>
+          <Mar barcos={s.mapas[id].barcos} />
+        </Encaja>
+        <p className="mz-pie fl-espera">Flota lista. Esperando al enemigo…</p>
+      </>
     );
   return (
     <>
@@ -265,7 +281,10 @@ function Colocar({ s, id, act }) {
         </button>
         <button
           className="mz-boton"
-          onClick={() => act({ type: "listo", flota })}
+          onClick={() => {
+            olvida();
+            act({ type: "listo", flota });
+          }}
         >
           ¡Zarpamos!
         </button>
@@ -386,7 +405,7 @@ export default function Flota({ room, act }) {
       }
     >
       {s.phase === "colocar" ? (
-        <Colocar s={s} id={id} act={act} />
+        <Colocar s={s} id={id} act={act} sala={room.code} />
       ) : (
         <>
           <div className="fl-pestanas" role="group" aria-label="Qué mar ver">
