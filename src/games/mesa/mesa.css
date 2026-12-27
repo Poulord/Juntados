@@ -1,0 +1,558 @@
+/* Comportamiento común. El aspecto lo pone cada juego con las variables --mz-*. */
+.mz {
+  --mz-fondo: #14466b;
+  --mz-barra: #0c2f49;
+  --mz-tinta: #fff;
+  --mz-acento: #ffc629;
+  --mz-sobre: #17130f;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 36px);
+  height: calc(100dvh - 36px);
+  overflow: hidden;
+  font-family: Rubik, "Trebuchet MS", system-ui, sans-serif;
+  color: var(--mz-tinta);
+  background: var(--mz-fondo);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mz *,
+.mz *::before,
+.mz *::after {
+  box-sizing: border-box;
+}
+.mz p,
+.mz h2,
+.mz h3,
+.mz ul,
+.mz ol {
+  margin: 0;
+  padding: 0;
+}
+.mz ul,
+.mz ol {
+  list-style: none;
+}
+.mz h2,
+.mz h3 {
+  font-family: "Bagel Fat One", Rubik, "Arial Black", sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.mz button {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.mz button:disabled {
+  cursor: default;
+}
+.mz :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #17130f;
+}
+.mz-barra {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 4px 12px;
+  background: var(--mz-barra);
+}
+.mz-pista {
+  flex: 1;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.mz-tuyo {
+  color: var(--mz-acento);
+}
+.mz-barra button {
+  flex: none;
+  min-height: 44px;
+  padding: 4px 13px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.mz-barra .mz-icono {
+  width: 44px;
+  padding: 8px;
+}
+.mz-icono svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.mz-boton,
+.mz .mz-boton {
+  min-height: 48px;
+  padding: 8px 22px 11px;
+  border: 3px solid #17130f;
+  border-radius: 13px;
+  background: var(--mz-acento);
+  color: var(--mz-sobre);
+  font-weight: 700;
+  font-size: 17px;
+  box-shadow: 0 5px 0 #17130f;
+}
+.mz .mz-boton:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #17130f;
+}
+.mz .mz-boton:disabled {
+  opacity: 0.5;
+}
+.mz .mz-boton.mz-claro {
+  background: #fff;
+  color: #17130f;
+}
+.mz-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Asientos */
+.mz .mz-asientos {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px 2px;
+}
+.mz-asientos li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 220px;
+  min-width: 0;
+  padding: 5px 12px 5px 7px;
+  border: 3px solid #17130f;
+  border-radius: 13px;
+  background: #fff;
+  color: #17130f;
+  transition: transform 0.25s;
+}
+.mz-asientos .mz-activo {
+  background: var(--mz-acento);
+  transform: translateY(3px);
+  box-shadow: 0 0 0 3px #fff;
+}
+.mz-asientos .mz-eliminado {
+  opacity: 0.5;
+}
+.mz-asientos .mz-muneco {
+  flex: none;
+  width: 30px;
+  height: 44px;
+}
+.mz-activo .mz-muneco {
+  animation: mz-salta 0.7s infinite alternate ease-in-out;
+}
+.mz-asientos span {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.15;
+}
+.mz-asientos b,
+.mz-asientos small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mz-asientos strong {
+  font:
+    400 25px/1 "Bagel Fat One",
+    Rubik,
+    sans-serif;
+}
+.mz-asientos.mz-compacto li {
+  flex-basis: 118px;
+}
+@keyframes mz-salta {
+  to {
+    transform: translateY(-5px) rotate(4deg);
+  }
+}
+
+.mz-centro {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mz-hueco {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.mz-encaja {
+  position: relative;
+  flex: none;
+}
+.mz-pie {
+  flex: none;
+  padding: 8px 12px 12px;
+}
+.mz-aviso {
+  position: absolute;
+  z-index: 30;
+  top: 42%;
+  left: 50%;
+  max-width: 88%;
+  width: -moz-max-content;
+  width: max-content;
+  padding: 13px 26px 15px;
+  border: 4px solid #17130f;
+  border-radius: 16px;
+  background: #fff;
+  color: #17130f;
+  text-align: center;
+  font:
+    400 27px/1.12 "Bagel Fat One",
+    Rubik,
+    sans-serif;
+  box-shadow: 0 7px 0 #17130f;
+  pointer-events: none;
+  animation: mz-pum 1.7s both cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.mz-bien {
+  background: #7ed08f;
+}
+.mz-mal {
+  background: #ff8d74;
+}
+.mz-fiesta {
+  background: #ffc629;
+}
+@keyframes mz-pum {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(-9deg);
+  }
+  14%,
+  86% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -90%) rotate(-2deg);
+  }
+}
+
+.mz-reloj {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+}
+.mz-reloj svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.mz-reloj circle {
+  fill: #fff;
+  stroke: #17130f55;
+  stroke-width: 6;
+}
+.mz-reloj .mz-aguja {
+  fill: none;
+  stroke: #2fa36b;
+  transition: stroke-dashoffset 0.2s linear;
+}
+.mz-prisa .mz-aguja {
+  stroke: #ee4b2b;
+}
+.mz-prisa {
+  animation: mz-late 0.5s infinite alternate;
+}
+@keyframes mz-late {
+  to {
+    transform: scale(1.12);
+  }
+}
+.mz-reloj b {
+  position: relative;
+  color: #17130f;
+  font-size: 17px;
+}
+
+/* Final */
+.mz-final {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  overflow: auto;
+  padding: 14px;
+  background: #17130fb8;
+}
+.mz-final-caja {
+  position: relative;
+  margin: auto;
+  width: 100%;
+  max-width: 620px;
+  padding: 22px 18px;
+  border: 5px solid #17130f;
+  border-radius: 22px;
+  background: #fff;
+  color: #17130f;
+  text-align: center;
+  box-shadow: 0 10px 0 #17130f;
+  animation: mz-sube 0.5s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+@keyframes mz-sube {
+  from {
+    transform: translateY(60px) scale(0.8);
+    opacity: 0;
+  }
+}
+.mz-final h2 {
+  font-size: 36px;
+}
+.mz-final p {
+  margin-top: 6px;
+}
+.mz .mz-podio {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px 14px;
+  margin: 14px 0 18px;
+}
+.mz-podio li {
+  display: grid;
+  justify-items: center;
+  width: 92px;
+  padding-bottom: 4px;
+}
+.mz-podio .mz-muneco {
+  width: 56px;
+  height: 88px;
+}
+.mz-podio .mz-gana .mz-muneco {
+  width: 74px;
+  height: 116px;
+  animation: mz-salta 0.4s infinite alternate ease-in-out;
+}
+.mz-podio b {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-top: 6px;
+  border-top: var(--alto) solid #ffc629;
+}
+.mz-podio span {
+  font-size: 14px;
+}
+.mz-confeti i {
+  position: fixed;
+  z-index: 1;
+  top: -20px;
+  width: 11px;
+  height: 17px;
+  animation: mz-cae 3s linear 2 both;
+}
+@keyframes mz-cae {
+  to {
+    transform: translate(40px, 105vh) rotate(760deg);
+  }
+}
+
+/* Hojas */
+.mz-hoja-veil {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  padding: 14px;
+  overflow: auto;
+  background: #17130fb8;
+}
+.mz-hoja {
+  margin: auto;
+  width: 100%;
+  max-width: 640px;
+  padding: 0 20px 22px;
+  border: 5px solid #17130f;
+  border-radius: 20px;
+  background: #fff;
+  color: #17130f;
+  line-height: 1.45;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.mz-hoja > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -20px 14px;
+  padding: 12px 20px;
+  border-bottom: 4px solid #17130f;
+  border-radius: 14px 14px 0 0;
+  background: #ffc629;
+}
+.mz-hoja > header h2 {
+  font-size: 25px;
+}
+.mz-hoja > header button {
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 3px solid #17130f;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 700;
+}
+.mz-hoja h3 {
+  margin: 18px 0 6px;
+  font-size: 21px;
+}
+.mz-hoja p + p {
+  margin-top: 8px;
+}
+.mz-hoja ol {
+  counter-reset: paso;
+}
+.mz-hoja ol li {
+  position: relative;
+  padding: 5px 0 5px 40px;
+}
+.mz-hoja ol li::before {
+  counter-increment: paso;
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 3px solid #17130f;
+  border-radius: 50%;
+  background: #8fd3f4;
+  font-weight: 700;
+  line-height: 1;
+}
+.mz-hoja ul:not([class]) li {
+  padding: 4px 0 4px 16px;
+  border-left: 5px solid #ffc629;
+  margin: 6px 0;
+}
+.mz-hoja .mz-ejemplo {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 3px solid #17130f;
+  border-radius: 12px;
+  background: #ffe7a3;
+}
+.mz-fantasma {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+@media (max-width: 600px) {
+  .mz-barra {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .mz-pista {
+    font-size: 15.5px;
+  }
+  .mz-barra button {
+    padding: 3px 9px;
+    font-size: 14px;
+  }
+  .mz .mz-asientos {
+    gap: 5px;
+    padding: 6px 8px 2px;
+  }
+  .mz-asientos li {
+    gap: 4px;
+    padding: 3px 7px 3px 3px;
+    border-width: 2px;
+    font-size: 14px;
+  }
+  .mz-asientos .mz-muneco {
+    width: 24px;
+    height: 36px;
+  }
+  .mz-asientos small {
+    font-size: 11.5px;
+  }
+  .mz-asientos strong {
+    font-size: 21px;
+  }
+  .mz-asientos.mz-compacto {
+    flex-wrap: wrap;
+  }
+  .mz-asientos.mz-compacto li {
+    flex: 0 1 85px;
+  }
+  .mz-asientos.mz-compacto small:empty {
+    display: none;
+  }
+  .mz-aviso {
+    padding: 10px 17px 12px;
+    font-size: 22px;
+  }
+  .mz-final h2 {
+    font-size: 29px;
+  }
+  .mz-pie {
+    padding: 6px 8px 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mz *,
+  .mz *::before {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+  .mz .mz-aviso {
+    animation: none !important;
+    transform: translate(-50%, -50%);
+  }
+  .mz-confeti {
+    display: none;
+  }
+}
