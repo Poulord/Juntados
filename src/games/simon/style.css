@@ -1,0 +1,93 @@
+/* El juguete ochentero encima de una alfombra. */
+.mz-simon {
+  --mz-fondo: #6b2f6e;
+  --mz-barra: #3f1a42;
+  background: repeating-linear-gradient(
+    45deg,
+    #6b2f6e 0 34px,
+    #7b3a7d 34px 68px,
+    #ee7b3a 68px 80px,
+    #ffc629 80px 88px
+  );
+}
+.si-juguete {
+  width: 100%;
+  height: 100%;
+}
+.si-tecla {
+  outline: none;
+  touch-action: manipulation;
+}
+.si-tecla path:first-child {
+  stroke: #17130f;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  filter: brightness(0.72);
+}
+.si-libre {
+  cursor: pointer;
+}
+.si-dibujo {
+  fill: #17130f;
+  opacity: 0.55;
+}
+.si-luz path:first-child {
+  filter: brightness(1.45) drop-shadow(0 0 22px #fff);
+  stroke: #fff;
+}
+.si-luz .si-dibujo {
+  fill: #fff;
+  opacity: 1;
+}
+.si-tecla:focus-visible path:first-child {
+  stroke: #fff;
+  stroke-width: 10;
+}
+.si-centro {
+  position: absolute;
+  top: 33%;
+  left: 33%;
+  width: 34%;
+  height: 34%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.si-centro b {
+  font:
+    400 64px/1 "Bagel Fat One",
+    Rubik,
+    sans-serif;
+  color: #ff6a4d;
+}
+.si-centro span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 110px;
+}
+.si-centro i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6d625b;
+}
+.si-centro .si-hecho {
+  background: #7ed08f;
+}
+.si-centro .mz-boton {
+  padding: 8px 14px 11px;
+}
+@media (max-width: 600px) {
+  .si-centro b {
+    font-size: 46px;
+  }
+  .si-centro .mz-boton {
+    font-size: 15px;
+    padding: 6px 10px 9px;
+  }
+}

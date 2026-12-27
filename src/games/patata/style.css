@@ -1,0 +1,211 @@
+/* Merienda de cocina: mantel de cuadros. */
+.mz-patata {
+  --mz-fondo: #c93a22;
+  --mz-barra: #7c1f10;
+  background:
+    linear-gradient(90deg, #ffffff2e 50%, transparent 50%) 0 0/72px 72px,
+    linear-gradient(#ffffff2e 50%, transparent 50%) 0 0/72px 72px,
+    #d8482d;
+}
+.pa-corro {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.pa-mesa {
+  position: absolute;
+  top: 16%;
+  right: 17%;
+  bottom: 20%;
+  left: 17%;
+  border: 7px solid #17130f;
+  border-radius: 50%;
+  background: #f2c879;
+  box-shadow:
+    inset 0 0 0 14px #ffe0a0,
+    0 14px 0 #17130f;
+}
+.pa-sitio {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: 92px;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  line-height: 1.1;
+}
+.pa-sitio .mz-muneco {
+  width: 54px;
+  height: 78px;
+}
+.pa-sitio b {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 9px 3px;
+  border: 3px solid #17130f;
+  border-radius: 9px;
+  background: #fff;
+  color: #17130f;
+}
+.pa-tiene b {
+  background: #ffc629;
+}
+.pa-tiene .mz-muneco {
+  animation: pa-tiembla 0.12s infinite alternate;
+}
+.pa-fuera {
+  opacity: 0.6;
+}
+.pa-sitio span {
+  display: flex;
+  gap: 2px;
+  min-height: 16px;
+  padding-top: 3px;
+  font-weight: 700;
+}
+.pa-sitio span svg {
+  width: 15px;
+  fill: #ffc629;
+  stroke: #17130f;
+  stroke-width: 2.5;
+}
+.pa-vuela {
+  position: absolute;
+  width: 21%;
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.35s cubic-bezier(0.3, 0, 0.5, 1),
+    top 0.35s cubic-bezier(0.3, 1.8, 0.6, 1);
+}
+.pa-patata {
+  position: relative;
+  display: block;
+  width: 100%;
+  animation: pa-tiembla var(--temblor) infinite alternate;
+}
+@keyframes pa-tiembla {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg) translateY(-2px);
+  }
+}
+.pa-humo {
+  animation: pa-humo 1.2s infinite linear;
+}
+@keyframes pa-humo {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+}
+.pa-estallido {
+  position: absolute;
+  top: -75%;
+  left: -75%;
+  width: 250%;
+  animation: pa-bum 0.5s cubic-bezier(0.2, 1.7, 0.5, 1);
+}
+.pa-boom .pa-patata {
+  animation: none;
+}
+@keyframes pa-bum {
+  from {
+    transform: scale(0) rotate(-90deg);
+  }
+}
+.pa-pregunta {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 12px 16px 16px;
+  border: 5px solid #17130f;
+  border-radius: 19px;
+  background: #fff;
+  color: #17130f;
+  text-align: center;
+  opacity: 0.85;
+}
+.pa-mia {
+  opacity: 1;
+  box-shadow: 0 0 0 5px #ffc629;
+}
+.pa-pregunta h2 {
+  min-height: 2.2em;
+  display: grid;
+  place-items: center;
+  margin-bottom: 9px;
+  font-size: 24px;
+}
+.pa-pregunta > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.pa-pregunta .pa-dos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mz .pa-pregunta button {
+  min-height: 58px;
+  padding: 6px 8px;
+  border: 3px solid #17130f;
+  border-radius: 12px;
+  background: #8fd3f4;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.mz .pa-pregunta button:nth-child(2) {
+  background: #ff9ec4;
+}
+.mz .pa-pregunta button:nth-child(3) {
+  background: #7ed08f;
+}
+.mz .pa-pregunta button:nth-child(4) {
+  background: #ffc629;
+}
+.mz .pa-pregunta button:disabled {
+  filter: grayscale(0.7);
+}
+@media (max-width: 600px) {
+  .pa-hueco {
+    align-items: stretch;
+  }
+  .pa-hueco .mz-encaja {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .pa-pregunta h2 {
+    font-size: 19px;
+  }
+  .pa-pregunta > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pa-sitio {
+    width: 70px;
+    font-size: 12px;
+  }
+  .pa-sitio .mz-muneco {
+    width: 38px;
+    height: 56px;
+  }
+  .pa-sitio b {
+    padding: 1px 6px 2px;
+    border-width: 2px;
+  }
+  .pa-sitio span svg {
+    width: 12px;
+  }
+  .pa-vuela {
+    width: 27%;
+  }
+}
