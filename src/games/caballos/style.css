@@ -1,0 +1,964 @@
+/* Caseta de feria: toldo a rayas, bombillas y pista de caballitos pintados. */
+@import url("https://fonts.googleapis.com/css2?family=Shrikhand&family=Rubik:wght@400;500;700;800&display=swap");
+
+.table-caballos {
+  --table-bg: #7d1620;
+}
+.cab {
+  --cab-ink: #2a1714;
+  --cab-crema: #fff1cf;
+  --cab-rojo: #c22a30;
+  --cab-verde: #0f6f6c;
+  --cab-calle: 68px;
+  --cab-ancho: 58px;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 36px);
+  height: calc(100dvh - 36px);
+  overflow: hidden;
+  font-family: Rubik, system-ui, sans-serif;
+  color: var(--cab-ink);
+  background: var(--cab-verde);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.cab *,
+.cab *::before,
+.cab *::after {
+  box-sizing: border-box;
+}
+.cab h1,
+.cab h2,
+.cab p,
+.cab ul,
+.cab ol,
+.cab fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  letter-spacing: 0;
+}
+.cab svg {
+  display: block;
+}
+.cab button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+.cab button:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 4px var(--cab-ink);
+}
+.cab .cab-toldo {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 58px;
+  padding: 0 8px 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cab-rojo) 0 30px,
+    var(--cab-crema) 30px 60px
+  );
+  border-bottom: 3px solid var(--cab-ink);
+}
+.cab .cab-toldo::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+  background: radial-gradient(
+      circle at 9px 5px,
+      #ffe27a 0 4px,
+      var(--cab-ink) 4.5px 6px,
+      #0000 6.5px
+    )
+    0 0/18px 12px;
+}
+.cab .cab-toldo h1 {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 6px 0 0;
+  padding: 0 10px;
+  white-space: nowrap;
+  font:
+    400 21px/1 Shrikhand,
+    "Cooper Black",
+    serif;
+  color: #ffd75e;
+  background: var(--cab-ink);
+  border-radius: 6px;
+}
+.cab .cab-toldo h1 small {
+  font:
+    700 13px/1 Rubik,
+    system-ui,
+    sans-serif;
+  color: #fff;
+}
+.cab .cab-toldo button {
+  height: 44px;
+  margin-top: 6px;
+  padding: 0 9px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid var(--cab-ink);
+  border-radius: 6px;
+}
+
+/* Pista */
+.cab .cab-pista {
+  flex: none;
+  padding-top: 13px;
+  background: #8fd0cf;
+  border-bottom: 3px solid var(--cab-ink);
+}
+.cab .cab-tapadas {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(var(--casillas), 1fr) 1.35fr;
+  align-items: center;
+  justify-items: center;
+  height: 52px;
+}
+.cab .cab-tapada {
+  width: 29px;
+  max-width: 88%;
+}
+.cab .cab-abierta {
+  animation: cab-voltea 0.4s ease-out;
+}
+@keyframes cab-voltea {
+  from {
+    transform: scaleX(0) translateY(-8px);
+  }
+}
+.cab .cab-letrero {
+  padding: 3px 0;
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  overflow: visible;
+  white-space: nowrap;
+}
+.cab .cab-calle {
+  display: block;
+  width: 100%;
+  height: var(--cab-calle);
+  padding: 0;
+  text-align: left;
+  border: 0;
+  border-top: 2px solid var(--cab-ink);
+  border-radius: 0;
+  background: #f3d79c;
+}
+.cab button.cab-calle {
+  cursor: pointer;
+}
+.cab .cab-valla {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 19px;
+  padding: 0 7px;
+  background: #fff;
+  font-size: 12px;
+  line-height: 19px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cab .cab-valla svg {
+  flex: none;
+  width: 17px;
+}
+.cab .cab-valla i {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  font-style: normal;
+}
+.cab .cab-valla u {
+  flex: none;
+  padding: 0 5px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  align-self: center;
+  border-radius: 3px;
+  background: #ded3bb;
+}
+.cab .cab-valla .cab-yo {
+  background: var(--cab-ink);
+  color: #ffd75e;
+}
+.cab .cab-rail {
+  position: relative;
+  display: block;
+  height: calc(100% - 19px);
+  background:
+    linear-gradient(#0000 78%, #a87a3f 78% 88%, #0000 88%),
+    linear-gradient(
+      90deg,
+      #8fd0cf calc(var(--tramo) * 1.35),
+      #0000 0 calc(100% - var(--tramo) * 1.35),
+      #ffd75e 0
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #a87a3f99 calc(var(--tramo) * 1.35) calc(var(--tramo) * 1.35 + 1.5px),
+      #0000 calc(var(--tramo) * 1.35 + 1.5px) calc(var(--tramo) * 2.35)
+    );
+}
+.cab .cab-rail::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% - var(--tramo) * 1.35);
+  width: 14px;
+  background: conic-gradient(
+      var(--cab-ink) 25%,
+      #fff 0 50%,
+      var(--cab-ink) 0 75%,
+      #fff 0
+    )
+    0 0/14px 14px;
+}
+.cab .cab-corredor {
+  position: absolute;
+  z-index: 1;
+  bottom: 3px;
+  width: var(--cab-ancho);
+  margin-left: calc(var(--cab-ancho) * -0.5);
+  transition: left 0.55s cubic-bezier(0.3, 0, 0.3, 1.25);
+}
+.cab .cab-bote {
+  display: block;
+  transform-origin: 50% 100%;
+}
+.cab .cab-mueve .cab-bote {
+  animation: cab-galope 0.6s ease-in-out;
+}
+@keyframes cab-galope {
+  25% {
+    transform: rotate(-11deg) translateY(-5px);
+  }
+  65% {
+    transform: rotate(9deg);
+  }
+}
+.cab .cab-susto .cab-bote {
+  animation: cab-susto 0.25s linear 4;
+}
+@keyframes cab-susto {
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+.cab .cab-mia {
+  background: #ffe9a8;
+}
+.cab .cab-mia .cab-valla {
+  background: #ffd75e;
+}
+.cab .cab-encima,
+.cab button.cab-calle:hover {
+  background: #fff6db;
+}
+.cab .cab-encima {
+  box-shadow: inset 0 0 0 4px var(--cab-rojo);
+}
+.cab .cab-ganadora {
+  background: #ffd75e;
+}
+.cab .cab-ganadora .cab-bote {
+  animation: cab-triunfo 0.5s ease-in-out infinite alternate;
+}
+@keyframes cab-triunfo {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg) translateY(-6px);
+  }
+}
+
+/* Mostrador */
+.cab .cab-mostrador {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 6px;
+  padding: 6px 10px;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  color: #fff;
+}
+.cab .cab-apuesta,
+.cab .cab-espera {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  text-align: center;
+}
+.cab .cab-paso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cab .cab-paso > button {
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--cab-crema);
+  border: 3px solid var(--cab-ink);
+  border-radius: 50%;
+}
+.cab .cab-paso > button:not(:disabled) {
+  color: var(--cab-ink);
+}
+.cab .cab-suelto {
+  display: inline-flex;
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.2s;
+}
+.cab .cab-cogido {
+  position: relative;
+  z-index: 9;
+  cursor: grabbing;
+  transition: none;
+  pointer-events: none;
+}
+.cab .cab-boleto {
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 128px;
+  height: 58px;
+  padding: 0 16px;
+  color: var(--cab-ink);
+  background:
+    radial-gradient(circle at 0 50%, #0000 7px, #ffd75e 7.5px) left/51% 100%
+      no-repeat,
+    radial-gradient(circle at 100% 50%, #0000 7px, #ffd75e 7.5px) right/51% 100%
+      no-repeat;
+  filter: drop-shadow(0 3px 0 var(--cab-ink));
+}
+.cab .cab-boleto b {
+  font:
+    400 36px/1 Shrikhand,
+    "Cooper Black",
+    serif;
+}
+.cab .cab-boleto i {
+  font-style: normal;
+  font-weight: 700;
+}
+.cab .cab-pista-texto,
+.cab .cab-espera p {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.cab .cab-fila {
+  display: flex;
+  gap: 8px;
+}
+.cab .cab-b {
+  min-height: 48px;
+  padding: 6px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.15;
+  background: var(--cab-crema);
+  border: 3px solid var(--cab-ink);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 var(--cab-ink);
+}
+.cab button.cab-b {
+  color: var(--cab-ink);
+}
+.cab .cab-b:disabled {
+  opacity: 1;
+  background: #a9bfb8;
+  color: #2a1714aa;
+}
+.cab .cab-b:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+.cab button.cab-b-si:not(:disabled) {
+  background: #ffd75e;
+}
+.cab button.cab-b-no {
+  background: var(--cab-rojo);
+  color: #fff;
+}
+.cab .cab-suave {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.cab .cab-carrera {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.cab .cab-mazo {
+  flex: none;
+  display: flex;
+  gap: 8px;
+}
+.cab .cab-mazo > svg,
+.cab .cab-robar,
+.cab .cab-ultima {
+  width: 88px;
+}
+.cab .cab-robar {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+@keyframes cab-llama {
+  to {
+    transform: translateY(-5px);
+  }
+}
+.cab .cab-robar span {
+  animation: cab-llama 0.9s ease-in-out infinite alternate;
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 36%;
+  padding: 6px 0;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--cab-ink);
+  background: #ffd75e;
+  border: 2px solid var(--cab-ink);
+}
+.cab .cab-robar:disabled {
+  opacity: 0.6;
+}
+.cab .cab-robar:disabled span {
+  animation: none;
+}
+.cab .cab-ultima {
+  min-height: 136px;
+  animation: cab-saca 0.35s ease-out;
+}
+@keyframes cab-saca {
+  from {
+    transform: translateX(-90px) scaleX(0.1);
+  }
+}
+.cab .cab-feriante {
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
+  display: grid;
+  gap: 12px;
+  text-align: center;
+}
+.cab .cab-grito {
+  padding: 12px 8px;
+  font:
+    400 21px/1.15 Shrikhand,
+    "Cooper Black",
+    serif;
+  background: #fff;
+  border: 3px solid var(--cab-ink);
+  border-radius: 14px;
+  color: var(--cab-ink);
+  animation: cab-grita 0.25s cubic-bezier(0.2, 1.7, 0.5, 1);
+}
+@keyframes cab-grita {
+  from {
+    transform: scale(0.7) rotate(-4deg);
+  }
+}
+
+/* Carteles */
+.cab .cab-velo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  background: #2a1714aa;
+}
+.cab .cab-velo-pago {
+  z-index: 10;
+}
+.cab .cab-cartel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 100%;
+  overflow: auto;
+  padding: 16px 14px 20px;
+  background: var(--cab-crema);
+  border: 4px solid var(--cab-ink);
+  outline: 5px dotted #ffd75e;
+  outline-offset: -10px;
+  animation: cab-baja 0.35s ease-out;
+}
+@keyframes cab-baja {
+  from {
+    transform: translateY(-60%);
+  }
+}
+.cab .cab-cartel h2 {
+  text-align: center;
+  font:
+    400 30px/1.05 Shrikhand,
+    "Cooper Black",
+    serif;
+  color: var(--cab-rojo);
+}
+.cab .cab-cartel > .cab-b,
+.cab .cab-cartel > .cab-suave {
+  align-self: center;
+  text-align: center;
+}
+/* Con doce personas la lista se desplaza y el botón sigue a mano. */
+.cab .cab-cartel > .cab-b {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  flex: none;
+}
+.cab .cab-gana {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.cab .cab-gana svg {
+  flex: none;
+  width: 92px;
+}
+.cab .cab-clasificacion .cab-gana h2 {
+  min-width: 0;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+.cab .cab-titular {
+  text-align: center;
+  font-size: 18px;
+}
+.cab .cab-titular b {
+  display: block;
+  font:
+    400 27px/1.1 Shrikhand,
+    "Cooper Black",
+    serif;
+}
+.cab .cab-pendiente {
+  padding: 7px;
+  text-align: center;
+  font-weight: 700;
+  background: #ffd75e;
+}
+.cab .cab-cuentas li {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) 1.4fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 2px 6px;
+  border-bottom: 2px solid #2a171433;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.cab .cab-quien {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 15px;
+}
+.cab .cab-quien b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cab .cab-quien svg {
+  flex: none;
+  width: 20px;
+}
+.cab .cab-cuentas strong {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 19px;
+}
+.cab .cab-cuentas strong svg {
+  width: 18px;
+}
+.cab .cab-cuentas .cab-yo,
+.cab .cab-tabla .cab-yo {
+  background: #ffd75e;
+}
+.cab .cab-bandeja {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 4px 10px;
+  background: #b9c4c4;
+  border: 3px solid var(--cab-ink);
+  border-radius: 30px;
+}
+.cab .cab-bandeja b {
+  font:
+    400 30px/1 Shrikhand,
+    "Cooper Black",
+    serif;
+}
+.cab .cab-vaso-suelto svg {
+  width: 42px;
+}
+.cab .cab-gente {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  gap: 8px;
+}
+.cab .cab-muchos {
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 6px;
+}
+.cab .cab-pago > .cab-b {
+  align-self: stretch;
+}
+.cab .cab-gente li {
+  position: relative;
+  border: 3px solid var(--cab-ink);
+  border-radius: 10px;
+  background: #fff;
+}
+.cab .cab-sirve {
+  display: grid;
+  width: 100%;
+  min-height: 66px;
+  padding: 6px 4px;
+  place-items: center;
+  border: 0;
+  background: none;
+  border-radius: 8px;
+}
+.cab .cab-sirve:disabled {
+  opacity: 1;
+}
+.cab .cab-sirve span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.cab .cab-sirve b {
+  font:
+    400 24px/1 Shrikhand,
+    "Cooper Black",
+    serif;
+  color: var(--cab-rojo);
+}
+.cab .cab-quita {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  border: 0;
+  border-top: 2px solid var(--cab-ink);
+  background: #f0dcb0;
+  border-radius: 0 0 7px 7px;
+}
+.cab .cab-tabla li {
+  display: grid;
+  grid-template-columns: 34px 1fr auto 54px;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 2px 8px;
+  border-bottom: 2px solid #2a171433;
+}
+.cab .cab-tabla b {
+  font:
+    400 23px/1 Shrikhand,
+    "Cooper Black",
+    serif;
+  color: var(--cab-rojo);
+}
+.cab .cab-tabla span {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cab .cab-tabla strong {
+  text-align: right;
+  font-size: 20px;
+}
+.cab .cab-historial {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.cab .cab-historial span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 700;
+}
+.cab .cab-historial svg {
+  width: 26px;
+}
+.cab fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.cab legend {
+  padding: 4px 0;
+  font-weight: 700;
+}
+.cab fieldset button {
+  flex: 1;
+  min-height: 46px;
+  min-width: 44px;
+  padding: 4px 8px;
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid var(--cab-ink);
+  border-radius: 7px;
+}
+.cab fieldset button[aria-pressed="true"] {
+  background: var(--cab-ink);
+  color: #ffd75e;
+}
+.cab .cab-cartel-ayuda {
+  height: 100%;
+  max-height: 640px;
+  overflow: hidden;
+}
+.cab .cab-cartel-ayuda header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cab .cab-cerrar {
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid var(--cab-ink);
+  border-radius: 7px;
+}
+.cab .cab-pagina {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 15px;
+}
+.cab .cab-pagina p {
+  padding-bottom: 12px;
+  line-height: 1.42;
+}
+.cab .cab-pagina section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cab .cab-dibujo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 74px;
+}
+.cab .cab-dibujo svg {
+  width: 46px;
+}
+.cab .cab-dibujo svg[viewBox^="-4"] {
+  width: 88px;
+}
+.cab .cab-dibujo svg[viewBox$="34"] {
+  width: 32px;
+}
+.cab .cab-atras {
+  transform: rotate(-10deg);
+}
+.cab .cab-doble {
+  font:
+    400 44px/1 Shrikhand,
+    "Cooper Black",
+    serif;
+  color: var(--cab-rojo);
+}
+
+@media (min-height: 740px) and (max-width: 799px) {
+  .cab {
+    --cab-calle: 88px;
+    --cab-ancho: 66px;
+  }
+  .cab .cab-tapadas {
+    height: 62px;
+  }
+  .cab .cab-tapada {
+    width: 34px;
+  }
+}
+@media (min-width: 800px) {
+  .cab {
+    --cab-calle: 93px;
+    --cab-ancho: 90px;
+  }
+  .cab .cab-toldo {
+    height: 72px;
+    padding: 0 24px 12px;
+    gap: 12px;
+    justify-content: flex-end;
+    background-size: 120px 100%;
+  }
+  .cab .cab-toldo h1 {
+    flex: none;
+    margin-right: auto;
+    padding: 0 26px;
+    font-size: 31px;
+  }
+  .cab .cab-toldo h1 small {
+    font-size: 17px;
+  }
+  .cab .cab-toldo button {
+    padding: 0 18px;
+    font-size: 16px;
+  }
+  .cab .cab-pista {
+    padding: 14px 40px 0;
+    background: #8fd0cf;
+  }
+  .cab .cab-tapadas {
+    height: 84px;
+  }
+  .cab .cab-tapada {
+    width: 50px;
+  }
+  .cab .cab-letrero {
+    font:
+      400 21px/1 Shrikhand,
+      "Cooper Black",
+      serif;
+  }
+  .cab .cab-calle {
+    border-left: 3px solid var(--cab-ink);
+    border-right: 3px solid var(--cab-ink);
+  }
+  .cab .cab-valla {
+    height: 22px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .cab .cab-valla u {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .cab .cab-rail {
+    height: calc(100% - 22px);
+  }
+  .cab .cab-mostrador {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+  }
+  .cab .cab-carrera {
+    gap: 40px;
+  }
+  .cab .cab-pista-texto,
+  .cab .cab-espera p {
+    font-size: 18px;
+  }
+  .cab .cab-espera {
+    max-width: 460px;
+    gap: 10px;
+  }
+  .cab .cab-b {
+    font-size: 19px;
+  }
+  .cab .cab-mazo > svg,
+  .cab .cab-robar,
+  .cab .cab-ultima {
+    width: 100px;
+  }
+  .cab .cab-grito {
+    font-size: 30px;
+  }
+  .cab .cab-cartel {
+    padding: 24px 28px 28px;
+  }
+  .cab .cab-gana svg {
+    width: 130px;
+  }
+  .cab .cab-gana h2 {
+    font-size: 42px;
+  }
+  .cab .cab-cuentas li {
+    font-size: 16px;
+  }
+}
+@media (max-height: 560px) {
+  .cab {
+    --cab-calle: 52px;
+    --cab-ancho: 42px;
+  }
+  .cab .cab-mazo > svg,
+  .cab .cab-robar,
+  .cab .cab-ultima {
+    width: 64px;
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cab *,
+  .cab *::before {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}

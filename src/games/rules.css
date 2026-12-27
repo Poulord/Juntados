@@ -1,0 +1,245 @@
+/* Guías de los juegos que se juegan en persona o en otra web. Solo lectura. */
+.guide {
+  font-size: 17px;
+}
+.guide .g-entrada {
+  font-size: 20px;
+  line-height: 1.45;
+}
+.guide h3 {
+  margin: 30px 0 12px;
+  font: 400 26px/1.1 var(--titulo);
+}
+.guide h4 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.guide p + .g-pasos {
+  margin-top: 14px;
+}
+.guide p + p {
+  margin-top: 10px;
+}
+.guide .g-ejemplo {
+  margin: 12px 0;
+  padding: 2px 0 2px 16px;
+  border-left: 6px solid var(--sol);
+}
+.g-lista {
+  padding: 0;
+  list-style: none;
+}
+.g-lista li {
+  position: relative;
+  margin-bottom: 9px;
+  padding-left: 22px;
+}
+.g-lista li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--tinta);
+  background: var(--tomate);
+}
+.g-corro,
+.g-figura {
+  margin: 18px 0;
+}
+.g-corro svg,
+.g-figura svg {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.guide figcaption {
+  max-width: 440px;
+  margin: 6px auto 0;
+  font-size: 16px;
+  text-align: center;
+}
+.g-ronda {
+  margin-top: 30px;
+  padding-top: 4px;
+  border-top: 4px solid var(--tinta);
+}
+.guide .g-ronda h3 {
+  margin-top: 18px;
+}
+.g-numero {
+  display: inline-block;
+  min-width: 40px;
+  margin-right: 6px;
+  background: var(--tomate);
+  border: 3px solid var(--tinta);
+  color: var(--papel);
+  line-height: 36px;
+  text-align: center;
+  transform: rotate(-5deg);
+}
+.g-chuleta {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  margin-bottom: 14px;
+  padding: 0;
+  border: solid var(--tinta);
+  border-width: 3px 0 0 3px;
+  list-style: none;
+}
+.g-chuleta li {
+  padding: 5px 2px 6px;
+  border: solid var(--tinta);
+  border-width: 0 3px 3px 0;
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+}
+.g-chuleta b {
+  display: block;
+  font: 400 21px/1.1 var(--titulo);
+}
+.g-chuleta .senala {
+  background: var(--sol);
+}
+.g-chuleta .aplaude {
+  background: var(--rosa);
+}
+.g-chuleta .quieto {
+  background: #8fd3f4;
+}
+.g-chuleta .bebe {
+  background: #ffe7a3;
+}
+.g-chuleta .todos {
+  background: var(--tinta);
+  color: var(--papel);
+}
+.g-ideas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-gap: 18px;
+}
+.g-ideas svg {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+}
+.g-ideas p {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.g-vueltas > div {
+  padding: 12px 0;
+  border-top: 3px solid var(--tinta);
+}
+.g-cuenta {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.g-cuenta span {
+  min-width: 38px;
+  margin: 0 6px 6px 0;
+  padding: 3px 9px;
+  border: 3px solid var(--tinta);
+  font-weight: 700;
+  text-align: center;
+}
+.g-cuenta .norma {
+  background: var(--sol);
+}
+.guide aside {
+  margin-top: 28px;
+  padding: 4px 20px 18px;
+  border: 3px solid var(--tinta);
+  background: #ffe7a3;
+}
+.guide aside h3 {
+  margin-top: 16px;
+}
+.g-valores {
+  width: 100%;
+  margin-bottom: 14px;
+  border-collapse: collapse;
+}
+.g-valores caption {
+  padding-bottom: 6px;
+  text-align: left;
+}
+.g-valores th,
+.g-valores td {
+  padding: 6px 2px;
+  border: 3px solid var(--tinta);
+  text-align: center;
+}
+.g-valores th {
+  background: var(--sol);
+}
+.g-valores td {
+  font: 400 26px/1.1 var(--titulo);
+}
+.g-cantes {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  grid-gap: 22px;
+  margin-bottom: 10px;
+}
+.g-cantes .g-lista {
+  margin-top: 12px;
+}
+.g-vinetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+.g-vinetas-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.g-vinetas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.g-vinetas p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.guide .g-aviso {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 3px solid var(--tinta);
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .guide .g-entrada {
+    font-size: 18px;
+  }
+  .g-chuleta {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .g-ideas,
+  .g-vinetas,
+  .g-vinetas-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .g-cantes {
+    display: block;
+  }
+  .g-cantes svg {
+    display: block;
+    width: 170px;
+    margin: 0 auto 10px;
+  }
+  .g-valores {
+    font-size: 14px;
+  }
+  .g-valores td {
+    font-size: 21px;
+  }
+}

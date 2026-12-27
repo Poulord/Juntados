@@ -1,0 +1,3 @@
+- Se gira la ruleta al inicio de cada aprtida apra que todos los jugadores juegen con un personaje aleatorio
+- El peor jugador, recibe un castigo en consesnso por el resto de jugadores
+- Se vota en consenso entre todos, quien ha sido el peor jugador el cual recibirá el castigo

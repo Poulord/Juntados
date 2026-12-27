@@ -1,0 +1,13 @@
+node_modules/
+.node_modules-interrupted/
+node_modules-interrupted/
+dist/
+.data/
+.env
+output/playwright/
+.playwright-cli/
+
+
+# Foto de referencia del juego real: no hace falta para la web
+docs/referencias/
+output/

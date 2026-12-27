@@ -1,0 +1,91 @@
+/* Marco común de las mesas de juego: una barra mínima y toda la pantalla para jugar.
+   Cada juego pinta su propio mundo dentro. No añadir aquí estilos de un juego. */
+.app-shell.table-shell {
+  display: block;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--table-bg, #16382f);
+  color: var(--table-ink, #fff);
+}
+.table-shell .sidebar,
+.table-shell .topbar,
+.table-shell .players-strip,
+.table-shell .footer,
+.table-shell .room-header p,
+.table-shell .room-header .button.secondary {
+  display: none;
+}
+.table-shell .main-content {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.table-shell .room-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  margin: 0;
+}
+.table-shell .room-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 36px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  background: #0003;
+}
+.table-shell .room-header > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.table-shell .room-header .eyebrow,
+.table-shell .room-header h1,
+.table-shell .room-header .room-code,
+.table-shell .room-header button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font:
+    600 13px/1 system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  min-height: 0;
+}
+.table-shell .room-header button {
+  height: 36px;
+  opacity: 0.85;
+}
+/* La vista del juego ocupa el resto. Usa height:100% o flex:1 dentro. */
+.table-shell .room-shell > :last-child {
+  flex: 1;
+  min-height: 0;
+}
+/* Los nombres largos no parten la barra. */
+.table-shell .room-header > div:first-child {
+  min-width: 0;
+}
+.table-shell .room-header .eyebrow,
+.table-shell .room-header h1,
+.table-shell .room-header button {
+  white-space: nowrap;
+}
+.table-shell .room-header .eyebrow {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.table-shell .room-header h1,
+.table-shell .room-header button {
+  flex: none;
+}
