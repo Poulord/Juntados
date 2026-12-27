@@ -608,15 +608,18 @@ export const games = [
     id: "palmera",
     name: "La palmera",
     category: "fiesta",
-    description: "Sigue precintada.",
-    status: "soon",
+    description:
+      "Un vaso, un corro de cartas y el pulso de un cirujano. Quien tire una, pierde.",
+    players: "3–10",
+    time: "10–20 min",
+    status: "rules",
   },
   {
     id: "escape",
     name: "Escape room: El faro",
     category: "equipo",
     description:
-      "El faro se ha apagado, viene un barco y no tenéis la llave. Tres salas y mucho objeto sospechoso.",
+      "El faro se ha apagado, viene un barco y no tenéis la llave. Cuatro salas y mucho objeto sospechoso.",
     players: "1–6",
     time: "30–45 min",
     status: "play",
@@ -634,7 +637,7 @@ export const games = [
       },
     ],
     pasos: [
-      "Explorad las salas a la vez, cada uno desde su móvil.",
+      "Mirad por todas partes: toca lo que veas. Podéis estar en salas distintas.",
       "Lo que encuentra uno lo tenéis todos: juntad pistas y objetos.",
       "Encended el faro antes de que se acabe el tiempo.",
     ],
