@@ -1,0 +1,265 @@
+/* Tarde de domingo: mantel de cuadros y fichas de madera. */
+.mz-intelect {
+  --mz-fondo: #d9483b;
+  --mz-barra: #6e1a14;
+  background:
+    linear-gradient(90deg, #ffffff30 50%, transparent 50%) 0 0 / 68px 68px,
+    linear-gradient(#ffffff30 50%, transparent 50%) 0 0 / 68px 68px,
+    #d9483b;
+}
+.mz-intelect .mz-centro {
+  padding: 8px;
+}
+.in-tablero {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  grid-template-rows: repeat(13, 1fr);
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  border: 5px solid #17130f;
+  border-radius: 14px;
+  background: #17130f;
+}
+.mz .in-casilla {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 3px;
+  background: #f3ead6;
+  color: #17130f;
+  overflow: hidden;
+}
+.in-casilla > span:not(.in-ficha) {
+  font-size: 0.32em;
+  font-weight: 700;
+}
+.in-casilla > svg {
+  width: 74%;
+  fill: #17130f;
+}
+.mz .in-p3 {
+  background: #ee4b2b;
+}
+.mz .in-p2 {
+  background: #ff9ec4;
+}
+.mz .in-l3 {
+  background: #4f9be0;
+}
+.mz .in-l2 {
+  background: #a9d8f2;
+}
+.in-casilla.ct-over {
+  box-shadow: inset 0 0 0 4px #ffc629;
+}
+.in-ficha {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.12em;
+  background: #f0c987;
+  box-shadow:
+    inset 0 -0.09em 0 #c58f45,
+    inset 0 0.05em 0 #ffe9c4;
+  color: #17130f;
+  font:
+    400 0.62em/1 "Bagel Fat One",
+    Rubik,
+    sans-serif;
+}
+.in-ficha small {
+  position: absolute;
+  right: 0.14em;
+  bottom: 0.14em;
+  font:
+    700 0.42em/1 Rubik,
+    sans-serif;
+}
+.in-ficha svg {
+  width: 66%;
+  fill: #ee4b2b;
+}
+.in-comodin {
+  background: #fff3d8;
+  color: #b3301a;
+}
+.in-nueva {
+  background: #ffc629;
+  animation: in-cae 0.25s;
+}
+.in-ultima {
+  background: #ffdf94;
+}
+@keyframes in-cae {
+  from {
+    transform: scale(1.6) rotate(-12deg);
+  }
+}
+.in-pie {
+  display: grid;
+  gap: 10px;
+}
+.in-atril {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+  width: 100%;
+  max-width: 520px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 6px 12px 13px;
+  border: 4px solid #17130f;
+  border-radius: 10px;
+  background: linear-gradient(#8a4f24 70%, #5e3315 70%);
+}
+.mz .in-atril button {
+  flex: 0 1 54px;
+  height: 54px;
+  font-size: 54px;
+  touch-action: none;
+  transition: transform 0.15s;
+}
+.in-atril .in-ficha {
+  border: 2px solid #17130f;
+}
+.in-atril .in-cogida {
+  transform: translateY(-11px) rotate(-3deg);
+}
+.in-atril .in-fuera {
+  transform: translateY(-11px);
+}
+.in-atril .in-fuera .in-ficha {
+  background: #ff8d74;
+}
+.in-pie .mz-boton {
+  padding: 7px 17px 10px;
+  font-size: 16px;
+}
+.in-voto {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 4px solid #17130f;
+  border-radius: 14px;
+  background: #fff;
+  color: #17130f;
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+}
+.in-voto strong {
+  display: inline-block;
+  margin-left: 9px;
+  padding: 1px 9px;
+  border-radius: 8px;
+  background: #17130f;
+  color: #fff;
+}
+.mz .in-si {
+  background: #7ed08f;
+}
+.mz .in-no {
+  background: #ff8d74;
+}
+.in-bolsa {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  color: #17130f;
+}
+.in-bolsa svg {
+  width: 100%;
+  fill: #5eb487;
+  stroke: #17130f;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.in-bolsa b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 19px;
+  text-align: center;
+  font-size: 16px;
+}
+.in-vuela {
+  width: 54px;
+  height: 54px;
+  font-size: 54px;
+}
+.in-letras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 8px;
+}
+.mz .in-letras button {
+  height: 54px;
+  font-size: 54px;
+}
+.in-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.mz .in-leyenda .in-casilla {
+  padding: 7px 12px;
+  border: 3px solid #17130f;
+  border-radius: 9px;
+}
+.mz .in-leyenda .in-casilla.in-casilla {
+  font-size: 15px;
+  font-weight: 600;
+}
+.mz-hoja .in-historial li,
+.mz-hoja ol.in-historial li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 0;
+  border-bottom: 2px solid #17130f22;
+}
+.mz-hoja ol.in-historial li::before {
+  content: none;
+}
+.in-historial i {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #17130f;
+  border-radius: 50%;
+}
+.in-historial span {
+  flex: 1;
+}
+@media (max-width: 600px) {
+  .mz-intelect .mz-centro {
+    padding: 4px;
+  }
+  .in-tablero {
+    gap: 1px;
+    padding: 3px;
+    border-width: 3px;
+  }
+  .in-atril {
+    gap: 3px;
+    min-height: 56px;
+    padding: 5px 5px 11px;
+  }
+  .mz .in-atril button {
+    height: 45px;
+    font-size: 45px;
+  }
+  .in-pie .mz-boton {
+    padding: 6px 12px 9px;
+    font-size: 15px;
+  }
+}

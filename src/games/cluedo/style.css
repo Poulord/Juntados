@@ -1,0 +1,417 @@
+/* Mansión de noche: madera oscura, papel de libreta y habitaciones de colores. */
+.mz-cluedo {
+  --mz-fondo: #23513f;
+  --mz-barra: #12332a;
+}
+.cl-mesa {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 14px;
+  padding: 8px 14px 12px;
+}
+.cl-plano {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 5px solid #17130f;
+  border-radius: 16px;
+}
+.cl-baldosa {
+  fill: #e9dcc3;
+}
+.cl-otra {
+  fill: #d8c7a6;
+}
+.cl-baldosa.cl-llega {
+  fill: #ffc629;
+  cursor: pointer;
+}
+.cl-baldosa.cl-llega:hover {
+  fill: #fff;
+}
+.cl-suelo {
+  stroke: #17130f;
+  stroke-width: 5;
+}
+.cl-sala {
+  transition: opacity 0.2s;
+}
+.cl-lejos {
+  opacity: 0.5;
+}
+.cl-sala.cl-llega {
+  cursor: pointer;
+}
+.cl-sala.cl-llega .cl-suelo {
+  stroke: #ffc629;
+  stroke-width: 10;
+  animation: cl-brilla 0.7s infinite alternate;
+}
+@keyframes cl-brilla {
+  to {
+    stroke: #fff;
+  }
+}
+.cl-rotulo {
+  font:
+    400 23px/1 "Bagel Fat One",
+    Rubik,
+    sans-serif;
+  text-anchor: middle;
+  fill: #17130f;
+}
+.cl-puerta {
+  fill: #c98b5a;
+  stroke: #17130f;
+  stroke-width: 3;
+}
+.cl-ficha {
+  transition: transform 0.7s cubic-bezier(0.4, 1.3, 0.6, 1);
+  pointer-events: none;
+}
+.cl-foco {
+  fill: #fff;
+  stroke: #17130f;
+  stroke-width: 5;
+}
+.cl-lado {
+  flex: none;
+  width: 400px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cl-acciones {
+  flex: none;
+  min-height: 58px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.cl-acciones > p {
+  width: 100%;
+  text-align: center;
+}
+.cl-acciones .mz-boton {
+  padding: 7px 14px 10px;
+  font-size: 16px;
+}
+.mz .cl-acusar {
+  background: #ee4b2b;
+  color: #17130f;
+}
+.cl-dados {
+  display: flex;
+  gap: 6px;
+}
+.cl-dado {
+  width: 44px;
+  animation: cl-rueda 0.5s both;
+}
+.cl-dado rect {
+  fill: #fff;
+  stroke: #17130f;
+  stroke-width: 4;
+}
+@keyframes cl-rueda {
+  from {
+    transform: rotate(-300deg) scale(0.3);
+  }
+}
+.cl-dibujo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cl-ancho {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Libreta de papel cuadriculado */
+.cl-libreta {
+  border: 4px solid #17130f;
+  border-radius: 10px;
+  background: #fffdf3;
+  color: #17130f;
+}
+.cl-libreta table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.cl-libreta tr > :first-child {
+  width: 43%;
+}
+.cl-libreta thead th {
+  padding: 3px 0;
+  font-size: 11.5px;
+  line-height: 1.1;
+}
+.cl-libreta thead i {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: 0 auto 2px;
+  border: 2px solid #17130f;
+  border-radius: 50%;
+}
+.cl-tipo th {
+  padding: 1px 8px;
+  background: #ffc629;
+  text-align: left;
+  font-size: 13px;
+}
+.cl-libreta tbody tr:not(.cl-tipo) {
+  border-top: 1px solid #9ec3dc;
+}
+.cl-libreta tbody tr:not(.cl-tipo) > th {
+  padding: 0 0 0 6px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cl-libreta tbody .cl-dibujo {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.cl-tachada > th span {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 0.55;
+}
+.cl-libreta td {
+  padding: 0;
+  border-left: 1px solid #9ec3dc;
+}
+.mz .cl-libreta td button {
+  display: block;
+  width: 100%;
+  height: 19px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 19px;
+}
+.mz .cl-libreta td button:not(:disabled):hover {
+  background: #d5ecf8;
+}
+.mz .cl-libreta .cl-m-x {
+  color: #b3301a;
+}
+.mz .cl-libreta .cl-m-v {
+  background: #bfe6c4;
+  color: #12542f;
+}
+.mz .cl-libreta .cl-m-q {
+  background: #ffe7a3;
+}
+.mz .cl-libreta .cl-fijo.cl-m-x {
+  color: #b9b0a2;
+}
+.cl-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Cartas */
+.cl-naipe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 76px;
+  padding: 3px 3px 5px;
+  border: 3px solid #17130f;
+  border-radius: 9px;
+  background: #fff;
+  color: #17130f;
+  text-align: center;
+}
+.cl-naipe .cl-dibujo {
+  height: 52px;
+  border-radius: 5px;
+  background: #8fd3f4;
+}
+.cl-naipe.cl-arma .cl-dibujo {
+  background: #ffc9b8;
+}
+.cl-naipe.cl-sala .cl-dibujo {
+  background: #ffe08a;
+}
+.cl-naipe b {
+  display: grid;
+  place-items: center;
+  min-height: 26px;
+  font-size: 11.5px;
+  line-height: 1.1;
+}
+.cl-mano {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.mz .cl-mano button:hover .cl-naipe {
+  transform: translateY(-5px);
+}
+.cl-mano button .cl-naipe {
+  box-shadow: 0 0 0 4px #ffc629;
+  transition: transform 0.15s;
+}
+.cl-tuyas {
+  flex: none;
+}
+.cl-aviso {
+  text-align: center;
+  font-weight: 600;
+}
+.cl-elegir {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.cl-elegir .cl-naipe {
+  width: 100%;
+  height: 100%;
+}
+.mz .cl-elegir button {
+  border-radius: 11px;
+}
+.mz .cl-elegir .cl-sabida:not([aria-pressed="true"]) {
+  opacity: 0.42;
+}
+.mz .cl-elegir [aria-pressed="true"] {
+  box-shadow: 0 0 0 5px #ee4b2b;
+  transform: rotate(-2deg);
+}
+.cl-enviar {
+  position: sticky;
+  bottom: -14px;
+  margin-top: 14px;
+  padding: 10px 0;
+  background: #fff;
+  text-align: center;
+}
+.cl-ensenada {
+  position: absolute;
+  z-index: 35;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #17130fd0;
+  font-size: 22px;
+}
+.cl-ensenada .cl-naipe {
+  width: 190px;
+  border-width: 5px;
+  border-radius: 18px;
+  animation: cl-gira 0.5s both;
+}
+.cl-ensenada .cl-naipe .cl-dibujo {
+  height: 160px;
+}
+.cl-ensenada .cl-naipe b {
+  min-height: 52px;
+  font-size: 22px;
+}
+@keyframes cl-gira {
+  from {
+    transform: rotateY(90deg) scale(0.6);
+  }
+}
+.cl-trio {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+}
+.cl-diario > div {
+  padding: 10px 0;
+  border-bottom: 2px dashed #17130f55;
+}
+@media (min-width: 901px) {
+  .mz .cl-solo-movil {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .cl-mesa {
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px;
+  }
+  .cl-lado {
+    width: auto;
+  }
+  .cl-ancho {
+    display: none;
+  }
+  .cl-tuyas {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .cl-tuyas .cl-naipe {
+    flex: 0 1 56px;
+    min-width: 0;
+    width: 56px;
+    border-width: 2px;
+  }
+  .cl-tuyas .cl-naipe .cl-dibujo {
+    height: 34px;
+  }
+  .cl-tuyas .cl-naipe b {
+    font-size: 9.5px;
+    min-height: 21px;
+  }
+  .cl-elegir {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cl-libreta tr > :first-child {
+    width: 48%;
+  }
+  .cl-libreta tbody tr:not(.cl-tipo) > th {
+    font-size: 12px;
+    white-space: normal;
+  }
+  .cl-libreta tbody .cl-dibujo {
+    display: none;
+  }
+  .mz .mz-hoja .cl-libreta td button {
+    height: 34px;
+  }
+  .cl-rotulo {
+    font-size: 26px;
+  }
+}
+@media (min-width: 901px) {
+  /* Con seis cartas en la mano, la libreta necesita el sitio. */
+  .cl-tuyas {
+    flex-wrap: nowrap;
+  }
+  .cl-tuyas .cl-naipe {
+    flex: 0 1 76px;
+    min-width: 0;
+  }
+  .cl-tuyas .cl-naipe .cl-dibujo {
+    height: 44px;
+  }
+  .cl-tuyas .cl-naipe b {
+    font-size: 10.5px;
+  }
+}

@@ -1,0 +1,506 @@
+/* Cartel de agencia de viajes antigua. */
+.mz-trenes .mz-aviso {
+  top: 20%;
+}
+.mz-asientos .tr-nota {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+}
+.tr-nota svg {
+  flex: none;
+  width: 21px;
+  height: 14px;
+  fill: #8fd3f4;
+  stroke: #17130f;
+  stroke-width: 2;
+}
+.mz-trenes {
+  --mz-fondo: #1f6f82;
+  --mz-barra: #0f4452;
+}
+.tr-mesa {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 8px 12px 12px;
+}
+.tr-marco {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.tr-rollo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.tr-rollo > div {
+  flex: none;
+}
+.tr-rollo.tr-cerca {
+  display: block;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tr-mapa {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 5px solid #17130f;
+  border-radius: 14px;
+}
+.tr-orilla {
+  fill: none;
+  stroke: #a9e0e6;
+  stroke-width: 26;
+  stroke-linejoin: round;
+}
+.tr-tierra {
+  fill: #f2e3b3;
+  stroke: #17130f;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.tr-montes path {
+  fill: #d3b98a;
+  stroke: #a98a57;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.tr-pais {
+  font:
+    400 26px "Bagel Fat One",
+    Rubik,
+    sans-serif;
+  fill: #8f7c55;
+  text-anchor: middle;
+}
+.tr-ruta {
+  cursor: pointer;
+}
+.tr-cerrada {
+  opacity: 0.4;
+}
+.tr-puede rect {
+  stroke-width: 3.5;
+  animation: tr-late 0.9s infinite alternate;
+}
+@keyframes tr-late {
+  to {
+    stroke: #fff;
+  }
+}
+.tr-elegida rect {
+  stroke: #fff;
+  stroke-width: 6;
+}
+.tr-nueva .tr-vagon {
+  animation: tr-llega 0.5s both cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+.tr-nueva g:nth-of-type(2) .tr-vagon {
+  animation-delay: 0.1s;
+}
+.tr-nueva g:nth-of-type(3) .tr-vagon {
+  animation-delay: 0.2s;
+}
+.tr-nueva g:nth-of-type(4) .tr-vagon {
+  animation-delay: 0.3s;
+}
+.tr-nueva g:nth-of-type(5) .tr-vagon {
+  animation-delay: 0.4s;
+}
+.tr-nueva g:nth-of-type(6) .tr-vagon {
+  animation-delay: 0.5s;
+}
+@keyframes tr-llega {
+  from {
+    transform: translateX(-60px) scale(0.2);
+    opacity: 0;
+  }
+}
+.tr-ciudad {
+  pointer-events: none;
+}
+.tr-ciudad circle {
+  fill: #fff;
+  stroke: #17130f;
+  stroke-width: 4.5;
+}
+.tr-meta circle {
+  fill: #ee4b2b;
+}
+.tr-ciudad text {
+  font:
+    700 18px Rubik,
+    "Trebuchet MS",
+    sans-serif;
+  fill: #17130f;
+  stroke: #fffaeb;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.tr-meta text {
+  fill: #a82410;
+}
+.mz .tr-lupa {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 48px;
+  height: 48px;
+  padding: 7px;
+  border: 3px solid #17130f;
+  border-radius: 12px;
+  background: #fff;
+}
+.tr-lupa svg,
+.tr-cierra svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: #17130f;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.tr-pago {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 9px;
+  width: 94%;
+  max-width: 470px;
+  padding: 11px 54px 13px 16px;
+  border: 4px solid #17130f;
+  border-radius: 15px;
+  background: #fff;
+  color: #17130f;
+  box-shadow: 0 5px 0 #17130f;
+}
+.tr-pago .mz-fila {
+  justify-content: flex-start;
+}
+.mz .tr-cierra {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+}
+.mz .tr-forma {
+  display: flex;
+  gap: 5px;
+  min-height: 48px;
+  padding: 5px;
+  border: 3px solid #17130f;
+  border-radius: 11px;
+  background: #ffc629;
+}
+.mz .tr-forma:hover {
+  background: #fff;
+}
+.tr-forma span,
+.tr-mano span {
+  position: relative;
+  display: block;
+}
+.tr-forma .tr-carta {
+  width: 54px;
+}
+.tr-forma b,
+.tr-mano b {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  min-width: 23px;
+  padding: 2px 5px;
+  border-radius: 8px;
+  background: #17130f;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+}
+.tr-carta {
+  display: block;
+  width: 100%;
+}
+.tr-lado {
+  flex: none;
+  width: 372px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.tr-mercado {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding: 10px;
+  border: 4px solid #17130f;
+  border-radius: 15px;
+  background: #0f4452;
+}
+.tr-mercado.tr-activo {
+  border-color: #ffc629;
+}
+.tr-mercado button:disabled {
+  opacity: 0.65;
+}
+.tr-mercado button:not(:disabled):hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+.tr-llega {
+  animation: tr-pon 0.3s;
+}
+@keyframes tr-pon {
+  from {
+    transform: translateY(-16px) scale(0.85);
+    opacity: 0;
+  }
+}
+.mz .tr-mazo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #17130f;
+  border-radius: 9px;
+  background: repeating-linear-gradient(45deg, #ee4b2b 0 9px, #ff7a5c 9px 18px);
+  color: #17130f;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.tr-mazo b {
+  font-size: 21px;
+}
+.tr-mano {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px 8px;
+}
+.tr-mano .tr-sin {
+  opacity: 0.3;
+}
+.tr-mano .tr-sirve {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 4px #ffc629;
+  border-radius: 7px;
+}
+.tr-billetes {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.tr-billete,
+.mz button.tr-billete {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 3px solid #17130f;
+  border-radius: 9px;
+  background: #fff6dc;
+  color: #17130f;
+  overflow: hidden;
+  text-align: left;
+}
+.tr-billete span {
+  flex: 1;
+  padding: 7px 10px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.tr-billete svg {
+  width: 26px;
+  margin: 0 7px;
+  fill: none;
+  stroke: #ee4b2b;
+  stroke-width: 3;
+  vertical-align: middle;
+}
+.tr-billete b {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-width: 47px;
+  border-left: 3px dashed #17130f;
+  background: #ffc629;
+  font-size: 19px;
+}
+.tr-cumplido {
+  background: #c6ebcb;
+}
+.tr-cumplido b {
+  background: #7ed08f;
+}
+.tr-fallido {
+  background: #ffd5cb;
+}
+.tr-fallido b {
+  background: #ff8d74;
+}
+.tr-lista {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 12px;
+}
+.tr-botones {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+.tr-botones .mz-boton {
+  padding: 6px 15px 9px;
+  font-size: 16px;
+}
+.mz .tr-ver {
+  display: none;
+}
+.tr-oferta {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+  width: calc(100% - 16px);
+  max-width: 660px;
+  padding: 14px 16px 18px;
+  border: 5px solid #17130f;
+  border-radius: 20px;
+  background: #fff;
+  color: #17130f;
+  box-shadow: 0 7px 0 #17130f;
+}
+.tr-oferta > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  width: 100%;
+}
+.mz .tr-oferta .tr-billete {
+  min-height: 52px;
+}
+.mz .tr-oferta button.tr-billete[aria-pressed="true"] {
+  background: #ffc629;
+  box-shadow: 0 0 0 4px #ee4b2b;
+  transform: rotate(-1deg);
+}
+.tr-tabla {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.tr-tabla span {
+  padding: 2px 10px 2px 2px;
+  border: 3px solid #17130f;
+  border-radius: 9px;
+  font-weight: 700;
+}
+.tr-tabla b {
+  display: inline-block;
+  min-width: 26px;
+  margin-right: 5px;
+  padding: 3px;
+  border-radius: 5px;
+  background: #ffc629;
+  text-align: center;
+}
+.tr-cuenta h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tr-cuenta h3 i {
+  width: 22px;
+  height: 22px;
+  border: 3px solid #17130f;
+  border-radius: 50%;
+}
+@media (max-width: 900px) {
+  .tr-mesa {
+    flex-direction: column;
+    gap: 7px;
+    padding: 5px 6px 8px;
+  }
+  .tr-mapa {
+    border-width: 3px;
+  }
+  .tr-lado {
+    width: auto;
+    gap: 8px;
+  }
+  .tr-mercado {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    padding: 6px;
+    border-width: 3px;
+  }
+  .mz .tr-mercado button {
+    min-height: 44px;
+  }
+  .tr-mazo {
+    font-size: 12px;
+    border-width: 2px;
+  }
+  .tr-mano {
+    grid-template-columns: repeat(9, 1fr);
+    gap: 4px;
+  }
+  .tr-mano b {
+    min-width: 17px;
+    padding: 1px 3px;
+    font-size: 12.5px;
+  }
+  .tr-billetes {
+    display: none;
+  }
+  .mz .tr-ver {
+    display: block;
+  }
+  .tr-botones .mz-boton {
+    font-size: 14.5px;
+    padding: 5px 11px 8px;
+  }
+  .tr-ciudad text {
+    font-size: 23px;
+  }
+  .tr-cerca .tr-ciudad text {
+    font-size: 17px;
+  }
+  .tr-oferta > div {
+    gap: 6px;
+  }
+  .tr-oferta .tr-billete span {
+    padding: 5px 7px;
+    font-size: 13.5px;
+  }
+  .tr-oferta .tr-billete svg {
+    display: block;
+    margin: 2px 0;
+  }
+  .tr-oferta .tr-billete b {
+    min-width: 34px;
+  }
+}
