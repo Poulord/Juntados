@@ -1298,6 +1298,42 @@ button.modal-close {
   margin-top: 12px;
 }
 
+/* Ajustes de la partida, en la sala de espera. */
+.ajustes {
+  display: grid;
+  gap: 12px;
+  margin: 6px 0 20px;
+}
+.ajustes b {
+  display: block;
+  margin-bottom: 6px;
+}
+.ajustes span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ajustes button {
+  min-height: 44px;
+  padding: 6px 15px;
+  border: 3px solid var(--tinta);
+  border-radius: 11px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ajustes button[aria-pressed="true"] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+.ajustes button:disabled {
+  cursor: default;
+}
+.ajustes button:disabled:not([aria-pressed="true"]) {
+  opacity: 0.45;
+}
 @media (max-width: 1000px) {
   .balda ul,
   .balda-cartas ul,

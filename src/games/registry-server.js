@@ -1,5 +1,6 @@
 // Registro de motores. Cada juego nuevo vive en src/games/<id>/engine.js y exporta
-// { min, max, create(players), reduce(state, action, playerId, players), project(state, playerId) }.
+// { min, max, create(players, options), reduce(state, action, playerId, players), project(state, playerId) }.
+// Si tiene reloj, también wakeAt(state): el servidor le mandará { type: "@wake" } a esa hora.
 import { createCatan, reduceCatan, projectCatan } from "./catan-engine.js";
 import {
   createImpostor,
@@ -20,7 +21,7 @@ export const engines = {
   catan: {
     min: 3,
     max: 4,
-    create: (players) => createCatan(players),
+    create: (players, { goal } = {}) => createCatan(players, { goal }),
     reduce: reduceCatan,
     project: projectCatan,
   },
@@ -34,7 +35,27 @@ export const engines = {
   trivial: party("trivial", 2, 6),
   cartas: party("cartas", 3, 10),
 };
-for (const id of ["uno", "poker", "bingo", "mus", "caballos", "monopoly"]) {
+for (const id of [
+  "uno",
+  "poker",
+  "bingo",
+  "mus",
+  "caballos",
+  "monopoly",
+  "tres",
+  "cuatro",
+  "flota",
+  "simon",
+  "quien",
+  "tabu",
+  "patata",
+  "verdad",
+  "stratego",
+  "cluedo",
+  "intelect",
+  "trenes",
+  "escape",
+]) {
   const file = new URL(`./${id}/engine.js`, import.meta.url);
   if (fs.existsSync(file)) engines[id] = (await import(file.href)).default;
 }

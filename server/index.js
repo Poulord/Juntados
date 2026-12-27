@@ -8,6 +8,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createStore } from "./store.js";
 import { engines } from "../src/games/registry-server.js";
+import { games } from "../src/catalog.js";
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const production =
   process.argv.includes("--production") ||
@@ -54,6 +55,11 @@ function identity(socket) {
     throw Error("Vuelve a entrar a la sala.");
   return [r, i];
 }
+const settings = (game) => games.find((g) => g.id === game)?.opciones || [];
+const options = (r) =>
+  Object.fromEntries(
+    settings(r.game).map((o) => [o.id, r.options?.[o.id] ?? o.defecto]),
+  );
 function projection(r, id) {
   return {
     code: r.code,
@@ -68,6 +74,7 @@ function projection(r, id) {
         (t) => t.code === r.code && t.id === id,
       ),
     })),
+    options: options(r),
     state: r.state ? engines[r.game].project(r.state, id) : null,
   };
 }
@@ -80,7 +87,59 @@ function persist(r, event) {
   r.updated = Date.now();
   store.save();
   debug({ room: r.code, event, phase: r.state?.phase });
+  arm(r);
   emit(r);
+}
+// Juegos con reloj: el motor dice cuándo hay que despertarlo (wakeAt) y recibe «@wake».
+const alarms = new Map();
+function arm(r) {
+  clearTimeout(alarms.get(r.code));
+  alarms.delete(r.code);
+  const at = r.state && engines[r.game]?.wakeAt?.(r.state);
+  if (!at) return;
+  alarms.set(
+    r.code,
+    setTimeout(
+      () => {
+        alarms.delete(r.code);
+        if (store.rooms[r.code] !== r || !r.state) return;
+        try {
+          play(r, { type: "@wake" }, null);
+        } catch (e) {
+          debug({ room: r.code, event: "@wake", error: e.message });
+        }
+      },
+      Math.max(20, at - Date.now()),
+    ).unref(),
+  );
+}
+function play(r, action, id) {
+  r.state = engines[r.game].reduce(
+    r.state,
+    action,
+    id,
+    r.players.map(({ id, name }) => ({ id, name })),
+  );
+  if (r.state.phase === "finished") r.finishedAt = Date.now();
+  persist(r, String(action.type).slice(0, 40));
+  if (r.state.phase !== "finished") return;
+  const finishedAt = r.finishedAt;
+  setTimeout(() => {
+    if (store.rooms[r.code] !== r || r.finishedAt !== finishedAt) return;
+    for (const [sid, t] of tokens) {
+      if (t.code === r.code) {
+        io.to(sid).emit(
+          "closed",
+          "Partida terminada. Los datos se han borrado.",
+        );
+        tokens.delete(sid);
+        const s = io.sockets.sockets.get(sid);
+        if (s) s.data.identity = null;
+      }
+    }
+    delete store.rooms[r.code];
+    store.save();
+  }, 120000).unref();
 }
 // Si el anfitrión lleva un rato fuera, otra persona conectada toma el mando.
 const HOST_GRACE = Number(process.env.HOST_GRACE_MS) || 45000;
@@ -192,42 +251,30 @@ io.on("connection", (socket) => {
       throw Error(`Se necesitan al menos ${engines[r.game].min} jugadores.`);
     r.state = engines[r.game].create(
       r.players.map(({ id, name }) => ({ id, name })),
+      options(r),
     );
     delete r.finishedAt;
     persist(r, "start");
     return {};
   });
+  // Ajustes de la partida: solo los que declara el catálogo y solo en la sala de espera.
+  handle("option", (p) => {
+    const [r, i] = identity(socket);
+    if (r.host !== i.id) throw Error("Solo el anfitrión cambia los ajustes.");
+    if (r.state && r.state.phase !== "finished")
+      throw Error("La partida ya ha empezado.");
+    const option = settings(r.game).find((o) => o.id === p.id);
+    if (!option?.valores.some(([v]) => v === p.value))
+      throw Error("Ese ajuste no existe.");
+    r.options = { ...r.options, [option.id]: p.value };
+    persist(r, "option");
+    return {};
+  });
   handle("action", (a) => {
     const [r, i] = identity(socket);
     if (!r.state) throw Error("La partida aún no ha empezado.");
-    r.state = engines[r.game].reduce(
-      r.state,
-      a,
-      i.id,
-      r.players.map(({ id, name }) => ({ id, name })),
-    );
-    if (r.state.phase === "finished") r.finishedAt = Date.now();
-    persist(r, String(a.type).slice(0, 40));
-    if (r.state.phase === "finished") {
-      const finishedAt = r.finishedAt;
-      setTimeout(() => {
-        if (store.rooms[r.code] === r && r.finishedAt === finishedAt) {
-          for (const [sid, t] of tokens) {
-            if (t.code === r.code) {
-              io.to(sid).emit(
-                "closed",
-                "Partida terminada. Los datos se han borrado.",
-              );
-              tokens.delete(sid);
-              const s = io.sockets.sockets.get(sid);
-              if (s) s.data.identity = null;
-            }
-          }
-          delete store.rooms[r.code];
-          store.save();
-        }
-      }, 120000).unref();
-    }
+    if (String(a.type).startsWith("@")) throw Error("Acción no válida.");
+    play(r, a, i.id);
     return {};
   });
   handle("leave", () => {
@@ -350,6 +397,7 @@ server.on("error", (e) => {
   );
   process.exit(1);
 });
+for (const r of Object.values(store.rooms)) arm(r);
 server.listen(port, () => {
   console.log("Juntamos listo en http://localhost:" + port);
   if (!production)

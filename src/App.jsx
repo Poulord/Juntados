@@ -228,6 +228,7 @@ export default function App() {
                 busy={busy}
                 notify={notify}
                 onStart={() => send("start")}
+                onOption={(id, value) => send("option", { id, value })}
                 onLeave={() => send("leave")}
                 onClose={() => setModal({ type: "close" })}
               />
@@ -453,8 +454,8 @@ export default function App() {
             )}
             {modal.type === "soon" && (
               <p className="precinto">
-                Esta caja sigue precintada: falta que el grupo escriba las
-                reglas de la casa. Cuando estén, se abre.
+                {selected.precinto ||
+                  "Esta caja sigue precintada: falta que el grupo escriba las reglas de la casa. Cuando estén, se abre."}
               </p>
             )}
             {modal.type === "close" && (

@@ -1,4 +1,5 @@
 // Un juego por entrada. status: "play" (sala), "rules" (guía), "wheel", "link" (otra web) o "soon".
+// `opciones`: ajustes que el anfitrión cambia en la sala de espera; llegan al motor en create().
 // `players` manda en la web: de ahí sale cuánta gente falta en la sala de espera.
 export const categories = [
   { id: "mesa", name: "De mesa", corto: "De mesa" },
@@ -6,6 +7,9 @@ export const categories = [
   { id: "cartas", name: "De cartas", corto: "Cartas" },
   { id: "apuestas", name: "De apuestas", corto: "Apuestas" },
   { id: "fiesta", name: "De beber y de fiesta", corto: "Fiesta" },
+  { id: "equipo", name: "En equipo", corto: "Equipo" },
+  { id: "campamento", name: "De campamento", corto: "Campa" },
+  { id: "tele", name: "De la tele", corto: "Tele" },
 ];
 
 export const games = [
@@ -18,10 +22,23 @@ export const games = [
     players: "3–4",
     time: "60–120 min",
     status: "play",
+    opciones: [
+      {
+        id: "goal",
+        nombre: "Puntos para ganar",
+        defecto: 10,
+        valores: [
+          [5, "5"],
+          [7, "7"],
+          [9, "9"],
+          [10, "10"],
+        ],
+      },
+    ],
     pasos: [
       "Coloca dos poblados y dos caminos donde más produzca la isla.",
       "En tu turno tiras los dados: cobra todo el que tenga un poblado en ese número.",
-      "Cambia materias y construye. Gana quien llegue antes a 10 puntos.",
+      "Cambia materias y construye. Gana quien llegue antes a los puntos acordados.",
     ],
   },
   {
@@ -55,6 +72,122 @@ export const games = [
     ],
   },
   {
+    id: "stratego",
+    name: "Stratego",
+    category: "mesa",
+    description:
+      "Dos ejércitos de espaldas. Ese que avanza tan tranquilo puede ser el mariscal o un farol con patas.",
+    players: "2",
+    time: "30–60 min",
+    status: "play",
+    opciones: [
+      {
+        id: "memoria",
+        nombre: "Piezas descubiertas",
+        defecto: "si",
+        valores: [
+          ["si", "Se quedan a la vista"],
+          ["no", "De memoria"],
+        ],
+      },
+    ],
+    pasos: [
+      "Coloca tus 40 piezas en secreto.",
+      "Mueve una por turno. Si entras donde hay un enemigo, se descubren los dos y gana el número más alto.",
+      "Gana quien capture la bandera.",
+    ],
+  },
+  {
+    id: "trenes",
+    name: "Aventureros al tren",
+    category: "mesa",
+    description:
+      "La península entera por recorrer y el tramo que necesitas te lo acaba de quitar tu vecina.",
+    players: "2–5",
+    time: "30–60 min",
+    status: "play",
+    pasos: [
+      "En tu turno: robas cartas, ocupas un recorrido o pides billetes.",
+      "Para ocupar un recorrido, paga tantas cartas de su color como vagones tenga.",
+      "Suma por recorridos y por billetes cumplidos. Los que no cumplas, restan.",
+    ],
+  },
+  {
+    id: "cluedo",
+    name: "Cluedo",
+    category: "mesa",
+    description:
+      "Alguien ha muerto en la mansión y todos tenéis cara de culpables. Pregunta, tacha y acusa.",
+    players: "3–6",
+    time: "30–60 min",
+    status: "play",
+    pasos: [
+      "Tira el dado y entra en una habitación.",
+      "Lanza una sospecha: quién y con qué. Si alguien puede desmentirla, te enseña una carta.",
+      "Cuando lo tengas claro, acusa. Solo tienes una oportunidad.",
+    ],
+  },
+  {
+    id: "intelect",
+    name: "Intelect",
+    category: "mesa",
+    description:
+      "Siete letras, cero vocales y ese amigo que jura que «xilú» existe.",
+    players: "2–4",
+    time: "20–40 min",
+    status: "play",
+    pasos: [
+      "Forma una palabra con tus letras, cruzada con las que ya hay.",
+      "La mesa la da por buena o la tumba.",
+      "Cada letra suma lo suyo y hay casillas que multiplican.",
+    ],
+  },
+  {
+    id: "simon",
+    name: "Simon",
+    category: "mesa",
+    description:
+      "Rojo, azul, azul, verde… y te quedas en blanco delante de todos.",
+    players: "1–8",
+    time: "5–15 min",
+    status: "play",
+    opciones: [
+      {
+        id: "ritmo",
+        nombre: "Velocidad",
+        defecto: "normal",
+        valores: [
+          ["tranquilo", "Tranquila"],
+          ["normal", "Normal"],
+          ["loco", "De locos"],
+        ],
+      },
+      {
+        id: "intentos",
+        nombre: "Intentos por persona",
+        defecto: 3,
+        valores: [
+          [1, "Uno"],
+          [3, "Tres"],
+        ],
+      },
+    ],
+    pasos: [
+      "Mira la secuencia de colores y escucha las notas.",
+      "Repítela desde el principio.",
+      "Cada vez crece un color más. Gana la secuencia más larga.",
+    ],
+  },
+  {
+    id: "partygo",
+    name: "Party & Co.",
+    category: "mesa",
+    description: "Falta por montar.",
+    status: "soon",
+    precinto:
+      "Está en la lista, pero todavía no lo hemos montado. Le tocará más adelante.",
+  },
+  {
     id: "impostor",
     name: "El Impostor",
     category: "rato",
@@ -82,6 +215,180 @@ export const games = [
       "Una persona hace de juez y descubre la carta negra.",
       "Los demás tapan el hueco con una de sus cartas blancas, sin decir cuál.",
       "El juez elige la que más gracia le haga. Punto y cambia el juez.",
+    ],
+  },
+  {
+    id: "tabu",
+    name: "Tabú",
+    category: "rato",
+    description:
+      "Explica «tortilla» sin decir huevo ni patata. Con el otro equipo esperando a que se te escape.",
+    players: "4–16",
+    time: "15–30 min",
+    status: "play",
+    opciones: [
+      {
+        id: "modo",
+        nombre: "Dificultad",
+        defecto: "normal",
+        valores: [
+          ["suave", "Suave: 3 prohibidas"],
+          ["normal", "Normal: 5 prohibidas"],
+        ],
+      },
+      {
+        id: "segundos",
+        nombre: "Tiempo por turno",
+        defecto: 60,
+        valores: [
+          [45, "45 s"],
+          [60, "60 s"],
+          [90, "90 s"],
+        ],
+      },
+      {
+        id: "vueltas",
+        nombre: "Turnos por persona",
+        defecto: 1,
+        valores: [
+          [1, "Uno"],
+          [2, "Dos"],
+        ],
+      },
+    ],
+    pasos: [
+      "Haced dos equipos.",
+      "Una persona explica la palabra sin decir las prohibidas.",
+      "Cada acierto es un punto. Si dices una prohibida, el punto es del otro equipo.",
+    ],
+  },
+  {
+    id: "quien",
+    name: "¿Quién es quién?",
+    category: "rato",
+    description:
+      "¿Lleva gafas? ¿Tiene bigote? ¿Es Wenceslao? Seguro que es Wenceslao.",
+    players: "2",
+    time: "5–15 min",
+    status: "play",
+    opciones: [
+      {
+        id: "serie",
+        nombre: "Gana quien llegue a",
+        defecto: 2,
+        valores: [
+          [1, "1 partida"],
+          [2, "2 partidas"],
+          [3, "3 partidas"],
+        ],
+      },
+    ],
+    pasos: [
+      "Esconde a uno de los 24 personajes.",
+      "Haz preguntas de sí o no y baja a los que no cuadren.",
+      "Adivina antes que el otro. Si fallas, pierdes.",
+    ],
+  },
+  {
+    id: "flota",
+    name: "Hundir la flota",
+    category: "rato",
+    description:
+      "B4, agua. B5, agua. Así toda la tarde hasta que alguien grita «¡tocado!».",
+    players: "2",
+    time: "10–25 min",
+    status: "play",
+    opciones: [
+      {
+        id: "modo",
+        nombre: "Disparos",
+        defecto: "uno",
+        valores: [
+          ["uno", "Uno por turno"],
+          ["rafaga", "Ráfaga: uno por barco"],
+        ],
+      },
+    ],
+    pasos: [
+      "Coloca tus cinco barcos arrastrándolos.",
+      "Dispara por turnos a una casilla del mar enemigo.",
+      "Gana quien hunda toda la flota contraria.",
+    ],
+  },
+  {
+    id: "tres",
+    name: "Tres en raya",
+    category: "rato",
+    description:
+      "Una pizarra, dos tizas y la excusa perfecta para decidir quién friega.",
+    players: "2",
+    time: "1–5 min",
+    status: "play",
+    opciones: [
+      {
+        id: "serie",
+        nombre: "Partidas",
+        defecto: 6,
+        valores: [
+          [1, "Una"],
+          [6, "Seis, sumando puntos"],
+        ],
+      },
+    ],
+    pasos: [
+      "Pon tu marca en una casilla vacía.",
+      "Gana quien junte tres en fila, columna o diagonal.",
+    ],
+  },
+  {
+    id: "cuatro",
+    name: "Cuatro en raya",
+    category: "rato",
+    description:
+      "Suelta la ficha y reza para que no caiga justo donde el otro quería.",
+    players: "2",
+    time: "3–15 min",
+    status: "play",
+    opciones: [
+      {
+        id: "serie",
+        nombre: "Gana quien llegue a",
+        defecto: 3,
+        valores: [
+          [1, "1 victoria"],
+          [3, "3 victorias"],
+        ],
+      },
+    ],
+    pasos: [
+      "Elige columna y suelta tu ficha.",
+      "Gana quien conecte cuatro seguidas en cualquier dirección.",
+    ],
+  },
+  {
+    id: "patata",
+    name: "La patata caliente",
+    category: "rato",
+    description: "Acierta y pásala. Va a explotar, y nadie sabe cuándo.",
+    players: "3–12",
+    time: "10–20 min",
+    status: "play",
+    opciones: [
+      {
+        id: "vidas",
+        nombre: "Modo",
+        defecto: 3,
+        valores: [
+          [1, "Una vida"],
+          [3, "Tres vidas"],
+          [0, "Diez rondas, sin eliminar"],
+        ],
+      },
+    ],
+    pasos: [
+      "Te llega la patata con una pregunta.",
+      "Si aciertas, pasa a la siguiente persona. Si no, sigue siendo tuya.",
+      "Cuando explota, quien la tenga pierde una vida.",
     ],
   },
   {
@@ -152,6 +459,16 @@ export const games = [
     description:
       "Abre el 5 de oros y cada palo crece hacia arriba y hacia abajo. Se gana guardándose lo que otro necesita.",
     players: "3–6",
+    time: "10–20 min",
+    status: "rules",
+  },
+  {
+    id: "escalera",
+    name: "La escalera",
+    category: "cartas",
+    description:
+      "Cuatro escaleras, una por palo, y tú guardándote el seis que todos esperan.",
+    players: "2–6",
     time: "10–20 min",
     status: "rules",
   },
@@ -233,6 +550,34 @@ export const games = [
     ],
   },
   {
+    id: "verdad",
+    name: "Verdad o reto",
+    category: "fiesta",
+    description:
+      "La botella señala y tú eliges. Del modo para peques al modo HOT, y manda quien prefiera menos.",
+    players: "2–12",
+    time: "15–45 min",
+    status: "play",
+    opciones: [
+      {
+        id: "vueltas",
+        nombre: "Vueltas a la mesa",
+        defecto: 3,
+        valores: [
+          [2, "Dos"],
+          [3, "Tres"],
+          [5, "Cinco"],
+          [10, "Diez"],
+        ],
+      },
+    ],
+    pasos: [
+      "Cada cual marca en secreto hasta dónde llega. Se juega en el nivel más tranquilo.",
+      "La botella señala a alguien, que elige verdad o reto.",
+      "Se puede cambiar o pasar siempre, sin dar explicaciones.",
+    ],
+  },
+  {
     id: "el40",
     name: "El 40",
     category: "fiesta",
@@ -265,6 +610,62 @@ export const games = [
     category: "fiesta",
     description: "Sigue precintada.",
     status: "soon",
+  },
+  {
+    id: "escape",
+    name: "Escape room: El faro",
+    category: "equipo",
+    description:
+      "El faro se ha apagado, viene un barco y no tenéis la llave. Tres salas y mucho objeto sospechoso.",
+    players: "1–6",
+    time: "30–45 min",
+    status: "play",
+    opciones: [
+      {
+        id: "minutos",
+        nombre: "Tiempo",
+        defecto: 45,
+        valores: [
+          [30, "30 min"],
+          [45, "45 min"],
+          [60, "60 min"],
+          [0, "Sin límite"],
+        ],
+      },
+    ],
+    pasos: [
+      "Explorad las salas a la vez, cada uno desde su móvil.",
+      "Lo que encuentra uno lo tenéis todos: juntad pistas y objetos.",
+      "Encended el faro antes de que se acabe el tiempo.",
+    ],
+  },
+  {
+    id: "furor",
+    name: "Furor",
+    category: "campamento",
+    description:
+      "Dos equipos, una palabra y a cantar. Quien repita canción, fuera.",
+    players: "6–30",
+    time: "30–60 min",
+    status: "rules",
+  },
+  {
+    id: "pasapalabra",
+    name: "Pasapalabra",
+    category: "tele",
+    description: "Falta por montar.",
+    status: "soon",
+    precinto:
+      "Está en la lista, pero todavía no lo hemos montado. Le tocará más adelante.",
+  },
+  {
+    id: "cifras",
+    name: "Cifras y letras",
+    category: "tele",
+    description: "Falta por montar.",
+    status: "soon",
+    precinto:
+      "Está en la lista, pero todavía no lo hemos montado. Le tocará más adelante.",
   },
 ];
 

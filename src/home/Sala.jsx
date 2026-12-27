@@ -12,6 +12,7 @@ export default function Sala({
   busy,
   notify,
   onStart,
+  onOption,
   onLeave,
   onClose,
 }) {
@@ -90,6 +91,28 @@ export default function Sala({
             </li>
           ))}
         </ul>
+        {game?.opciones && (
+          <div className="ajustes">
+            {game.opciones.map((o) => (
+              <div key={o.id} role="group" aria-label={o.nombre}>
+                <b>{o.nombre}</b>
+                <span>
+                  {o.valores.map(([v, texto]) => (
+                    <button
+                      key={v}
+                      type="button"
+                      aria-pressed={room.options?.[o.id] === v}
+                      disabled={!manda || busy}
+                      onClick={() => onOption(o.id, v)}
+                    >
+                      {texto}
+                    </button>
+                  ))}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
         <div className="salida">
           {manda ? (
             <>

@@ -216,7 +216,12 @@ test(
           assert.equal(state.question.answer, undefined);
           assert.equal(state.question.source, undefined);
           assert.equal(
-            (await call(host, "action", { type: "answer", answer: 0 })).ok,
+            (
+              await call(host, "action", {
+                type: "answer",
+                answer: state.question.kind === "open" ? "x" : 0,
+              })
+            ).ok,
             true,
           );
           assert.equal((await view(members[0])).phase, "result");
