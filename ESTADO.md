@@ -24,8 +24,8 @@ No leas la carpeta entera. Abre la nota y, si hace falta, el archivo.
 | QR y enlace para entrar             |                                                    | `src/Invite.jsx`                                                                |
 | Salas, conexión, guardado           | [[Personal/Kahoot_Pro/docs/ARQUITECTURA]]          | `server/index.js`, `server/store.js`                                            |
 | Barra superior durante la partida   |                                                    | `src/table.css`                                                                 |
-| Catan                               | [[Personal/Kahoot_Pro/docs/CATAN]]                 | `src/games/catan-engine.js`, `Catan.jsx`, `Island.jsx`, `Cards.jsx`, `catan.css` |
-| Trivial                             | [[Personal/Kahoot_Pro/docs/PARTY]]                 | `src/games/party-engine.js`, `Trivial.jsx`, `trivial-questions.js`              |
+| Catan                               | [[Personal/Kahoot_Pro/docs/CATAN]]                 | `src/games/catan-engine.js`, `Catan.jsx`, `Island.jsx`, `catan-pieces.jsx` (piezas y objetos), `Cards.jsx`, `catan.css` |
+| Trivial                             | [[Personal/Kahoot_Pro/docs/PARTY]]                 | `src/games/party-engine.js`, `Trivial.jsx`, `trivial-questions.js`, `trivial-nuevas.js`, `trivial-texto.js`              |
 | Cartas contra la humanidad          | [[Personal/Kahoot_Pro/docs/PARTY]]                 | `src/games/party-engine.js`, `Cartas.jsx`, `cartas-mazo.js`                     |
 | El Impostor                         | [[Personal/Kahoot_Pro/docs/PARTY]]                 | `src/games/impostor-engine.js`, `Impostor.jsx`                                  |
 | Uno                                 | [[Personal/Kahoot_Pro/docs/juegos/uno]]            | `src/games/uno/`                                                                |
@@ -48,6 +48,11 @@ Cada juego tiene su prueba en `tests/<juego>.test.js`. Trivial y Cartas están e
 - `npm run jugar`: compila y arranca. **Es el que hay que usar para jugar con móviles.**
 - `npm run dev`: para programar.
 - `npm test`: todas las pruebas (unos 7 s).
+- `node scripts/comprobar-preguntas.mjs`: abre en Wikipedia la fuente de las preguntas nuevas de Trivial.
+
+## Git
+
+Repositorio **público**: https://github.com/Poulord/Juntados. `main` es la versión original que el dueño quiere conservar; los cambios van en `develop`. No fusionar en `main` sin que lo pida. Los commits usan el correo privado de GitHub (`…@users.noreply.github.com`), configurado solo en esta carpeta. `docs/referencias/` (la foto original) no se sube.
 
 ## Decisiones del dueño
 
@@ -62,6 +67,7 @@ Cada juego tiene su prueba en `tests/<juego>.test.js`. Trivial y Cartas están e
 
 - Portada nueva, guías, ruleta y sala de espera con QR.
 - Catan con interfaz de mesa. Uno, Poker, Mus, Bingo, Caballos y Monopoly nuevos. Trivial, Cartas e Impostor rehechos.
+- En `develop`: Catan con «Atrás» por votación, tablero de colores suaves con un objeto por terreno y piezas con volumen. Trivial con 443 preguntas de tres tipos (cuatro opciones, verdadero o falso, escribir), pistas que aprueban los demás y respuestas escritas que la mesa puede dar por buenas.
 - Acceso desde otros navegadores: ver abajo.
 - Si el anfitrión se va 45 segundos, otra persona conectada toma el mando. El anfitrión puede jugar por quien se desconecte.
 
@@ -80,7 +86,6 @@ Funciona en Chromium, Firefox y WebKit entrando por la IP de la red. Si aún fal
 1. Probar con móviles de verdad.
 2. Reglas de La palmera, Juego de los DNI y La Puta de Oros: [[Personal/Kahoot_Pro/docs/REGLAS_PENDIENTES]].
 3. Publicarlo. GitHub Pages no puede tener las salas: hace falta un alojamiento con Node. Hay `Dockerfile`.
-4. Nombre definitivo. «Juntamos» es provisional. Si se publica, revisar el uso de marcas (Catan, Uno, Monopoly, Trivial) y el arte de las cartas de Catan, que sale de una foto del juego real.
-5. El proyecto no tiene Git: no hay forma de volver atrás.
+4. Nombre definitivo. «Juntamos» es provisional. Si se publica, revisar el uso de marcas (Catan, Uno, Monopoly, Trivial) y el arte de las cartas de Catan, que sale de una foto del juego real y ya está en el repositorio público.
 
 Detalle de lo probado: [[Personal/Kahoot_Pro/docs/VALIDACION]].

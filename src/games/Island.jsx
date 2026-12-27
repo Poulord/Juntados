@@ -1,192 +1,79 @@
 import React, { memo } from "react";
 import { RESOURCE_NAMES } from "./catan-engine.js";
-export const COLORS = ["#dc3527", "#2f73e8", "#ff9d1e", "#fbfaf5"];
+import {
+  City3D,
+  Road3D,
+  Robber3D,
+  Settlement3D,
+  emblem,
+  tone,
+} from "./catan-pieces.jsx";
+export const COLORS = ["#d8453a", "#3f78d8", "#f0952b", "#f7f4ec"];
 export const colorOf = (s, id) =>
   COLORS[s.players.findIndex((p) => p.id === id)];
+// Colores apagados: lo que tiene que destacar es el objeto y las piezas.
 const LAND = {
-  wood: ["#2f7a48", "#1f5a37"],
-  brick: ["#c9673d", "#a04a29"],
-  sheep: ["#9ccb4c", "#76ab36"],
-  wheat: ["#f3c23f", "#d99a22"],
-  ore: ["#8b9bab", "#667687"],
-  desert: ["#ecd08d", "#d3ae66"],
-};
-const at = (list, draw) =>
-  list.map(([x, y, k = 1], i) => (
-    <g key={i} transform={`translate(${x} ${y}) scale(${k})`}>
-      {draw}
-    </g>
-  ));
-const symbol = {
-  wood: (
-    <>
-      <path fill="#5a371d" d="M-2 8h4v6h-4z" />
-      <path fill="#0f3d25" d="M0-16L9-3H5l7 12h-24l7-12h-4z" />
-      <path fill="#2d8a50" d="M0-16L-9-3h4l-7 12h9z" />
-    </>
-  ),
-  brick: (
-    <>
-      <path fill="#e98a5b" d="M-13 0l6-4H7L1 0z" />
-      <path fill="#b0452a" d="M-13 0H1v8h-14z" />
-      <path fill="#7f2d18" d="M1 0l6-4v8L1 8z" />
-      <path fill="#f09a6c" d="M-4-8l5-3h12L8-8z" />
-      <path fill="#c04f31" d="M-4-8H8v7H-4z" />
-      <path fill="#8b341d" d="M8-8l5-3v7L8-1z" />
-    </>
-  ),
-  sheep: (
-    <>
-      <path stroke="#3a3324" strokeWidth="2" d="M-5 4v6M4 4v6" />
-      <path
-        fill="#fffdf2"
-        d="M-9 3q-5-5 0-8 2-5 7-3 5-3 8 1 6 1 4 7-2 5-8 4-7 2-11-1z"
-      />
-      <ellipse cx="11" cy="-3" rx="4" ry="5" fill="#3a3324" />
-    </>
-  ),
-  wheat: (
-    <>
-      <path
-        fill="none"
-        stroke="#a86a0e"
-        strokeWidth="2"
-        d="M0 12V-4M0 12Q-3 2-7-4M0 12Q3 2 7-4"
-      />
-      <path
-        fill="#fff0a8"
-        stroke="#a86a0e"
-        strokeWidth=".8"
-        d="M0-15q4 6 0 12-4-6 0-12zM-8-13q5 4 2 11-6-4-2-11zM8-13q-5 4-2 11 6-4 2-11z"
-      />
-      <path stroke="#c23f22" strokeWidth="2.500" d="M-4 4h8" />
-    </>
-  ),
-  ore: (
-    <>
-      <path fill="#4a5868" d="M-18 12L-3-16 4-6l4-5 12 23z" />
-      <path fill="#6d7e90" d="M-18 12L-3-16-1 12z" />
-      <path fill="#fff" d="M-3-16l-6 11 4-2 3 4 3-4 3 1z" />
-    </>
-  ),
-};
-const layouts = {
-  wood: [
-    [0, -30, 0.85],
-    [-14, -21, 0.8],
-    [15, -22, 0.8],
-    [-31, -8],
-    [30, -9],
-    [-24, 13],
-    [25, 12],
-    [-34, 15, 0.65],
-    [35, 13, 0.65],
-    [-10, 30, 0.75],
-    [9, 31, 0.8],
-  ],
-  brick: [
-    [-3, -24, 0.95],
-    [-27, 1],
-    [27, 3],
-    [2, 32, 0.8],
-  ],
-  sheep: [
-    [-5, -26, 0.95],
-    [-28, 2, 0.9],
-    [27, -5, 0.95],
-    [16, 29, 0.7],
-    [-14, 31, 0.65],
-  ],
-  wheat: [
-    [0, -26, 0.95],
-    [-17, -17, 0.75],
-    [18, -17, 0.75],
-    [-29, 4],
-    [29, 4],
-    [-13, 30, 0.7],
-    [13, 30, 0.7],
-  ],
-  ore: [
-    [0, -24, 0.95],
-    [-26, 6, 0.85],
-    [27, 6, 0.85],
-    [0, 33, 0.55],
-  ],
-};
-const ground = {
-  wood: "M-40 10Q-10-6 40 8M-34 26Q0 14 30 28",
-  brick: "M-42-4Q-14-22 6-6T42-8M-40 20Q-12 8 12 22T40 16",
-  sheep: "M-42 2Q-18-14 4-2T42-4M-36 24Q-8 10 34 24",
-  wheat: "M-42-14L42-24M-42-2L42-12M-42 10L42 0M-40 22L42 12M-26 34L34 26",
-  ore: "M-40 22Q-20 12 0 24T40 20",
-  desert: "M-40-6Q-18-22 4-8T42-10M-42 14Q-14-2 10 14T42 10M-24 32Q0 20 26 32",
+  wood: "#86a98a",
+  brick: "#d3a088",
+  sheep: "#bdd29b",
+  wheat: "#ecd9a2",
+  ore: "#b6c0c9",
+  desert: "#ebe1c5",
 };
 // El terreno no cambia en toda la partida: se dibuja una vez.
 const Land = memo(function Land({ board }) {
-  const shape = (t) =>
+  const shape = (t, k = 1) =>
     t.vertices
-      .map((v) => `${board.vertices[v].x},${board.vertices[v].y}`)
+      .map((v) => board.vertices[v])
+      .map(({ x, y }) => `${t.x + (x - t.x) * k},${t.y + (y - t.y) * k}`)
       .join(" ");
+  const layer = (props) => (
+    <g fill="none" strokeLinejoin="round" {...props}>
+      {board.tiles.map((t) => (
+        <polygon key={t.id} points={shape(t)} />
+      ))}
+    </g>
+  );
   return (
     <g pointerEvents="none">
-      <g fill="none" strokeLinejoin="round">
-        {board.tiles.map((t) => (
-          <polygon
-            key={t.id}
-            points={shape(t)}
-            stroke="#8fdde0"
-            strokeOpacity=".35"
-            strokeWidth="44"
-          />
-        ))}
-        {board.tiles.map((t) => (
-          <polygon
-            key={t.id}
-            points={shape(t)}
-            stroke="#f0dba4"
-            strokeWidth="18"
-          />
-        ))}
-      </g>
+      {layer({ stroke: "#d5edec", strokeOpacity: 0.3, strokeWidth: 44 })}
       {board.ports.map((p, i) => {
         const { x, y, a, b } = harbor(board, p);
         return (
-          <g key={i}>
-            <path
-              d={`M${a.x} ${a.y}L${x} ${y}L${b.x} ${b.y}`}
-              fill="none"
-              stroke="#7a4b26"
-              strokeWidth="5"
-              strokeDasharray="4 1.5"
-            />
-          </g>
+          <path
+            key={i}
+            d={`M${a.x} ${a.y}L${x} ${y}L${b.x} ${b.y}`}
+            fill="none"
+            stroke="#8b6a4b"
+            strokeWidth="5"
+            strokeDasharray="4 1.5"
+          />
         );
       })}
+      {/* La isla tiene canto: la misma silueta, más oscura y más abajo. */}
+      {layer({
+        stroke: "#a98b62",
+        fill: "#a98b62",
+        strokeWidth: 16,
+        transform: "translate(0 9)",
+      })}
+      {layer({ stroke: "#eedfb9", fill: "#eedfb9", strokeWidth: 16 })}
       {board.tiles.map((t) => (
         <g key={t.id}>
           <polygon
-            points={shape(t)}
-            fill={LAND[t.resource][0]}
-            stroke="#f0dba4"
-            strokeWidth="4"
+            points={shape(t, 0.96)}
+            fill={tone(LAND[t.resource], -0.2)}
           />
-          <g transform={`translate(${t.x} ${t.y})`}>
-            <path
-              d={ground[t.resource]}
-              fill="none"
-              stroke={LAND[t.resource][1]}
-              strokeWidth={t.resource === "wheat" ? 4 : 5}
-              strokeLinecap="round"
-              opacity=".75"
-            />
-            {t.resource === "desert" ? (
-              <g fill="#5b8a4a" stroke="#3b6331" strokeWidth="1">
-                <path d="M16 10V-14q3-5 6 0v6h5v-7q3-3 5 0v11H22v14z" />
-                <path d="M-27 24V8q2-4 5 0v4h4V7q2-3 4 0v9h-8v8z" />
-              </g>
-            ) : (
-              at(layouts[t.resource], symbol[t.resource])
-            )}
+          <polygon
+            points={shape(t, 0.93)}
+            fill={LAND[t.resource]}
+            transform="translate(0 -1.5)"
+          />
+          <g
+            transform={`translate(${t.x} ${t.y + (t.number ? 14 : 0)}) scale(${t.number ? 0.92 : 1.15})`}
+          >
+            <ellipse cx="2" cy="16" rx="20" ry="5" fill="#0002" />
+            {emblem[t.resource]}
           </g>
         </g>
       ))}
@@ -199,24 +86,25 @@ const Land = memo(function Land({ board }) {
                 ? "Puerto: 3 iguales por 1"
                 : `Puerto: 2 de ${RESOURCE_NAMES[p.kind]} por 1`}
             </title>
+            <circle cy="3" r="21" fill="#5f4630" />
             <circle
               r="21"
-              fill={p.kind === "any" ? "#fff" : LAND[p.kind][0]}
-              stroke="#5c3618"
-              strokeWidth="3"
+              fill={p.kind === "any" ? "#f7f4ea" : LAND[p.kind]}
+              stroke="#5f4630"
+              strokeWidth="2.500"
             />
             {p.kind === "any" ? (
               <path
                 d="M0-15v13M-7-9H7M-9-3q0 7 9 8 9-1 9-8"
                 fill="none"
-                stroke="#2d5f83"
+                stroke="#41677f"
                 strokeWidth="2.800"
                 strokeLinecap="round"
               />
             ) : (
-              <g transform="translate(0 -5) scale(.78)">{symbol[p.kind]}</g>
+              <g transform="translate(0 -5) scale(.6)">{emblem[p.kind]}</g>
             )}
-            <rect x="-14" y="7" width="28" height="13" rx="4" fill="#5c3618" />
+            <rect x="-14" y="7" width="28" height="13" rx="4" fill="#5f4630" />
             <text y="17" textAnchor="middle" fontSize="11" fill="#fff">
               {p.kind === "any" ? "3:1" : "2:1"}
             </text>
@@ -301,6 +189,11 @@ const action = (active, label, run) =>
 export default function Island({ s, me, kind, hover, send, zoom, svgRef }) {
   const { legalVertex, legalEdge } = placements(s, me, kind),
     rolled = s.dice && !["roll"].includes(s.phase) ? s.dice[0] + s.dice[1] : 0;
+  // De atrás hacia delante, para que las piezas altas tapen a las del fondo.
+  const { vertices, edges } = s.board,
+    depth = (e) => vertices[e.vertices[0]].y + vertices[e.vertices[1]].y,
+    rows = [...vertices].sort((a, b) => a.y - b.y),
+    paths = [...edges].sort((a, b) => depth(a) - depth(b));
   return (
     <svg
       ref={svgRef}
@@ -328,25 +221,26 @@ export default function Island({ s, me, kind, hover, send, zoom, svgRef }) {
               points={t.vertices
                 .map((v) => `${s.board.vertices[v].x},${s.board.vertices[v].y}`)
                 .join(" ")}
-              fill="transparent"
+              fill={thief ? "#2b2630" : "transparent"}
+              fillOpacity={thief ? 0.32 : undefined}
             />
             {t.number > 0 && (
               <g
-                transform={`translate(${t.x} ${t.y + 4})`}
+                transform={`translate(${t.x} ${t.y - 22})`}
                 className={hot ? "ct-hot" : undefined}
               >
                 <g className="ct-token">
-                  <circle cy="1.500" r="16" fill="#0004" />
+                  <circle cy="4" r="14.500" fill="#a98b62" />
                   <circle
-                    r="16"
-                    fill="#fff6dc"
-                    stroke={hot ? "#fff" : "#8a5a2c"}
+                    r="14.500"
+                    fill={hot ? "#ffe08a" : "#fdf6e3"}
+                    stroke={hot ? "#fff" : "#8f6f4a"}
                     strokeWidth={hot ? 3.5 : 1.5}
                   />
                   <text
-                    y="4"
+                    y="3.500"
                     textAnchor="middle"
-                    fontSize={[6, 8].includes(t.number) ? 18 : 16}
+                    fontSize={[6, 8].includes(t.number) ? 17 : 15}
                     fill={[6, 8].includes(t.number) ? "#c8261b" : "#2a211b"}
                   >
                     {t.number}
@@ -357,8 +251,8 @@ export default function Island({ s, me, kind, hover, send, zoom, svgRef }) {
                       <circle
                         key={i}
                         cx={(i - (n - 1) / 2) * 4}
-                        cy="9.500"
-                        r="1.400"
+                        cy="8.500"
+                        r="1.300"
                         fill={[6, 8].includes(t.number) ? "#c8261b" : "#2a211b"}
                       />
                     ),
@@ -367,24 +261,17 @@ export default function Island({ s, me, kind, hover, send, zoom, svgRef }) {
               </g>
             )}
             {thief && (
-              <g transform={`translate(${t.x + (t.number ? 19 : 0)} ${t.y})`}>
+              <g transform={`translate(${t.x + 25} ${t.y + 2}) scale(.88)`}>
                 <title>Ladrón: este terreno no produce</title>
                 <g className="ct-drop">
-                  <ellipse cy="17" rx="13" ry="4" fill="#0005" />
-                  <path
-                    d="M-11 17q0-7 4-9-5-13 1-19a7 7 0 1 1 12 0q6 6 1 19 4 2 4 9z"
-                    fill="#2c2a30"
-                    stroke="#fff"
-                    strokeWidth="1.800"
-                  />
-                  <path fill="#fff" d="M-4-16h3v2h-3zM1-16h3v2H1z" />
+                  <Robber3D />
                 </g>
               </g>
             )}
           </g>
         );
       })}
-      {s.board.edges.map((e) => {
+      {paths.map((e) => {
         const owner = s.roads[e.id],
           active = legalEdge(e);
         if (!owner && !active) return null;
@@ -402,23 +289,31 @@ export default function Island({ s, me, kind, hover, send, zoom, svgRef }) {
             {active && (
               <rect x="-21" y="-17" width="42" height="34" fill="transparent" />
             )}
-            <rect
-              className={owner ? "ct-drop" : over ? "" : "ct-pulse"}
-              x="-17"
-              y={over ? -7 : -5}
-              width="34"
-              height={over ? 14 : 10}
-              rx="3"
-              fill={owner ? colorOf(s, owner) : over ? colorOf(s, me) : "#fff"}
-              fillOpacity={owner || over ? 1 : 0.85}
-              stroke="#23150c"
-              strokeWidth="2"
-              strokeDasharray={owner || over ? undefined : "4 3"}
-            />
+            {owner || over ? (
+              <g transform={`rotate(${-angle})`}>
+                <g className={owner ? "ct-drop" : undefined}>
+                  <Road3D color={colorOf(s, owner || me)} angle={angle} />
+                </g>
+              </g>
+            ) : (
+              <rect
+                className="ct-pulse"
+                x="-17"
+                y="-5"
+                width="34"
+                height="10"
+                rx="3"
+                fill="#fff"
+                fillOpacity=".85"
+                stroke="#33241a"
+                strokeWidth="2"
+                strokeDasharray="4 3"
+              />
+            )}
           </g>
         );
       })}
-      {s.board.vertices.map((v) => {
+      {rows.map((v) => {
         const b = s.buildings[v.id],
           active = legalVertex(v.id);
         if (!b && !active) return null;
@@ -441,32 +336,21 @@ export default function Island({ s, me, kind, hover, send, zoom, svgRef }) {
                 r={b ? 19 : over ? 14 : 9}
                 fill={over ? colorOf(s, me) : "#fff"}
                 fillOpacity={b && !over ? 0.55 : 0.9}
-                stroke="#23150c"
+                stroke="#33241a"
                 strokeWidth="2"
                 strokeDasharray={over ? undefined : "4 3"}
               />
             )}
             {b && (
-              <g
-                className="ct-drop"
-                stroke="#23150c"
-                strokeWidth="1.800"
-                strokeLinejoin="round"
-              >
+              <g className="ct-drop">
                 <title>
                   {(b.type === "city" ? "Ciudad de " : "Poblado de ") +
                     s.players.find((p) => p.id === b.owner).name}
                 </title>
                 {b.type === "city" ? (
-                  <>
-                    <path fill={color} d="M-14 11V-1H0v-9l7-7 7 7v21z" />
-                    <path fill="#0003" stroke="none" d="M-13 0H0v10h-13z" />
-                  </>
+                  <City3D color={color} />
                 ) : (
-                  <>
-                    <path fill={color} d="M-9 9V-3l9-9 9 9V9z" />
-                    <path fill="#0003" stroke="none" d="M0-11l8 8V8H0z" />
-                  </>
+                  <Settlement3D color={color} />
                 )}
               </g>
             )}

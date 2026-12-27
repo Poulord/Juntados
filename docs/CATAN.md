@@ -8,7 +8,7 @@ La mesa admite **3–4 personas** y sigue las reglas del [juego base de Catan](h
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `src/games/catan-engine.js` | Reglas. Funciona en el servidor. `s.last` resume la última jugada para los avisos; `cover` deja al anfitrión jugar por un ausente. |
 | `src/games/Catan.jsx`       | Mesa: jugadores, paneles de trato, descarte, robo, avisos y hojas.                                                                 |
-| `src/games/Island.jsx`      | Tablero en SVG y cálculo de lugares legales.                                                                                       |
+| `src/games/Island.jsx`      | Tablero en SVG y cálculo de lugares legales. Un color suave y un objeto por terreno.                                               |
 | `src/games/Cards.jsx`       | Mano, cartas de desarrollo, tarjeta de costes, dados, piezas y ayuda.                                                              |
 | `src/games/drag.js`         | Arrastre con ratón o dedo.                                                                                                         |
 | `src/games/catan-art/`      | Cartas recortadas de la foto del dueño (`docs/referencias/materias.png`), que ya no se descarga en la web.                         |
@@ -20,6 +20,7 @@ La mesa admite **3–4 personas** y sigue las reglas del [juego base de Catan](h
 - **Costes**: abre y guarda la tarjeta sobre el mar. Lo que te falta sale apagado. «¿Para qué sirve cada cosa?» lleva a la ayuda completa.
 - **Comerciar**: arrastra una carta hasta un rival o hasta el banco. La mesa de tratos se abre con esa carta puesta.
 - **Desarrollo**: las cartas compradas están en tu mano, junto a las materias. Tócalas o suéltalas en el tablero.
+- **Atrás**: pide deshacer tu última jugada y las que hayan venido después. Tienen que aceptar todos; mientras se decide, la partida espera. Con un «no» no se puede insistir hasta la siguiente jugada. El motor guarda las 12 últimas jugadas (`s.history`, que nunca sale del servidor) y las olvida tras una tirada, un robo o la compra de una carta de desarrollo, para que nadie repita suerte ni vea el mazo.
 - **Sin conexión**: si la partida espera a alguien desconectado, el anfitrión ve un botón para jugar lo mínimo por esa persona.
 
 ## Funcionalidades implementadas
@@ -53,7 +54,7 @@ La recuperación de sesión y el borrado al terminar se integran en el servidor 
 
 ## Pruebas del motor y revisión anterior
 
-`node --test tests/catan.test.js`: 25 pruebas. Incluyen topología, puertos y distribución; preparación de 3 y 4 personas; transacciones inválidas e inmutabilidad; construcción y costes; producción y escasez; siete, descartes y robo; cartas de desarrollo y restricciones; límites de caminos; rutas interrumpidas; ejército y empates; puntos y privacidad.
+`node --test tests/catan.test.js`: 30 pruebas. Incluyen topología, puertos y distribución; preparación de 3 y 4 personas; transacciones inválidas e inmutabilidad; construcción y costes; producción y escasez; siete, descartes y robo; cartas de desarrollo y restricciones; límites de caminos; rutas interrumpidas; ejército y empates; puntos y privacidad.
 
 La prueba final juega una partida completa legal con tres participantes automáticos desde la colocación inicial hasta una victoria. No inserta recursos ni puntos. Tras cada acción comprueba la conservación de las 95 cartas de recursos y que todas las proyecciones sigan ocultando las manos rivales y el mazo.
 

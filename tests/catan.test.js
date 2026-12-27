@@ -619,3 +619,107 @@ test("public events hide the stolen card and the purchased development card", ()
   );
   assert.equal(projectCatan(s, "c").last.secret, undefined);
 });
+const place = (s, type) =>
+  type === "settlement"
+    ? s.board.vertices.find(
+        (v) =>
+          !s.buildings[v.id] &&
+          v.edges.every((e) =>
+            s.board.edges[e].vertices.every((n) => !s.buildings[n]),
+          ),
+      ).id
+    : s.board.vertices[s.setupVertex].edges.find((e) => !s.roads[e]);
+const turnOf = (s) => {
+  s = act(s, { type: "settlement", vertex: place(s, "settlement") });
+  return act(s, { type: "road", edge: place(s, "road") });
+};
+test("volver atrás: deshace mi última jugada y las posteriores si todos aceptan", () => {
+  let s = state();
+  s = act(s, { type: "settlement", vertex: place(s, "settlement") });
+  const before = structuredClone(s);
+  s = act(s, { type: "road", edge: place(s, "road") });
+  s = act(s, { type: "settlement", vertex: place(s, "settlement") });
+  const later = structuredClone(s);
+  assert.deepEqual(projectCatan(s, "a").undoable, [
+    { type: "road", player: "a" },
+    { type: "settlement", player: "b" },
+  ]);
+  assert.deepEqual(projectCatan(s, "c").undoable, []);
+  assert.throws(() => act(s, { type: "undo-ask" }, "c"), /ninguna jugada/);
+  s = act(s, { type: "undo-ask" }, "a");
+  assert.equal(projectCatan(s, "b").undo.steps.length, 2);
+  // Mientras se decide, la partida espera.
+  assert.throws(
+    () => act(s, { type: "road", edge: place(s, "road") }, "b"),
+    /responder a la petición/,
+  );
+  assert.throws(
+    () => act(s, { type: "undo-vote", ok: true }, "a"),
+    /respondido/,
+  );
+  s = act(s, { type: "undo-vote", ok: true }, "b");
+  assert.deepEqual(s.buildings, later.buildings);
+  assert.throws(
+    () => act(s, { type: "undo-vote", ok: true }, "b"),
+    /respondido/,
+  );
+  const seq = s.seq;
+  s = act(s, { type: "undo-vote", ok: true }, "c");
+  assert.ok(s.seq > seq);
+  for (const key of ["buildings", "roads", "players", "phase", "turn", "bank"])
+    assert.deepEqual(s[key], before[key], key);
+  // Y se puede seguir hacia atrás hasta el poblado.
+  s = act(s, { type: "undo-ask" }, "a");
+  s = act(s, { type: "undo-vote", ok: true }, "b");
+  s = act(s, { type: "undo-vote", ok: true }, "c");
+  assert.deepEqual(s.buildings, {});
+  assert.equal(s.phase, "setup-settlement");
+  assert.throws(() => act(s, { type: "undo-ask" }, "a"), /ninguna jugada/);
+});
+test("volver atrás: un no basta, no se insiste y se puede retirar", () => {
+  let s = turnOf(state());
+  s = act(s, { type: "undo-ask" }, "a");
+  assert.throws(() => act(s, { type: "undo-cancel" }, "b"), /quien la pidió/);
+  s = act(s, { type: "undo-cancel" }, "a");
+  s = act(s, { type: "undo-ask" }, "a");
+  s = act(s, { type: "undo-vote", ok: false }, "b");
+  assert.equal(s.undo, null);
+  assert.throws(() => act(s, { type: "undo-ask" }, "a"), /dicho que no/);
+  s = turnOf(s);
+  s = act(s, { type: "undo-ask" }, "a");
+  // El anfitrión contesta por quien se ha desconectado.
+  s = act(s, { type: "cover", player: "b" }, "a");
+  s = act(s, { type: "cover", player: "c" }, "a");
+  assert.equal(s.phase, "setup-road");
+  assert.equal(s.players[s.turn].id, "a");
+});
+test("volver atrás: nunca cruza una tirada, un robo ni una carta comprada", () => {
+  let s = initialized();
+  assert.ok(projectCatan(s, "a").undoable.length);
+  s = act(s, { type: "roll" });
+  assert.deepEqual(projectCatan(s, "a").undoable, []);
+  s = rich();
+  s.history = [];
+  s = act(s, { type: "bank", give: "wood", want: "ore" });
+  const hand = { ...s.players[0].resources },
+    bank = { ...s.bank };
+  s = act(s, { type: "bank", give: "wood", want: "ore" });
+  s = act(s, { type: "end" });
+  s = act(s, { type: "undo-ask" }, "a");
+  s = act(s, { type: "undo-vote", ok: true }, "b");
+  s = act(s, { type: "undo-vote", ok: true }, "c");
+  assert.equal(s.players[s.turn].id, "a");
+  s = act(s, { type: "undo-ask" }, "a");
+  s = act(s, { type: "undo-vote", ok: true }, "b");
+  s = act(s, { type: "undo-vote", ok: true }, "c");
+  assert.deepEqual(s.players[0].resources, hand);
+  assert.deepEqual(s.bank, bank);
+  s = act(s, { type: "buy-development" });
+  assert.deepEqual(projectCatan(s, "a").undoable, []);
+  // Un guardado antiguo, sin memoria de jugadas, sigue valiendo.
+  delete s.history;
+  assert.deepEqual(projectCatan(s, "a").undoable, []);
+  s = act(s, { type: "end" });
+  assert.equal(projectCatan(s, "a").undoable.length, 1);
+  assert.ok(!JSON.stringify(projectCatan(s, "b")).includes('"history"'));
+});

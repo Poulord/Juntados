@@ -2,6 +2,7 @@
 // respuestas y las manos. Lo que ve cada persona sale de projectParty.
 import { triviaNode, triviaPaths } from "./party-public.js";
 import { QUESTIONS } from "./trivial-questions.js";
+import { matches, shapeOf } from "./trivial-texto.js";
 import { CARD_PROMPTS, CARD_RESPONSES } from "./cartas-mazo.js";
 export { CATEGORIES, TRIVIA_BOARD, reachableTrivia } from "./party-public.js";
 export { QUESTIONS, CARD_PROMPTS, CARD_RESPONSES };
@@ -36,6 +37,7 @@ function after(s, id) {
 const present = (s) => s.order.filter((id) => !s.away.includes(id));
 
 /* ---------- Trivial ---------- */
+const KIND_WEIGHT = { choice: 4, tf: 2, open: 3 };
 function createTrivial(order) {
   assert(
     order.length >= 2 && order.length <= 6,
@@ -74,18 +76,69 @@ function ask(s, category) {
     s.used = s.used.filter((id) => !all.some((q) => q.id === id));
     pool = all;
   }
+  // Primero se sortea el tipo, para que se alternen aunque haya más de uno.
+  const kinds = Object.entries(KIND_WEIGHT).flatMap(([kind, n]) =>
+      pool.some((q) => q.kind === kind) ? Array(n).fill(kind) : [],
+    ),
+    kind = kinds[Math.floor(Math.random() * kinds.length)];
+  pool = pool.filter((q) => q.kind === kind);
   const q = pool[Math.floor(Math.random() * pool.length)];
   s.used.push(q.id);
-  const options = shuffle(q.options.map((text, index) => ({ text, index })));
+  const options =
+    kind === "choice"
+      ? shuffle(q.options.map((text, index) => ({ text, index })))
+      : (q.options ?? []).map((text, index) => ({ text, index }));
   s.question = {
     id: q.id,
+    kind,
+    hard: q.hard,
     text: q.text,
     category,
     options: options.map((x) => x.text),
-    answer: options.findIndex((x) => x.index === q.correct),
+    answer:
+      kind === "open"
+        ? q.answer
+        : options.findIndex((x) => x.index === q.correct),
     source: q.source,
   };
+  s.help = null;
   s.phase = "answer";
+}
+const others = (s) => present(s).filter((id) => id !== s.turn);
+// La pista: dos opciones menos, la forma de la palabra o una frase escrita.
+function hintFor(question) {
+  const { hint } = QUESTIONS.find((q) => q.id === question.id);
+  if (question.kind === "open")
+    return { text: hint, shape: shapeOf(question.answer) };
+  if (question.kind === "tf") return { text: hint };
+  const wrong = shuffle(
+    question.options.map((_, i) => i).filter((i) => i !== question.answer),
+  );
+  return { text: hint, gone: wrong.slice(0, 2) };
+}
+// Votación en marcha: se resuelve cuando ha contestado toda la gente presente.
+function countVotes(s) {
+  const box = s.phase === "answer" ? s.help : s.result?.appeal;
+  if (!box || box.hint || box.denied) return;
+  if (!others(s).every((id) => box.yes.includes(id))) return;
+  if (s.phase === "answer") s.help = { ...box, hint: hintFor(s.question) };
+  else {
+    s.result.appeal = null;
+    s.result.pardoned = true;
+    score(s, true);
+  }
+}
+function score(s, correct) {
+  const id = s.turn,
+    n = triviaNode(s.positions[id]),
+    wedge = correct && n.kind === "wedge" && !s.wedges[id].includes(n.category);
+  Object.assign(s.result, { correct, wedge });
+  if (correct) s.scores[id]++;
+  if (wedge) s.wedges[id].push(n.category);
+  if (correct && s.final) {
+    s.winner = id;
+    s.phase = "finished";
+  }
 }
 function passTurn(s) {
   s.turn = after(s, s.turn);
@@ -93,6 +146,7 @@ function passTurn(s) {
   s.final = false;
   s.result = null;
   s.question = null;
+  s.help = null;
   s.targets = [];
 }
 function trivial(s, a, id) {
@@ -111,6 +165,18 @@ function trivial(s, a, id) {
     // Quien iba a elegir la categoría final no está: elige el siguiente o el azar.
     else if (chooser === a.player && after(s, s.turn) === s.turn)
       ask(s, Math.floor(Math.random() * 6));
+    // Quizá solo faltaba el voto de quien se ha ido.
+    else if (s.phase === "answer" || others(s).length) countVotes(s);
+    return s;
+  }
+  if (a.type === "vote") {
+    assert(others(s).includes(id), "Aquí votan los demás.");
+    const box = s.phase === "answer" ? s.help : s.result?.appeal;
+    assert(box && !box.hint && !box.denied, "No hay nada que votar.");
+    assert(!box.yes.includes(id), "Ya has votado.");
+    if (a.ok === true) box.yes.push(id);
+    else box.denied = id;
+    countVotes(s);
     return s;
   }
   if (a.type === "final-category") {
@@ -157,30 +223,63 @@ function trivial(s, a, id) {
   }
   if (a.type === "answer") {
     assert(s.phase === "answer", "Ahora no hay pregunta.");
-    assert([0, 1, 2, 3].includes(a.answer), "Esa respuesta no existe.");
     const { question } = s,
-      n = triviaNode(s.positions[id]),
-      correct = a.answer === question.answer,
-      wedge =
-        correct && n.kind === "wedge" && !s.wedges[id].includes(n.category);
+      open = question.kind === "open";
+    let correct;
+    if (open) {
+      const text = typeof a.answer === "string" ? a.answer.trim() : "";
+      assert(text && text.length <= 60, "Escribe una respuesta corta.");
+      const { accept } = QUESTIONS.find((q) => q.id === question.id);
+      correct = matches(text, [question.answer, ...accept]);
+      a.answer = text;
+    } else {
+      assert(
+        Number.isInteger(a.answer) && question.options[a.answer] !== undefined,
+        "Esa respuesta no existe.",
+      );
+      assert(
+        !s.help?.hint?.gone?.includes(a.answer),
+        "La pista ya ha descartado esa respuesta.",
+      );
+      correct = a.answer === question.answer;
+    }
     s.result = {
-      correct,
-      wedge,
+      kind: question.kind,
+      hard: question.hard,
       picked: a.answer,
       answer: question.answer,
+      note: QUESTIONS.find((q) => q.id === question.id)?.note,
       text: question.text,
       options: question.options,
       category: question.category,
       source: question.source,
+      hinted: !!s.help?.hint,
+      appeal: null,
     };
     s.question = null;
+    s.help = null;
     s.phase = "result";
-    if (correct) s.scores[id]++;
-    if (wedge) s.wedges[id].push(n.category);
-    if (correct && s.final) {
-      s.winner = id;
-      s.phase = "finished";
-    }
+    score(s, correct);
+    return s;
+  }
+  if (a.type === "hint") {
+    assert(s.phase === "answer", "Ahora no hay pregunta.");
+    assert(!s.help, "Solo se puede pedir una vez por pregunta.");
+    s.help = { yes: [], hint: null, denied: null };
+    countVotes(s);
+    return s;
+  }
+  // Lo escrito puede valer aunque el juego no lo reconozca: decide la mesa.
+  if (a.type === "appeal") {
+    assert(
+      s.phase === "result" &&
+        s.result.kind === "open" &&
+        !s.result.correct &&
+        s.result.appeal === null,
+      "Esto no se puede reclamar.",
+    );
+    assert(others(s).length, "No queda nadie que pueda decidirlo.");
+    s.result.appeal = { yes: [], denied: null };
     return s;
   }
   if (a.type === "continue") {
@@ -440,10 +539,13 @@ export function projectParty(original, playerId) {
     if (s.question)
       s.question = {
         text: s.question.text,
+        kind: s.question.kind ?? "choice",
+        hard: s.question.hard,
         category: s.question.category,
         options: s.question.options,
       };
     delete s.used;
+    s.voters = others(s);
     s.chooser = s.phase === "final-category" ? after(s, s.turn) : null;
     return s;
   }

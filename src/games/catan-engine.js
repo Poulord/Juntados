@@ -378,6 +378,81 @@ export function tradeRatio(s, id, resource) {
     4,
   );
 }
+/* ---------- Volver atrás ---------- */
+// Se guarda la mesa antes de cada jugada, salvo el tablero, que nunca cambia.
+const MEMORY = 12;
+// Enseñan algo al azar o secreto: no se vuelve más atrás de ellas.
+const SEALED = ["roll", "steal", "buy-development"];
+// No mueven nada en la mesa: no cuentan como jugada.
+const TALK = ["offer", "reject-trade"];
+function snapshot(s) {
+  const { board, history, undo, undoDenied, ...rest } = s;
+  return structuredClone(rest);
+}
+// Jugadas que se desharían para volver a antes de la última de esta persona.
+function undoSteps(s, id) {
+  const history = s.history || [],
+    from = history.findLastIndex((h) => h.who.includes(id));
+  return from < 0 ? [] : history.slice(from);
+}
+function undoAction(original, a, id) {
+  const s = structuredClone(original);
+  assert(
+    s.players.some((p) => p.id === id),
+    "No perteneces a esta partida.",
+  );
+  assert(s.phase !== "finished", "La partida ha terminado.");
+  s.seq = (original.seq || 0) + 1;
+  if (a.type === "undo-ask") {
+    assert(!s.undo, "Ya hay una petición para volver atrás.");
+    const steps = undoSteps(s, id);
+    assert(steps.length, "No tienes ninguna jugada que se pueda deshacer.");
+    assert(
+      !(s.undoDenied || []).includes(id),
+      "Ya os han dicho que no. Espera a la siguiente jugada.",
+    );
+    s.undo = { by: id, yes: [], count: steps.length };
+    s.last = { type: a.type, player: id };
+    return s;
+  }
+  assert(s.undo, "Nadie ha pedido volver atrás.");
+  if (a.type === "undo-cancel") {
+    assert(s.undo.by === id, "Solo puede retirarla quien la pidió.");
+    s.undo = null;
+    s.last = { type: a.type, player: id };
+    return s;
+  }
+  assert(
+    s.undo.by !== id && !s.undo.yes.includes(id),
+    "Ya has respondido a esta petición.",
+  );
+  if (a.ok !== true) {
+    s.undoDenied = [...(s.undoDenied || []), s.undo.by];
+    s.last = { type: "undo-no", player: id, by: s.undo.by };
+    s.undo = null;
+    return s;
+  }
+  s.undo.yes.push(id);
+  s.last = { type: "undo-yes", player: id };
+  if (s.undo.yes.length < s.players.length - 1) return s;
+  const at = s.history.length - s.undo.count,
+    back = s.history[at].state,
+    asker = s.players.find((p) => p.id === s.undo.by);
+  return {
+    ...back,
+    board: s.board,
+    host: s.host,
+    seq: s.seq,
+    history: s.history.slice(0, at),
+    undo: null,
+    undoDenied: [],
+    last: { type: "undo", player: asker.id },
+    log: [
+      ...back.log,
+      `Todos de acuerdo: se vuelve a antes de la jugada de ${asker.name}.`,
+    ].slice(-40),
+  };
+}
 // Si alguien se desconecta, el anfitrión puede resolver lo imprescindible de su turno.
 function autoAction(s, id) {
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -425,6 +500,18 @@ function autoAction(s, id) {
 export function reduceCatan(original, action, playerId) {
   if (action?.type === "cover") {
     assert(original.host === playerId, "Solo el anfitrión puede hacer esto.");
+    if (original.undo) {
+      const s = undoAction(
+        original,
+        original.undo.by === action.player
+          ? { type: "undo-cancel" }
+          : { type: "undo-vote", ok: true },
+        action.player,
+      );
+      if (s.last.type === "undo-yes")
+        s.last = { type: "cover", player: action.player };
+      return s;
+    }
     let s = original;
     const start = s.turn,
       setup = s.phase.startsWith("setup");
@@ -439,6 +526,12 @@ export function reduceCatan(original, action, playerId) {
     s.last = { type: "cover", player: action.player };
     return s;
   }
+  if (["undo-ask", "undo-vote", "undo-cancel"].includes(action?.type))
+    return undoAction(original, action, playerId);
+  assert(
+    !original.undo,
+    "Primero hay que responder a la petición de volver atrás.",
+  );
   const s = structuredClone(original),
     p = s.players.find((p) => p.id === playerId);
   assert(p, "No perteneces a esta partida.");
@@ -762,10 +855,31 @@ export function reduceCatan(original, action, playerId) {
   s.seq = (original.seq || 0) + 1;
   s.last = describe(original, s, a, playerId);
   s.log = s.log.slice(-40);
+  s.undoDenied = [];
+  if (SEALED.includes(a.type)) s.history = [];
+  else if (!TALK.includes(a.type))
+    s.history = [
+      ...(s.history || []),
+      {
+        type: a.type,
+        // Un trato es jugada de los dos.
+        who:
+          a.type === "accept-trade"
+            ? [original.offer.from, playerId]
+            : [playerId],
+        state: snapshot(original),
+      },
+    ].slice(-MEMORY);
   return s;
 }
 export function projectCatan(original, viewerId) {
-  const s = structuredClone(original);
+  const { history, ...visible } = original,
+    s = structuredClone(visible),
+    list = (steps) =>
+      steps.map((h) => ({ type: h.type, player: h.who.at(-1) }));
+  // De las jugadas guardadas solo se cuenta cuáles son, nunca su contenido.
+  s.undoable = list(undoSteps(original, viewerId));
+  if (s.undo) s.undo.steps = list(history.slice(-s.undo.count));
   s.deckCount = s.deck.length;
   delete s.deck;
   if (s.last?.secret && ![s.last.player, s.last.victim].includes(viewerId))

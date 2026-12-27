@@ -1,6 +1,8 @@
 // Banco de Trivial. Solo lo lee el servidor: no importar desde el navegador.
 // Cada fila: [categoría, pregunta, respuesta correcta, tres falsas, fuente].
 // Todas las fuentes se abrieron el 27 de diciembre de 2026 y contienen el dato.
+// Las que están en ABIERTAS se contestan escribiendo, sin ver opciones.
+import { ABIERTAS, ELEGIR, ESCRIBIR, VERDAD } from "./trivial-nuevas.js";
 const CHECKED = "2026-12-27";
 const wiki = "https://es.wikipedia.org/wiki/";
 const rows = [
@@ -2362,12 +2364,50 @@ const rows = [
     "Maillot_amarillo",
   ],
 ];
-export const QUESTIONS = rows.map(([category, text, ...rest], id) => ({
-  id,
-  category,
-  text,
-  options: rest.slice(0, 4),
-  correct: 0,
-  source: rest[4].startsWith("https://") ? rest[4] : wiki + rest[4],
-  checked: CHECKED,
-}));
+const article = (title) => wiki + encodeURIComponent(title.replace(/ /g, "_"));
+const forms = (list) => list.split("|").filter(Boolean);
+export const QUESTIONS = [
+  ...rows.map(([category, text, ...rest]) => ({
+    category,
+    text,
+    source: rest[4].startsWith("https://") ? rest[4] : wiki + rest[4],
+    ...(text in ABIERTAS
+      ? { kind: "open", answer: rest[0], accept: forms(ABIERTAS[text]) }
+      : { kind: "choice", options: rest.slice(0, 4), correct: 0 }),
+  })),
+  ...ESCRIBIR.map(
+    ([category, hard, text, answer, accept, hint, title, proof]) => ({
+      category,
+      hard,
+      text,
+      kind: "open",
+      answer,
+      accept: forms(accept),
+      hint,
+      source: article(title),
+      proof,
+    }),
+  ),
+  ...VERDAD.map(([category, hard, text, truth, note, hint, title, proof]) => ({
+    category,
+    hard,
+    text,
+    kind: "tf",
+    options: ["Verdadero", "Falso"],
+    correct: truth ? 0 : 1,
+    note,
+    hint,
+    source: article(title),
+    proof,
+  })),
+  ...ELEGIR.map(([category, hard, text, a, b, c, d, title, proof]) => ({
+    category,
+    hard,
+    text,
+    kind: "choice",
+    options: [a, b, c, d],
+    correct: 0,
+    source: article(title),
+    proof,
+  })),
+].map((q, id) => ({ ...q, id, hard: !!q.hard, checked: CHECKED }));

@@ -17,6 +17,7 @@ export default defineConfig({
         "**/server/**",
         "**/src/games/party-engine.js",
         "**/src/games/trivial-questions.js",
+        "**/src/games/trivial-nuevas.js",
         "**/src/games/cartas-mazo.js",
         "**/src/games/impostor-engine.js",
         "**/node_modules-interrupted/**",

@@ -1,5 +1,6 @@
 import React from "react";
 import { RESOURCES, RESOURCE_NAMES, COSTS } from "./catan-engine.js";
+import { City3D, Road3D, Settlement3D } from "./catan-pieces.jsx";
 import wood from "./catan-art/wood.webp";
 import brick from "./catan-art/brick.webp";
 import sheep from "./catan-art/sheep.webp";
@@ -181,24 +182,18 @@ export function Piece({ kind, color }) {
   return (
     <svg className="ct-piece" viewBox="0 0 48 48" aria-hidden="true">
       {kind === "road" && (
-        <g transform="rotate(-24 24 24)" {...line}>
-          <path fill={color} d="M4 19h36l4 4v7H8l-4-4z" />
-          <path fill="#0003" stroke="none" d="M8 23h36v7H8z" />
+        <g transform="translate(24 27)">
+          <Road3D color={color} angle={-30} length={38} />
         </g>
       )}
       {kind === "settlement" && (
-        <g {...line}>
-          <path fill={color} d="M9 22L22 9l17 5v22H9z" />
-          <path fill="#0003" stroke="none" d="M35 27L22 9l17 5v22h-4z" />
-          <path fill="none" d="M9 40V24L22 10l13 14v16z" />
-          <path fill={color} d="M9 40V24L22 10l13 14v16z" />
+        <g transform="translate(24 30) scale(1.45)">
+          <Settlement3D color={color} />
         </g>
       )}
       {kind === "city" && (
-        <g {...line}>
-          <path fill={color} d="M5 41V25h18V13l9-8 10 9v27z" />
-          <path fill="#0002" stroke="none" d="M5 25h18v16H5z" />
-          <path fill="none" d="M23 25v16" />
+        <g transform="translate(27 32) scale(.98)">
+          <City3D color={color} />
         </g>
       )}
       {kind === "development" && (
@@ -427,6 +422,18 @@ export function Help() {
       <p className="ct-example">
         Ejemplo: tienes un poblado en el puerto de lana 2:1. Dos lanas se
         convierten en un mineral.
+      </p>
+      <h3>Si te equivocas</h3>
+      <p>
+        Pulsa «Atrás» y pide deshacer tu última jugada. Si todos aceptan, la
+        mesa vuelve a como estaba, y también se deshace lo que haya venido
+        después. No se puede volver más atrás de una tirada de dados, un robo o
+        la compra de una carta de desarrollo.
+      </p>
+      <p className="ct-example">
+        Ejemplo: pones tu primera carretera hacia el mar y ya ha jugado Luis.
+        Pides ir atrás, los demás aceptan, y Luis repetirá su jugada después de
+        la tuya.
       </p>
       <h3>El principio de la partida</h3>
       <p>

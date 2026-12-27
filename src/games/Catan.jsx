@@ -24,6 +24,17 @@ import "./catan.css";
 
 const total = (b) => Object.values(b).reduce((a, v) => a + v, 0);
 const LIMITS = { road: 15, settlement: 5, city: 4 };
+const STEP = {
+  settlement: "un poblado",
+  road: "una carretera",
+  city: "una ciudad",
+  robber: "el movimiento del ladrón",
+  discard: "un descarte",
+  bank: "un cambio con el banco",
+  "accept-trade": "un trato",
+  development: "una carta de desarrollo jugada",
+  end: "el fin de turno",
+};
 const wide = () => window.matchMedia("(min-width: 1000px)").matches;
 
 function Sheet({ title, close, children }) {
@@ -176,6 +187,18 @@ function announce(s, id) {
       time: 2600,
     };
   }
+  if (e.type === "undo")
+    return {
+      title: "Se vuelve atrás",
+      text: mine ? "Repite tu jugada." : `${name} repite su jugada.`,
+    };
+  if (e.type === "undo-no")
+    return {
+      title: `${mine ? "Prefieres" : name + " prefiere"} seguir así`,
+      text: "La jugada se queda.",
+    };
+  if (e.type === "undo-cancel" && !mine)
+    return { title: `${name} ya no quiere volver atrás` };
   if (e.type === "cover") return { title: `La mesa ha jugado por ${name}` };
   return null;
 }
@@ -473,46 +496,74 @@ export default function Catan({ room, act }) {
         flash("Suelta la carta sobre un rival o sobre el banco");
     },
   });
-  const waiting = discard
-    ? []
-    : s.phase === "discard"
-      ? Object.keys(s.discard)
-      : over
-        ? []
-        : [current.id];
+  const undo = s.undo,
+    votersLeft = undo
+      ? s.players.filter((p) => p.id !== undo.by && !undo.yes.includes(p.id))
+      : [],
+    myVote = votersLeft.some((p) => p.id === id);
+  function askUndo() {
+    if (undo) return;
+    if (over) return flash("La partida ha terminado");
+    if (!s.undoable?.length)
+      return flash("No tienes ninguna jugada que deshacer");
+    setSheet({ type: "undo" });
+  }
+  const steps = (list) => (
+    <ul className="ct-steps">
+      {list.map((x, i) => (
+        <li key={i} style={{ "--seat": colorOf(s, x.player) }}>
+          <b>{x.player === id ? "Tú" : nameOf(x.player)}:</b> {STEP[x.type]}
+        </li>
+      ))}
+    </ul>
+  );
+  const waiting = undo
+    ? votersLeft.map((p) => p.id)
+    : discard
+      ? []
+      : s.phase === "discard"
+        ? Object.keys(s.discard)
+        : over
+          ? []
+          : [current.id];
   const absent = waiting.find(
     (x) => room.players.find((p) => p.id === x)?.online === false,
   );
   const hint = over
     ? `¡${current.name} gana con ${current.points} puntos!`
-    : discard
-      ? `Demasiadas cartas: devuelve ${discard}`
-      : s.phase === "discard"
-        ? `Esperando a que ${waiting.map(nameOf).join(" y ")} devuelva cartas`
-        : !mine
-          ? setup
-            ? `${current.name} coloca sus primeras piezas`
-            : `Juega ${current.name}`
-          : s.phase === "setup-settlement"
-            ? "Pon tu poblado en un cruce iluminado"
-            : s.phase === "setup-road"
-              ? "Ahora una carretera que salga de él"
-              : s.phase === "free-roads"
-                ? `Carreteras gratis: te quedan ${s.freeRoads}`
-                : s.phase === "robber"
-                  ? "Toca un terreno para mandar allí al ladrón"
-                  : s.phase === "steal"
-                    ? "¿A quién le robas?"
-                    : roll
-                      ? "Te toca: tira los dados"
-                      : mode
-                        ? `Elige dónde va: ${names[mode].toLowerCase()}`
-                        : "Arrastra piezas al tablero o cartas a un rival";
+    : undo
+      ? myVote
+        ? `${nameOf(undo.by)} pide volver atrás`
+        : `Falta que responda ${votersLeft.map((p) => p.name).join(" y ")}`
+      : discard
+        ? `Demasiadas cartas: devuelve ${discard}`
+        : s.phase === "discard"
+          ? `Esperando a que ${waiting.map(nameOf).join(" y ")} devuelva cartas`
+          : !mine
+            ? setup
+              ? `${current.name} coloca sus primeras piezas`
+              : `Juega ${current.name}`
+            : s.phase === "setup-settlement"
+              ? "Pon tu poblado en un cruce iluminado"
+              : s.phase === "setup-road"
+                ? "Ahora una carretera que salga de él"
+                : s.phase === "free-roads"
+                  ? `Carreteras gratis: te quedan ${s.freeRoads}`
+                  : s.phase === "robber"
+                    ? "Toca un terreno para mandar allí al ladrón"
+                    : s.phase === "steal"
+                      ? "¿A quién le robas?"
+                      : roll
+                        ? "Te toca: tira los dados"
+                        : mode
+                          ? `Elige dónde va: ${names[mode].toLowerCase()}`
+                          : "Arrastra piezas al tablero o cartas a un rival";
   const canPay =
     s.offer &&
     RESOURCES.every((r) => me.resources[r] >= (s.offer.want[r] || 0));
   // Con una decisión en pantalla, los avisos se apartan arriba.
   const deciding =
+    !!undo ||
     discard > 0 ||
     (mine && s.phase === "steal") ||
     s.offer?.to === id ||
@@ -522,7 +573,7 @@ export default function Catan({ room, act }) {
     <section className="ct" style={{ "--me": seat }}>
       <div className="ct-bar">
         <p
-          className={"ct-hint" + (mine || discard ? " ct-yours" : "")}
+          className={"ct-hint" + (mine || discard || myVote ? " ct-yours" : "")}
           aria-live="polite"
         >
           {hint}
@@ -533,6 +584,12 @@ export default function Catan({ room, act }) {
           </button>
         )}
         <div className="ct-tools">
+          <button
+            className={s.undoable?.length && !undo ? "" : "ct-off"}
+            onClick={askUndo}
+          >
+            Atrás
+          </button>
           <button aria-pressed={costs} onClick={() => setCosts(!costs)}>
             Costes
           </button>
@@ -638,7 +695,52 @@ export default function Catan({ room, act }) {
             onClose={() => setCosts(false)}
           />
         )}
-        {discard > 0 && (
+        {undo && (
+          <div
+            className="ct-panel ct-offer"
+            role="alertdialog"
+            aria-label="Volver atrás"
+          >
+            <h3>
+              {undo.by === id
+                ? "Has pedido volver atrás"
+                : `${nameOf(undo.by)} quiere volver atrás`}
+            </h3>
+            <p>Se deshace:</p>
+            {steps(undo.steps)}
+            <div className="ct-votes">
+              {s.players
+                .filter((p) => p.id !== undo.by)
+                .map((p) => (
+                  <span key={p.id} style={{ "--seat": colorOf(s, p.id) }}>
+                    {p.id === id ? "Tú" : p.name}:{" "}
+                    {undo.yes.includes(p.id) ? "sí" : "…"}
+                  </span>
+                ))}
+            </div>
+            <div className="ct-answers">
+              {myVote && (
+                <>
+                  <button
+                    className="ct-go"
+                    onClick={() => act({ type: "undo-vote", ok: true })}
+                  >
+                    Vale, atrás
+                  </button>
+                  <button onClick={() => act({ type: "undo-vote", ok: false })}>
+                    No, seguimos
+                  </button>
+                </>
+              )}
+              {undo.by === id && (
+                <button onClick={() => act({ type: "undo-cancel" })}>
+                  Déjalo, seguimos
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+        {!undo && discard > 0 && (
           <div className="ct-panel" data-drop="give">
             <h3>
               Devuelve {discard} cartas al banco ({total(give)} de {discard})
@@ -660,7 +762,7 @@ export default function Catan({ room, act }) {
             </button>
           </div>
         )}
-        {trade && main && !s.offer && (
+        {trade && main && !s.offer && !undo && (
           <div className="ct-panel" role="region" aria-label="Mesa de tratos">
             <button
               className="ct-x"
@@ -748,7 +850,7 @@ export default function Catan({ room, act }) {
             </button>
           </div>
         )}
-        {s.offer && [s.offer.to, s.offer.from].includes(id) && (
+        {!undo && s.offer && [s.offer.to, s.offer.from].includes(id) && (
           <div
             className="ct-panel ct-offer"
             role="alertdialog"
@@ -800,7 +902,7 @@ export default function Catan({ room, act }) {
             </div>
           </div>
         )}
-        {mine && s.phase === "steal" && (
+        {!undo && mine && s.phase === "steal" && (
           <div className="ct-panel ct-offer">
             <h3>¿A quién le robas una carta?</h3>
             <div className="ct-with">
@@ -932,6 +1034,22 @@ export default function Catan({ room, act }) {
         </div>
       )}
 
+      {sheet?.type === "undo" && (
+        <Sheet title="¿Volver atrás?" close={() => setSheet(null)}>
+          <p>Si todos aceptan, se deshace:</p>
+          {steps(s.undoable || [])}
+          <button
+            className="ct-go"
+            disabled={!s.undoable?.length || !!undo}
+            onClick={() => {
+              setSheet(null);
+              act({ type: "undo-ask" });
+            }}
+          >
+            Pedirlo a la mesa
+          </button>
+        </Sheet>
+      )}
       {sheet?.type === "help" && (
         <Sheet title="Cómo se juega" close={() => setSheet(null)}>
           <Help />

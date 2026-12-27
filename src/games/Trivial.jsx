@@ -400,11 +400,110 @@ const sourceName = (url) => {
     return "ver fuente";
   }
 };
+const KINDS = { tf: "Verdadero o falso", open: "Sin opciones" };
+// Los demás deciden: dar una pista o dar por buena una respuesta escrita.
+function Vote({ s, me, names, act, box, ask, wait }) {
+  const left = s.voters.filter((id) => !box.yes.includes(id));
+  return (
+    <div className="tv-vote" role="status">
+      {left.includes(me) ? (
+        <>
+          <p>{ask}</p>
+          <button type="button" onClick={() => act({ type: "vote", ok: true })}>
+            Sí
+          </button>
+          <button
+            type="button"
+            onClick={() => act({ type: "vote", ok: false })}
+          >
+            No
+          </button>
+        </>
+      ) : (
+        <p>
+          {wait} Falta {left.map((id) => names[id]).join(" y ")}.
+        </p>
+      )}
+    </div>
+  );
+}
+function Hint({ s, me, names, act }) {
+  const { help } = s,
+    mine = s.turn === me;
+  if (!help)
+    return (
+      mine && (
+        <button
+          type="button"
+          className="tv-hint-ask"
+          onClick={() => act({ type: "hint" })}
+        >
+          Pedir pista
+        </button>
+      )
+    );
+  if (help.denied)
+    return (
+      <p className="tv-hint">
+        {help.denied === me ? "Has dicho" : `${names[help.denied]} dice`} que
+        sin pista.
+      </p>
+    );
+  if (!help.hint)
+    return (
+      <Vote
+        {...{ s, me, names, act }}
+        box={help}
+        ask={`${names[s.turn]} pide una pista. ¿Se la dais?`}
+        wait="Pista pedida."
+      />
+    );
+  const { text, shape, gone } = help.hint;
+  return (
+    <p className="tv-hint">
+      <b>Pista.</b> {text || (gone && "Dos respuestas menos.")}
+      {shape && <code>{shape}</code>}
+    </p>
+  );
+}
+function WriteAnswer({ onSend, sent }) {
+  const [text, setText] = useState("");
+  return (
+    <form
+      className="tv-write"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (text.trim() && !sent) onSend(text.trim());
+      }}
+    >
+      <input
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        maxLength={60}
+        placeholder="Tu respuesta"
+        aria-label="Tu respuesta"
+        autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint="send"
+      />
+      <button type="submit" className="tv-go" disabled={!text.trim() || sent}>
+        Responder
+      </button>
+    </form>
+  );
+}
 function QuestionCard({ s, me, names, act }) {
   const q = s.question ?? s.result,
     r = s.result,
     mine = s.turn === me,
-    c = CATEGORIES[q.category];
+    c = CATEGORIES[q.category],
+    open = q.kind === "open",
+    gone = s.help?.hint?.gone ?? [];
+  const send = (answer) => {
+    setPicked(answer);
+    act({ type: "answer", answer });
+  };
   const [picked, setPicked] = useState(null);
   useEffect(() => setPicked(null), [q.text]);
   // Si el servidor rechaza la respuesta, se puede volver a tocar.
@@ -428,50 +527,103 @@ function QuestionCard({ s, me, names, act }) {
           <header>
             <CategoryIcon index={q.category} />
             <span>{s.final ? `Pregunta final: ${c.name}` : c.name}</span>
+            <em>
+              {[KINDS[q.kind], q.hard && "Difícil"].filter(Boolean).join(" · ")}
+            </em>
           </header>
           <h2>{q.text}</h2>
-          <ol className="tv-answers">
-            {q.options.map((o, i) => (
-              <li key={o}>
-                <button
-                  type="button"
-                  disabled={!mine || !!r || picked !== null}
-                  className={
-                    r
-                      ? i === r.answer
-                        ? "good"
-                        : i === r.picked
-                          ? "bad"
-                          : "rest"
-                      : picked === i
-                        ? "sent"
-                        : ""
-                  }
-                  onClick={() => {
-                    setPicked(i);
-                    act({ type: "answer", answer: i });
-                  }}
-                >
-                  <b>{LETTERS[i]}</b>
-                  <span>{o}</span>
-                  {r && i === r.answer && (
-                    <svg viewBox="0 0 24 24" role="img" aria-label="Correcta">
-                      <Strokes width={4}>
-                        <path d="M4 13l5 5L20 6" />
-                      </Strokes>
-                    </svg>
-                  )}
-                  {r && i === r.picked && i !== r.answer && (
-                    <svg viewBox="0 0 24 24" role="img" aria-label="Fallada">
-                      <Strokes width={4}>
-                        <path d="M5 5l14 14M19 5L5 19" />
-                      </Strokes>
-                    </svg>
-                  )}
-                </button>
-              </li>
+          {!open ? (
+            <ol className={`tv-answers ${q.kind === "tf" ? "is-tf" : ""}`}>
+              {q.options.map((o, i) => (
+                <li key={o}>
+                  <button
+                    type="button"
+                    disabled={
+                      !mine || !!r || picked !== null || gone.includes(i)
+                    }
+                    className={
+                      r
+                        ? i === r.answer
+                          ? "good"
+                          : i === r.picked
+                            ? "bad"
+                            : "rest"
+                        : gone.includes(i)
+                          ? "gone"
+                          : picked === i
+                            ? "sent"
+                            : ""
+                    }
+                    onClick={() => send(i)}
+                  >
+                    <b>{q.kind === "tf" ? o[0] : LETTERS[i]}</b>
+                    <span>{o}</span>
+                    {r && i === r.answer && (
+                      <svg viewBox="0 0 24 24" role="img" aria-label="Correcta">
+                        <Strokes width={4}>
+                          <path d="M4 13l5 5L20 6" />
+                        </Strokes>
+                      </svg>
+                    )}
+                    {r && i === r.picked && i !== r.answer && (
+                      <svg viewBox="0 0 24 24" role="img" aria-label="Fallada">
+                        <Strokes width={4}>
+                          <path d="M5 5l14 14M19 5L5 19" />
+                        </Strokes>
+                      </svg>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          ) : r ? (
+            <dl className="tv-said">
+              <div className={r.correct ? "good" : "bad"}>
+                <dt>{mine ? "Has escrito" : `${names[s.turn]} ha escrito`}</dt>
+                <dd>{r.picked}</dd>
+              </div>
+              {(!r.correct || r.picked !== r.answer) && (
+                <div>
+                  <dt>Respuesta</dt>
+                  <dd>{r.answer}</dd>
+                </div>
+              )}
+            </dl>
+          ) : (
+            mine && <WriteAnswer onSend={send} sent={picked !== null} />
+          )}
+          {r?.note && <p className="tv-note">{r.note}</p>}
+          {!r && <Hint {...{ s, me, names, act }} />}
+          {r?.appeal &&
+            (r.appeal.denied ? (
+              <p className="tv-hint">
+                {r.appeal.denied === me
+                  ? "No la das"
+                  : `${names[r.appeal.denied]} no la da`}{" "}
+                por buena.
+              </p>
+            ) : (
+              <Vote
+                {...{ s, me, names, act }}
+                box={r.appeal}
+                ask={`¿Dais por buena «${r.picked}»?`}
+                wait="Lo decide la mesa."
+              />
             ))}
-          </ol>
+          {mine &&
+            open &&
+            r &&
+            !r.correct &&
+            r.appeal === null &&
+            s.voters.length > 0 && (
+              <button
+                type="button"
+                className="tv-hint-ask"
+                onClick={() => act({ type: "appeal" })}
+              >
+                Es lo mismo: que decida la mesa
+              </button>
+            )}
           {r ? (
             <footer>
               <p className="tv-outcome">
@@ -502,7 +654,9 @@ function QuestionCard({ s, me, names, act }) {
             <footer>
               <p className="tv-outcome">
                 {mine
-                  ? "Toca tu respuesta. Va a la primera."
+                  ? open
+                    ? "Da igual si faltan tildes. Va a la primera."
+                    : "Toca tu respuesta. Va a la primera."
                   : `Responde ${names[s.turn]}. Chitón.`}
               </p>
             </footer>
@@ -510,7 +664,13 @@ function QuestionCard({ s, me, names, act }) {
         </div>
         {r && (
           <strong className="tv-verdict">
-            {r.correct ? (r.wedge ? "¡Quesito!" : "¡Correcto!") : "¡Meeec!"}
+            {r.correct
+              ? r.wedge
+                ? "¡Quesito!"
+                : r.pardoned
+                  ? "¡Vale!"
+                  : "¡Correcto!"
+              : "¡Meeec!"}
           </strong>
         )}
       </section>
@@ -606,6 +766,24 @@ function Help({ onClose }) {
           </li>
           <li>
             <b>Centro:</b> eliges tema mientras te falten quesitos.
+          </li>
+        </ul>
+        <h2>Tres tipos de pregunta</h2>
+        <ul>
+          <li>
+            <b>Cuatro opciones:</b> tocas una.
+          </li>
+          <li>
+            <b>Verdadero o falso:</b> decides si la frase es cierta.
+          </li>
+          <li>
+            <b>Sin opciones:</b> escribes la respuesta. No importan las tildes,
+            las mayúsculas ni una errata pequeña, y suele bastar el apellido. Si
+            el juego no reconoce algo que está bien, pide que decida la mesa.
+          </li>
+          <li>
+            <b>Pedir pista:</b> una vez por pregunta, y solo si todos los demás
+            aceptan. Quita dos opciones, enseña las iniciales o da una ayuda.
           </li>
         </ul>
         <p className="tv-case">

@@ -10,7 +10,13 @@ import {
   blanks,
 } from "../src/games/party-engine.js";
 import { TRIVIA_BOARD, reachableTrivia } from "../src/games/party-public.js";
+import { matches, shapeOf } from "../src/games/trivial-texto.js";
+import { ABIERTAS } from "../src/games/trivial-nuevas.js";
 const players = ["a", "b", "c"].map((id) => ({ id, name: id.toUpperCase() }));
+const wrong = (s) =>
+  s.question.kind === "open"
+    ? "ni idea"
+    : s.question.options.findIndex((_, i) => i !== s.question.answer);
 const act = (s, a, id = s.turn ?? s.judge) => reduceParty(s, a, id, players);
 test("tablero conectado, seis quesitos y movimientos exactos sin retroceso", () => {
   assert.equal(TRIVIA_BOARD.nodes.length, 73);
@@ -53,7 +59,10 @@ test("trivial valida turno y destino; no modifica el estado al rechazar", () => 
   s = act(s, { type: "answer", answer });
   assert.equal(s.result.correct, true);
   const asked = QUESTIONS.find((q) => q.text === s.result.text);
-  assert.equal(s.result.options[s.result.answer], asked.options[asked.correct]);
+  assert.equal(
+    asked.kind === "open" ? s.result.answer : s.result.options[s.result.answer],
+    asked.kind === "open" ? asked.answer : asked.options[asked.correct],
+  );
   assert.match(s.result.source, /^https:/);
   assert.equal(s.scores.a, 1);
   s = act(s, { type: "continue" });
@@ -91,21 +100,47 @@ test("quesito se gana una vez; fallo pasa el turno; seis quesitos habilitan vict
   fail.phase = "move";
   fail.targets = ["r0"];
   fail = act(fail, { type: "move", node: "r0" });
-  fail = act(fail, { type: "answer", answer: (fail.question.answer + 1) % 4 });
+  fail = act(fail, { type: "answer", answer: wrong(fail) });
   fail = act(fail, { type: "continue" });
   assert.equal(fail.turn, "b");
 });
-test("banco con cuatro opciones distintas, fuente y al menos cuarenta preguntas por categoría", () => {
-  assert.ok(QUESTIONS.length >= 240);
+test("banco: tres tipos de pregunta en cada categoría, con fuente y respuestas que se reconocen", () => {
+  assert.ok(QUESTIONS.length >= 440);
   assert.equal(new Set(QUESTIONS.map((q) => q.text)).size, QUESTIONS.length);
   for (const q of QUESTIONS) {
-    assert.equal(q.options.length, 4);
-    assert.equal(new Set(q.options).size, 4);
+    if (q.kind === "open") {
+      assert.ok(q.answer.length <= 40, q.text);
+      // Ni mayúsculas ni tildes deberían importar al escribirla.
+      for (const said of [q.answer.toUpperCase(), ...q.accept])
+        assert.ok(matches(said, [q.answer, ...q.accept]), q.text);
+    } else {
+      const n = q.kind === "tf" ? 2 : 4;
+      assert.equal(q.options.length, n);
+      assert.equal(new Set(q.options).size, n);
+      assert.ok(q.options.every((o) => o.length <= 40));
+      assert.ok(q.options[q.correct]);
+    }
+    if (q.kind === "tf") assert.ok(q.note && q.hint, q.text);
     assert.match(q.source, /^https:\/\//);
     assert.match(q.checked, /^2026-12-/);
-    assert.ok(q.text.length <= 100);
-    assert.ok(q.options.every((o) => o.length <= 40));
+    assert.ok(q.text.length <= 100, q.text);
   }
+  for (const text of Object.keys(ABIERTAS))
+    assert.ok(
+      QUESTIONS.some((q) => q.text === text && q.kind === "open"),
+      `No existe: ${text}`,
+    );
+  for (let c = 0; c < 6; c++)
+    for (const [kind, least] of [
+      ["choice", 30],
+      ["tf", 10],
+      ["open", 17],
+    ])
+      assert.ok(
+        QUESTIONS.filter((q) => q.category === c && q.kind === kind).length >=
+          least,
+        `${c} ${kind}`,
+      );
   for (let c = 0; c < 6; c++)
     assert.ok(QUESTIONS.filter((q) => q.category === c).length >= 40);
 });
@@ -198,6 +233,93 @@ test("saltar a un desconectado en Trivial, también cuando elige la pregunta fin
   assert.equal(projectParty(s, "a").chooser, "c");
   s = act(s, { type: "skip-player", player: "c" }, "a");
   assert.equal(s.phase, "answer");
+});
+
+// Coloca sobre la mesa una pregunta concreta, en una casilla de quesito.
+function asking(kind, group = players) {
+  for (;;) {
+    let s = createParty("trivial", group);
+    s.phase = "move";
+    s.targets = ["r0"];
+    s = reduceParty(s, { type: "move", node: "r0" }, "a", group);
+    if (s.question.kind === kind) return s;
+  }
+}
+test("Trivial: la pista exige el sí de todos los demás y no adelanta la respuesta", () => {
+  let s = asking("choice");
+  assert.throws(() => act(s, { type: "vote", ok: true }, "b"), /nada que/);
+  assert.throws(() => act(s, { type: "hint" }, "b"), /turno/);
+  s = act(s, { type: "hint" });
+  assert.throws(() => act(s, { type: "hint" }), /una vez/);
+  assert.throws(() => act(s, { type: "vote", ok: true }, "a"), /los demás/);
+  s = act(s, { type: "vote", ok: true }, "b");
+  assert.equal(projectParty(s, "a").help.hint, null);
+  assert.throws(() => act(s, { type: "vote", ok: true }, "b"), /Ya has/);
+  s = act(s, { type: "vote", ok: true }, "c");
+  const { gone } = projectParty(s, "a").help.hint;
+  assert.equal(gone.length, 2);
+  assert.ok(!gone.includes(s.question.answer));
+  assert.throws(
+    () => act(s, { type: "answer", answer: gone[0] }),
+    /descartado/,
+  );
+  s = act(s, { type: "answer", answer: s.question.answer });
+  assert.equal(s.result.hinted, true);
+  assert.equal(s.help, null);
+
+  s = act(asking("open"), { type: "hint" });
+  assert.equal(projectParty(s, "b").question.answer, undefined);
+  s = act(s, { type: "vote", ok: false }, "b");
+  assert.equal(s.help.denied, "b");
+  assert.throws(() => act(s, { type: "vote", ok: true }, "c"), /nada que/);
+
+  // Si quien falta por votar se ha ido, no bloquea la pista.
+  s = act(asking("tf"), { type: "hint" });
+  s = act(s, { type: "vote", ok: true }, "b");
+  s = act(s, { type: "skip-player", player: "c" }, "a");
+  assert.ok(s.help.hint.text);
+});
+test("Trivial: respuesta escrita, tolerante pero no regalada", () => {
+  const good = ["Diego Velázquez", "Velázquez"];
+  for (const said of ["velazquez", " VELÁZQUEZ ", "Diego Velasquez"])
+    assert.ok(matches(said, good), said);
+  for (const said of ["Goya", "", "Goya o Velázquez", "vel"])
+    assert.ok(!matches(said, good), said);
+  assert.ok(matches("la guitarra", ["Guitarra"]));
+  assert.ok(!matches("1988", ["1989"]));
+  assert.ok(!matches("Irak", ["Irán"]));
+  assert.ok(!matches("Austria", ["Australia"]));
+  assert.equal(shapeOf("Marie Curie"), "M____ C____");
+  let s = asking("open");
+  for (const answer of ["", "   ", 2, "x".repeat(61), null])
+    assert.throws(() => act(s, { type: "answer", answer }), /corta/);
+  s = act(s, { type: "answer", answer: s.question.answer.toLowerCase() });
+  assert.equal(s.result.correct, true);
+  assert.deepEqual(s.wedges.a, [0]);
+});
+test("Trivial: la mesa puede dar por buena una respuesta escrita", () => {
+  let s = act(asking("open"), { type: "answer", answer: "algo parecido" });
+  assert.equal(s.result.correct, false);
+  s = act(s, { type: "appeal" });
+  s = act(s, { type: "vote", ok: true }, "b");
+  assert.deepEqual(s.wedges.a, []);
+  s = act(s, { type: "vote", ok: true }, "c");
+  assert.equal(s.result.correct, true);
+  assert.deepEqual(s.wedges.a, [0]);
+  assert.equal(s.scores.a, 1);
+  assert.throws(() => act(s, { type: "appeal" }), /reclamar/);
+  s = act(s, { type: "continue" });
+  assert.equal(s.turn, "a");
+
+  s = act(asking("open"), { type: "answer", answer: "ni idea" });
+  s = act(s, { type: "appeal" });
+  s = act(s, { type: "vote", ok: false }, "c");
+  assert.throws(() => act(s, { type: "appeal" }), /reclamar/);
+  s = act(s, { type: "continue" });
+  assert.equal(s.turn, "b");
+  const tf = asking("tf");
+  const lost = act(tf, { type: "answer", answer: wrong(tf) });
+  assert.throws(() => act(lost, { type: "appeal" }), /reclamar/);
 });
 
 /* ---------- Cartas ---------- */

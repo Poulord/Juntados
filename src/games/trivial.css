@@ -321,8 +321,10 @@
   z-index: 5;
   inset: 0;
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
   padding: 14px;
+  overflow: auto;
   background: rgba(9, 38, 42, 0.72);
 }
 .tv .tv-veil-top {
@@ -332,7 +334,8 @@
   position: relative;
   width: 100%;
   max-width: 640px;
-  max-height: 100%;
+  /* Centrada, y si no cabe se desplaza desde arriba. */
+  margin: auto;
   color: var(--ink);
 }
 .tv .tv-card.is-flat {
@@ -471,6 +474,129 @@
 }
 .tv .tv-answers .rest b {
   background: #a9a196;
+}
+.tv .tv-card header em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: right;
+}
+.tv .tv-answers .gone {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+.tv .tv-answers.is-tf {
+  grid-template-columns: 1fr 1fr;
+}
+.tv .tv-answers.is-tf button {
+  min-height: 76px;
+}
+.tv .tv-write {
+  display: flex;
+  gap: 10px;
+  padding: 0 18px;
+}
+.tv .tv-write input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  /* Por debajo de 16 px, el iPhone amplía la página al escribir. */
+  font:
+    500 19px/1.2 Rubik,
+    "Trebuchet MS",
+    system-ui,
+    sans-serif;
+}
+.tv .tv-write input:focus {
+  outline: 4px solid var(--cat);
+}
+.tv .tv-write .tv-go:disabled {
+  background: #a9a196;
+}
+.tv .tv-said {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 18px;
+}
+.tv .tv-said div {
+  padding: 8px 14px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+.tv .tv-said .good {
+  background: #8fdc8c;
+}
+.tv .tv-said .bad {
+  background: #ff9c8c;
+}
+.tv .tv-said dt {
+  font-size: 13px;
+}
+.tv .tv-said dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.tv .tv-note,
+.tv .tv-hint,
+.tv .tv-vote {
+  margin: 12px 18px 0;
+}
+.tv .tv-note {
+  font-size: 17px;
+}
+.tv .tv-hint,
+.tv .tv-vote {
+  padding: 9px 14px;
+  background: #ffe8a8;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+.tv .tv-hint code {
+  display: block;
+  margin-top: 4px;
+  font:
+    700 20px/1.2 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 3px;
+}
+.tv .tv-vote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tv .tv-vote p {
+  flex: 1;
+}
+.tv .tv-vote button {
+  min-width: 54px;
+  min-height: 44px;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  font-weight: 700;
+}
+.tv .tv-hint-ask {
+  display: block;
+  min-height: 44px;
+  margin: 12px 18px 0;
+  padding: 4px 16px;
+  color: var(--ink);
+  background: #ffe8a8;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  font-weight: 700;
 }
 .tv .tv-card footer {
   display: flex;
@@ -628,6 +754,7 @@
 
 /* Ayuda */
 .tv .tv-help {
+  margin: auto;
   max-width: 620px;
   max-height: 100%;
   padding: 22px 24px;
@@ -638,6 +765,9 @@
   border-radius: 14px;
   outline: none;
   -webkit-overflow-scrolling: touch;
+}
+.tv .tv-help ul + h2 {
+  margin-top: 18px;
 }
 .tv .tv-help h2 {
   margin-bottom: 12px;
@@ -830,8 +960,20 @@
     padding: 16px 16px 12px;
     font-size: 21px;
   }
-  .tv .tv-answers {
+  .tv .tv-answers,
+  .tv .tv-write,
+  .tv .tv-said {
     padding: 0 12px;
+  }
+  .tv .tv-note,
+  .tv .tv-hint,
+  .tv .tv-vote,
+  .tv .tv-hint-ask {
+    margin: 10px 12px 0;
+  }
+  .tv .tv-write .tv-go {
+    padding: 0 10px;
+    font-size: 16px;
   }
   .tv .tv-card footer {
     padding: 12px 14px 14px;

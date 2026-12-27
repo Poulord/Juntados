@@ -13,7 +13,13 @@
 
 De 2 a 6 jugadores. Tablero propio de 73 casillas: anillo de 42, seis radios de cinco y centro. Se tira el dado, se toca una casilla encendida y se responde. Acertar da otra tirada; fallar pasa el turno. Las seis casillas grandes dan quesito. Con los seis, hay que llegar al centro con el número justo y acertar una pregunta cuyo tema elige el siguiente jugador.
 
-El banco tiene **263 preguntas** (43 o 44 por categoría). Las respuestas se barajan en cada pregunta y la fuente se enlaza al responder. El 27 de diciembre de 2026 se abrió la fuente de cada una y se comprobó que contenía el dato. Casi todas usan un solo artículo de Wikipedia en español, sin segunda fuente independiente. Al ampliar el banco: una sola respuesta posible, nada que caduque y URL abierta de verdad.
+El banco tiene **443 preguntas**: 259 de cuatro opciones, 124 de escribir y 60 de verdadero o falso. 60 están marcadas como difíciles. Primero se sortea el tipo y luego la pregunta. La fuente se enlaza al responder.
+
+- **Escribir** (`trivial-texto.js`): no importan tildes, mayúsculas, artículos ni una errata en palabras largas. Las formas válidas están en la columna de otras formas. Si el juego no reconoce una respuesta, quien juega puede pedir que decida la mesa: vale si todos los demás aceptan.
+- **Pista**: una por pregunta y con el sí de todos los demás. Quita dos opciones, enseña inicial y número de letras, o da una frase escrita.
+- **Añadir preguntas**: en `trivial-nuevas.js`, con el artículo y las palabras que lo prueban. Después, `node scripts/comprobar-preguntas.mjs`. Que las palabras aparezcan no garantiza que la frase sea cierta: hay que leerla.
+
+Sobre las 263 primeras: El 27 de diciembre de 2026 se abrió la fuente de cada una y se comprobó que contenía el dato. Casi todas usan un solo artículo de Wikipedia en español, sin segunda fuente independiente. Al ampliar el banco: una sola respuesta posible, nada que caduque y URL abierta de verdad.
 
 ## Cartas contra la humanidad
 
