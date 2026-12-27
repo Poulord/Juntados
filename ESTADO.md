@@ -10,36 +10,44 @@ Memoria del proyecto. **Léela antes que el código**: dice qué hay, qué falta
 
 ## En una frase
 
-Web en español para jugar con amigos, cada uno con su móvil y sin registro. Diez juegos con sala, una ruleta, cuatro guías, tres enlaces y tres juegos a la espera de reglas.
+Web en español para jugar con amigos, cada uno con su móvil y sin registro. Veintitrés juegos con sala, una ruleta, siete guías, tres enlaces y cinco cajas precintadas (dos sin reglas y tres aplazadas).
 
 ## Rutas: qué abrir para cada tarea
 
 No leas la carpeta entera. Abre la nota y, si hace falta, el archivo.
 
-| Quiero tocar…                       | Nota                                               | Código                                                                          |
-| ----------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Añadir un juego nuevo               | [[Personal/Kahoot_Pro/docs/ARQUITECTURA]]          | `src/games/registry-server.js`, `src/catalog.js`, copiar la forma de `uno/`     |
-| Aspecto general                     | [[Personal/Kahoot_Pro/docs/DISEÑO]]                | `src/styles.css`, `src/home/`                                                   |
-| Portada, catálogo, sala de espera   | [[Personal/Kahoot_Pro/docs/DISEÑO]]                | `src/App.jsx`, `src/home/`, `src/catalog.js`                                    |
-| QR y enlace para entrar             |                                                    | `src/Invite.jsx`                                                                |
-| Salas, conexión, guardado           | [[Personal/Kahoot_Pro/docs/ARQUITECTURA]]          | `server/index.js`, `server/store.js`                                            |
-| Barra superior durante la partida   |                                                    | `src/table.css`                                                                 |
-| Catan                               | [[Personal/Kahoot_Pro/docs/CATAN]]                 | `src/games/catan-engine.js`, `Catan.jsx`, `Island.jsx`, `catan-pieces.jsx` (piezas y objetos), `Cards.jsx`, `catan.css` |
-| Trivial                             | [[Personal/Kahoot_Pro/docs/PARTY]]                 | `src/games/party-engine.js`, `Trivial.jsx`, `trivial-questions.js`, `trivial-nuevas.js`, `trivial-texto.js`              |
-| Cartas contra la humanidad          | [[Personal/Kahoot_Pro/docs/PARTY]]                 | `src/games/party-engine.js`, `Cartas.jsx`, `cartas-mazo.js`                     |
-| El Impostor                         | [[Personal/Kahoot_Pro/docs/PARTY]]                 | `src/games/impostor-engine.js`, `Impostor.jsx`                                  |
-| Uno                                 | [[Personal/Kahoot_Pro/docs/juegos/uno]]            | `src/games/uno/`                                                                |
-| Poker                               | [[Personal/Kahoot_Pro/docs/juegos/poker]]          | `src/games/poker/`                                                              |
-| Bingo                               | [[Personal/Kahoot_Pro/docs/juegos/bingo]]          | `src/games/bingo/`                                                              |
-| Mus                                 | [[Personal/Kahoot_Pro/docs/juegos/mus]]            | `src/games/mus/`                                                                |
-| Apuesta de caballos                 | [[Personal/Kahoot_Pro/docs/juegos/caballos]]       | `src/games/caballos/`                                                           |
-| Monopoly («El Casero»)              | [[Personal/Kahoot_Pro/docs/juegos/monopoly]]       | `src/games/monopoly/`                                                           |
-| Ruleta                              | [[Personal/Kahoot_Pro/Ju8ego Ruleta Overwatch]]    | `src/Wheel.jsx`                                                                 |
-| El 40, Camavinga, cinquillo, tute   | [[Personal/Kahoot_Pro/Explicación de los juegos]]  | `src/games/Rules.jsx`                                                           |
-| Baraja española o francesa          |                                                    | `src/games/shared/`                                                             |
-| Arrastrar cosas                     |                                                    | `src/games/drag.js` (lo usan Catan, Uno y Poker)                                |
+| Quiero tocar…                                               | Nota                                                              | Código                                                                                                                  |
+| ----------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Añadir un juego nuevo                                       | [[Personal/Kahoot_Pro/docs/ARQUITECTURA]]                         | `src/games/registry-server.js`, `src/catalog.js`, copiar la forma de `quien/` (usa el kit de `mesa/`)                   |
+| Aspecto general                                             | [[Personal/Kahoot_Pro/docs/DISEÑO]]                               | `src/styles.css`, `src/home/`                                                                                           |
+| Portada, catálogo, sala de espera                           | [[Personal/Kahoot_Pro/docs/DISEÑO]]                               | `src/App.jsx`, `src/home/`, `src/catalog.js`                                                                            |
+| QR y enlace para entrar                                     |                                                                   | `src/Invite.jsx`                                                                                                        |
+| Salas, conexión, guardado                                   | [[Personal/Kahoot_Pro/docs/ARQUITECTURA]]                         | `server/index.js`, `server/store.js`                                                                                    |
+| Barra superior durante la partida                           |                                                                   | `src/table.css`                                                                                                         |
+| Catan                                                       | [[Personal/Kahoot_Pro/docs/CATAN]]                                | `src/games/catan-engine.js`, `Catan.jsx`, `Island.jsx`, `catan-pieces.jsx` (piezas y objetos), `Cards.jsx`, `catan.css` |
+| Trivial                                                     | [[Personal/Kahoot_Pro/docs/PARTY]]                                | `src/games/party-engine.js`, `Trivial.jsx`, `trivial-questions.js`, `trivial-nuevas.js`, `trivial-texto.js`             |
+| Cartas contra la humanidad                                  | [[Personal/Kahoot_Pro/docs/PARTY]]                                | `src/games/party-engine.js`, `Cartas.jsx`, `cartas-mazo.js`                                                             |
+| El Impostor                                                 | [[Personal/Kahoot_Pro/docs/PARTY]]                                | `src/games/impostor-engine.js`, `Impostor.jsx`                                                                          |
+| Uno                                                         | [[Personal/Kahoot_Pro/docs/juegos/uno]]                           | `src/games/uno/`                                                                                                        |
+| Poker                                                       | [[Personal/Kahoot_Pro/docs/juegos/poker]]                         | `src/games/poker/`                                                                                                      |
+| Bingo                                                       | [[Personal/Kahoot_Pro/docs/juegos/bingo]]                         | `src/games/bingo/`                                                                                                      |
+| Mus                                                         | [[Personal/Kahoot_Pro/docs/juegos/mus]]                           | `src/games/mus/`                                                                                                        |
+| Apuesta de caballos                                         | [[Personal/Kahoot_Pro/docs/juegos/caballos]]                      | `src/games/caballos/`                                                                                                   |
+| Monopoly («El Casero»)                                      | [[Personal/Kahoot_Pro/docs/juegos/monopoly]]                      | `src/games/monopoly/`                                                                                                   |
+| Marco común de los juegos nuevos                            | [[Personal/Kahoot_Pro/docs/ARQUITECTURA]]                         | `src/games/mesa/` (barra, asientos, avisos, ayuda, final, sonido)                                                       |
+| Tres y cuatro en raya                                       | [[Personal/Kahoot_Pro/docs/juegos/nuevos]]                        | `src/games/raya/` (común), `tres/`, `cuatro/`                                                                           |
+| Hundir la flota, Quién es quién, Stratego                   | [[Personal/Kahoot_Pro/docs/juegos/nuevos]]                        | `src/games/flota/`, `quien/`, `stratego/`                                                                               |
+| Simon, Tabú, Patata, Verdad o reto                          | [[Personal/Kahoot_Pro/docs/juegos/nuevos]]                        | `src/games/simon/`, `tabu/`, `patata/`, `verdad/` (textos en `tarjetas.js`)                                             |
+| Cluedo, Intelect, Aventureros al tren                       | [[Personal/Kahoot_Pro/docs/juegos/nuevos]]                        | `src/games/cluedo/` (`caso.js`), `intelect/` (`letras.js`), `trenes/` (`mapa.js`)                                       |
+| Escape room                                                 | [[Personal/Kahoot_Pro/docs/ESCAPE_ROOM_SOLUCION]] (destripa todo) | `src/games/escape/`: `engine.js`, `guion.js` (secreto), `Escenas.jsx`, `Cerca.jsx`                                      |
+| Tapas de las cajas                                          |                                                                   | `src/home/tapas.jsx`, `tapas-nuevas.jsx`                                                                                |
+| Ajustes de la sala (puntos, tiempo…)                        | [[Personal/Kahoot_Pro/docs/ARQUITECTURA]]                         | `opciones` en `src/catalog.js`, `src/home/Sala.jsx`                                                                     |
+| Ruleta                                                      | [[Personal/Kahoot_Pro/Ju8ego Ruleta Overwatch]]                   | `src/Wheel.jsx`                                                                                                         |
+| El 40, Camavinga, cinquillo, tute, escalera, palmera, Furor | [[Personal/Kahoot_Pro/Explicación de los juegos]]                 | `src/games/Rules.jsx`                                                                                                   |
+| Baraja española o francesa                                  |                                                                   | `src/games/shared/`                                                                                                     |
+| Arrastrar cosas                                             |                                                                   | `src/games/drag.js` (lo usan Catan, Uno y Poker)                                                                        |
 
-Cada juego tiene su prueba en `tests/<juego>.test.js`. Trivial y Cartas están en `tests/party.test.js`.
+Cada juego tiene su prueba en `tests/<juego>.test.js`. Trivial y Cartas están en `tests/party.test.js`; los de la segunda tanda, en `tests/mesa.test.js`, y el escape room en `tests/escape.test.js`.
 
 **No abrir**: `node_modules`, `node_modules-interrupted`, `dist`, `.data`, `.playwright-cli`, `output`, `package-lock.json`.
 
@@ -47,12 +55,12 @@ Cada juego tiene su prueba en `tests/<juego>.test.js`. Trivial y Cartas están e
 
 - `npm run jugar`: compila y arranca. **Es el que hay que usar para jugar con móviles.**
 - `npm run dev`: para programar.
-- `npm test`: todas las pruebas (unos 7 s).
+- `npm test`: todas las pruebas (unos 15 s).
 - `node scripts/comprobar-preguntas.mjs`: abre en Wikipedia la fuente de las preguntas nuevas de Trivial.
 
 ## Git
 
-Repositorio **público**: https://github.com/Poulord/Juntados. `main` es la versión original que el dueño quiere conservar; los cambios van en `develop`. No fusionar en `main` sin que lo pida. Los commits usan el correo privado de GitHub (`…@users.noreply.github.com`), configurado solo en esta carpeta. `docs/referencias/` (la foto original) no se sube.
+Repositorio **público**: https://github.com/Poulord/Juntados. `main` es la versión original que el dueño quiere conservar; los cambios van en `develop`. Cada tanda de trabajo va en su propia rama, con commits pequeños: ahora mismo `nuevos-juegos`, salida de `develop` y **sin fusionar**. No fusionar en `main` ni en `develop` sin que lo pida. Los commits y los push se hacen desde el terminal del dueño, con su usuario. Los commits usan el correo privado de GitHub (`…@users.noreply.github.com`), configurado solo en esta carpeta. `docs/referencias/` (la foto original) no se sube.
 
 ## Decisiones del dueño
 
@@ -68,6 +76,7 @@ Repositorio **público**: https://github.com/Poulord/Juntados. `main` es la vers
 - Portada nueva, guías, ruleta y sala de espera con QR.
 - Catan con interfaz de mesa. Uno, Poker, Mus, Bingo, Caballos y Monopoly nuevos. Trivial, Cartas e Impostor rehechos.
 - En `develop`: Catan con «Atrás» por votación, tablero de colores suaves con un objeto por terreno y piezas con volumen. Trivial con 443 preguntas de tres tipos (cuatro opciones, verdadero o falso, escribir), pistas que aprueban los demás y respuestas escritas que la mesa puede dar por buenas.
+- En `nuevos-juegos`: Catan con las cartas de desarrollo usadas a la vista, puntos para ganar a elegir (5, 7, 9 o 10) y podio final. Tres categorías nuevas (En equipo, De campamento, De la tele). Trece juegos con sala: Stratego, Aventureros al tren, Cluedo, Intelect, Simon, Tabú, Quién es quién, Hundir la flota, Tres en raya, Cuatro en raya, Patata caliente, Verdad o reto y Escape room. Tres guías: La escalera, La palmera y Furor.
 - Acceso desde otros navegadores: ver abajo.
 - Si el anfitrión se va 45 segundos, otra persona conectada toma el mando. El anfitrión puede jugar por quien se desconecte.
 
@@ -83,9 +92,25 @@ Funciona en Chromium, Firefox y WebKit entrando por la IP de la red. Si aún fal
 
 ## Pendiente
 
+### Juegos sin desarrollar
+
+| Juego            | Estado                                                  | Dónde están las reglas                                                             |
+| ---------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Pasapalabra      | Aplazado por el dueño (los de la tele «consumen mucho») | [[Personal/Kahoot_Pro/Nuevos Juegos - Guia de normas y funcionamiento]], concursos |
+| Cifras y letras  | Aplazado por el dueño                                   | La misma guía                                                                      |
+| Party & Co.      | Aplazado por el dueño                                   | La misma guía                                                                      |
+| Juego de los DNI | Faltan las reglas                                       | [[Personal/Kahoot_Pro/docs/REGLAS_PENDIENTES]]                                     |
+| La Puta de Oros  | Faltan las reglas                                       | [[Personal/Kahoot_Pro/docs/REGLAS_PENDIENTES]]                                     |
+
+Los cinco salen en la portada como cajas precintadas. Para abrir una: motor, vista, prueba, `status: "play"` en el catálogo y tapa propia en `tapas-nuevas.jsx`.
+
+### Lo demás
+
 1. Probar con móviles de verdad.
-2. Reglas de La palmera, Juego de los DNI y La Puta de Oros: [[Personal/Kahoot_Pro/docs/REGLAS_PENDIENTES]].
+2. Fusionar `nuevos-juegos` en `develop` cuando el dueño dé el visto bueno.
 3. Publicarlo. GitHub Pages no puede tener las salas: hace falta un alojamiento con Node. Hay `Dockerfile`.
-4. Nombre definitivo. «Juntamos» es provisional. Si se publica, revisar el uso de marcas (Catan, Uno, Monopoly, Trivial) y el arte de las cartas de Catan, que sale de una foto del juego real y ya está en el repositorio público.
+4. Nombre definitivo. «Juntamos» es provisional. Si se publica, revisar el uso de marcas (Catan, Uno, Monopoly, Trivial, Cluedo, Stratego, Tabú, Simon…) y el arte de las cartas de Catan, que sale de una foto del juego real y ya está en el repositorio público.
+5. Más tarjetas de Verdad o reto: hay 18 por tipo y nivel, y en partidas largas se repiten.
+6. La letra de los títulos se pide a Google. Para jugar sin internet habría que incluirla en la app.
 
 Detalle de lo probado: [[Personal/Kahoot_Pro/docs/VALIDACION]].

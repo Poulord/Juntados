@@ -1,15 +1,6 @@
 # Reglas pendientes
 
-Estos tres juegos siguen como paquetes sin abrir en la web. Rellena los huecos y se podrán hacer sus guías.
-
-## La palmera
-
-Lo que ya sé: se colocan cartas sobre un vaso dejando siempre dos esquinas fuera.
-
-- ¿Qué baraja y cuántas cartas?
-- ¿Qué hace cada carta al salir?
-- ¿Cómo van los turnos?
-- ¿Qué pasa si se cae la palmera? ¿Y si no se dejan dos esquinas fuera?
+Estos dos juegos siguen como paquetes sin abrir en la web. Rellena los huecos y se podrán hacer sus guías.
 
 ## Juego de los DNI
 
@@ -25,6 +16,14 @@ La web nunca pedirá escribir un DNI real.
 - ¿Qué cartas suman o restan, y cuánto?
 - ¿Hay que seguir el palo? ¿Se pasan cartas al empezar?
 - ¿Cuándo termina la partida y quién pierde?
+
+## La palmera: hecha, con tres dudas
+
+La guía ya está en la web con las reglas de [[Personal/Kahoot_Pro/Nuevos Juegos]]. No decían cuánto vale el as, cuánto dura la norma de la sota ni si cuenta tirar una carta del corro. La guía lo presenta como algo que acordar antes de empezar.
+
+## Aplazados: Pasapalabra, Cifras y letras y Party & Co.
+
+Tienen reglas en [[Personal/Kahoot_Pro/Nuevos Juegos - Guia de normas y funcionamiento]]. Se dejaron para más adelante a petición del dueño.
 
 ## Variantes elegidas en los demás
 

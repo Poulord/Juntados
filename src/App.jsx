@@ -287,7 +287,7 @@ export default function App() {
             )}
           </section>
         )}
-        {!table && (
+        {!room && (
           <footer className="footer">
             <p>
               Las salas se borran al cerrarlas o tras un día sin moverse. Y
