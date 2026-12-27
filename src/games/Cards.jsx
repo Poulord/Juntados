@@ -347,7 +347,7 @@ export function CostCard({ stock, onPick, onHelp, onClose, canDrop }) {
     </div>
   );
 }
-export function Help() {
+export function Help({ goal = 10 }) {
   const uses = {
     road: "Une tus poblados y abre camino hacia cruces nuevos. Cinco seguidas o más pueden darte la gran ruta comercial: 2 puntos.",
     settlement:
@@ -359,7 +359,7 @@ export function Help() {
   return (
     <div className="ct-help">
       <p className="ct-lead">
-        Gana quien llega a <b>10 puntos</b> en su turno.
+        Gana quien llega a <b>{goal} puntos</b> en su turno.
       </p>
       <h3>Tu turno, en orden</h3>
       <ol>

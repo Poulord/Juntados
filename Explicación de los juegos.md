@@ -27,21 +27,5 @@ Es un juego de contar números al igual que el 40, pero con la diferencia que en
 ---
 
 ### Catan
-- Boton de ir atras con solicitud de todos los jugadores, para rehacer una accion, como el colocar donde no querias al principio de la partida, un poblado o una carretera
-	- Cambiar el tablero, para que sea mas visual, quitando las imagenes y poniendo un color y "objeto" de referencia para visualizar lo qu ees. Ademas, atenuar un poco la intensidad de colores del tablero
-	- Cambiar a un estilo mas tridimensional de los edificios, como los poblados, carreteras, ciudades , ladron etc. 
-
----
-### Trivial
-- Esta muy bien el diseño actual y como esta, solo quiero que por ahora , te voy a hacer un repositorio de github para mantener el desarrollo del projecto, y quiero que crees una nueva rama llamada develop y hagas los siguientes cambios. Para ir probando versiones sin perder la original. 
-  Del trivial, quiero mas preguntas, y ademas quiero no solo preguntas mas dificiles y ahroa que metas algunas mas internacionales (Sin pasarse, hay que mantener el origin que el juego esta pensado para gente con cultura general) y ademas, quiero que cambies algunas preguntas aprs que no todas sean de adivinar la respuetsa de las 4. Quiero que algunas peguntas sean ahora de verdadero o falso, y otras de responder sin pistas. (Además, haz un boton de slicitar ayuda, en laq ue el juego te de una pista siempre y cuando que el resto de jugadores aprueben darte una pista, para asi asegurar que la gente no se que de estancaada y pueda seguir avanzando).
-  
-  El enlace al repo es este. echo "# Juntados" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/Poulord/Juntados.git
-git push -u origin main
-
-Bueno eso es el conjunto de comandos basicos para enlazaros, pero ahi tienes de todo. Asi que metete en la carpeta del proyecto y enlazalo a github y haz estos cambios. y
+- Un historial de cartas de desarrollo usados, para poder ver lo que has usado y que tienes, y que no desaparezca visualmente. (Quiero mejorar un poco en general ese tipo de cosas visuales)
+- Poder configurar el numero de puntos necesarios para ganar la partida 5/7/9/10.

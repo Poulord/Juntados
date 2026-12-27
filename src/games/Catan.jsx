@@ -215,6 +215,8 @@ export default function Catan({ room, act }) {
     over = s.phase === "finished",
     discard = s.discard[id] || 0,
     seat = colorOf(s, id),
+    goal = s.goal || 10,
+    played = me.played || [],
     nameOf = (x) => s.players.find((p) => p.id === x)?.name;
   const [mode, setMode] = useState(""),
     [hover, setHover] = useState(null),
@@ -619,11 +621,11 @@ export default function Catan({ room, act }) {
               onClick={() =>
                 self
                   ? flash(
-                      `Tienes ${p.points} puntos. Faltan ${Math.max(0, 10 - p.points)}`,
+                      `Tienes ${p.points} puntos. Faltan ${Math.max(0, goal - p.points)}`,
                     )
                   : openTrade(p.id)
               }
-              aria-label={`${p.name}${self ? " (tú)" : ""}: ${p.points} puntos, ${p.resourceCount} materias, ${p.developmentCount} cartas de desarrollo, ruta de ${p.roadLength}, ${p.knights} caballeros${offline ? ", sin conexión" : ""}`}
+              aria-label={`${p.name}${self ? " (tú)" : ""}: ${p.points} de ${goal} puntos, ${p.resourceCount} materias, ${p.developmentCount} cartas de desarrollo, ruta de ${p.roadLength}, ${p.knights} caballeros${offline ? ", sin conexión" : ""}`}
             >
               <Piece kind="settlement" color={colorOf(s, p.id)} />
               <span className="ct-who">
@@ -649,7 +651,15 @@ export default function Catan({ room, act }) {
                 <i title="Materias en mano">{p.resourceCount}</i>
                 <i title="Cartas de desarrollo">{p.developmentCount}</i>
               </span>
-              <strong title="Puntos">{p.points}</strong>
+              <strong title="Puntos">
+                {p.points}
+                <small>/{goal}</small>
+              </strong>
+              <span className="ct-goal" aria-hidden="true">
+                {Array.from({ length: goal }, (_, i) => (
+                  <i key={i} className={i < p.points ? "ct-won" : ""} />
+                ))}
+              </span>
             </button>
           );
         })}
@@ -670,6 +680,26 @@ export default function Catan({ room, act }) {
             ))}
           </span>
           Banco
+        </button>
+        <button
+          className="ct-used"
+          onClick={() => setSheet({ type: "devs" })}
+          aria-label={`Tus cartas de desarrollo: ${played.length} jugadas y ${me.development.length} en la mano`}
+        >
+          <span className="ct-fan" aria-hidden="true">
+            {played.length ? (
+              played
+                .slice(-3)
+                .map((c, i) => (
+                  <DevArt key={played.length + "-" + i} kind={c.kind} />
+                ))
+            ) : (
+              <Piece kind="development" color={seat} />
+            )}
+          </span>
+          {played.length
+            ? `${played.length} ${played.length === 1 ? "jugada" : "jugadas"}`
+            : "Desarrollo"}
         </button>
         <button
           className={"ct-roll" + (roll ? " ct-ready" : "")}
@@ -1052,7 +1082,66 @@ export default function Catan({ room, act }) {
       )}
       {sheet?.type === "help" && (
         <Sheet title="Cómo se juega" close={() => setSheet(null)}>
-          <Help />
+          <Help goal={goal} />
+        </Sheet>
+      )}
+      {sheet?.type === "devs" && (
+        <Sheet title="Cartas de desarrollo" close={() => setSheet(null)}>
+          <h3>Las tienes en la mano</h3>
+          {me.development.length ? (
+            <div className="ct-devrow">
+              {me.development.map((c, i) => (
+                <button
+                  key={i}
+                  className="ct-devpick"
+                  onClick={() => {
+                    setChoice({});
+                    setSheet({ type: "dev", i });
+                  }}
+                >
+                  <DevArt kind={c.kind} />
+                  <small>
+                    {c.kind === "vp"
+                      ? "vale 1 punto"
+                      : c.bought >= s.round
+                        ? "recién comprada"
+                        : "sin jugar"}
+                  </small>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p>Ninguna. Se compran con piedra, trigo y oveja.</p>
+          )}
+          {[me, ...s.players.filter((p) => p.id !== id)].map((p) => (
+            <div
+              key={p.id}
+              className="ct-usedby"
+              style={{ "--seat": colorOf(s, p.id) }}
+            >
+              <h3>
+                {p.id === id ? "Ya has jugado" : `${p.name} ha jugado`}
+                {p.id !== id && p.developmentCount > 0 && !over && (
+                  <small>
+                    {" "}
+                    · le {p.developmentCount === 1 ? "queda" : "quedan"}{" "}
+                    {p.developmentCount} sin enseñar
+                  </small>
+                )}
+              </h3>
+              {p.played?.length ? (
+                <div className="ct-devrow">
+                  {p.played.map((c, i) => (
+                    <div key={i}>
+                      <DevArt kind={c.kind} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p>Nada todavía.</p>
+              )}
+            </div>
+          ))}
         </Sheet>
       )}
       {sheet?.type === "log" && (

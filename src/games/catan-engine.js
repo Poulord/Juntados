@@ -151,6 +151,7 @@ export function createCatan(players, options = {}) {
   const board = makeBoard();
   return {
     host,
+    goal: options.goal || 10,
     seq: 0,
     last: null,
     board,
@@ -159,6 +160,7 @@ export function createCatan(players, options = {}) {
       name: p.name,
       resources: empty(),
       development: [],
+      played: [],
       knights: 0,
       roadLength: 0,
       points: 0,
@@ -299,10 +301,12 @@ function updateAwards(s) {
       (s.army === p.id ? 2 : 0) +
       p.development.filter((c) => c.kind === "vp").length;
   }
-  if (!s.phase.startsWith("setup") && current(s).points >= 10) {
+  if (!s.phase.startsWith("setup") && current(s).points >= (s.goal || 10)) {
     s.winner = current(s).id;
     s.phase = "finished";
-    s.log.push(`${current(s).name} alcanza 10 puntos y gana la partida.`);
+    s.log.push(
+      `${current(s).name} alcanza ${s.goal || 10} puntos y gana la partida.`,
+    );
   }
 }
 function resumeRobber(s) {
@@ -829,6 +833,8 @@ export function reduceCatan(original, action, playerId) {
         s.freeRoads = 2;
       } else throw new Error("Carta de desarrollo desconocida.");
       p.development.splice(i, 1);
+      // Quedan a la vista de todos, como en la mesa.
+      (p.played ??= []).push({ kind: a.kind, round: s.round });
       s.playedDevelopment = true;
       s.log.push(
         `${p.name} juega ${{ knight: "un Caballero", roads: "Construcción de carreteras", plenty: "Año de abundancia", monopoly: `Monopolio de ${RESOURCE_NAMES[a.resource]}` }[a.kind]}.`,
