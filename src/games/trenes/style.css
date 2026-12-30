@@ -392,7 +392,7 @@
   color: #17130f;
   box-shadow: 0 7px 0 #17130f;
 }
-.tr-oferta > div {
+.tr-oferta > div:first-of-type {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 9px;
@@ -400,6 +400,55 @@
 }
 .mz .tr-oferta .tr-billete {
   min-height: 52px;
+}
+.tr-decide {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+/* Recogida: una tira debajo del mapa, que no tapa nada y deja elegir igual. */
+.mz .tr-recogida {
+  position: static;
+  flex: none;
+  transform: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: auto;
+  max-width: none;
+  margin: 0 12px 12px;
+  padding: 8px 12px 12px;
+  border-width: 4px;
+  border-radius: 14px;
+}
+.tr-recogida > div:first-of-type {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.mz .tr-recogida .tr-billete {
+  min-height: 44px;
+}
+.tr-recogida .tr-billete span {
+  font-size: 14px;
+}
+.tr-plan {
+  fill: none;
+  stroke: #ee4b2b;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 3 14;
+  filter: drop-shadow(0 0 2px #fff);
+  pointer-events: none;
+  animation: tr-anda 0.9s linear infinite;
+}
+@keyframes tr-anda {
+  to {
+    stroke-dashoffset: -17;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr-plan {
+    animation: none;
+  }
 }
 .mz .tr-oferta button.tr-billete[aria-pressed="true"] {
   background: #ffc629;
@@ -489,7 +538,7 @@
   .tr-cerca .tr-ciudad text {
     font-size: 17px;
   }
-  .tr-oferta > div {
+  .tr-oferta > div:first-of-type {
     gap: 6px;
   }
   .tr-oferta .tr-billete span {
@@ -502,5 +551,28 @@
   }
   .tr-oferta .tr-billete b {
     min-width: 34px;
+  }
+  /* Al elegir billetes en el móvil, el sitio es para el mapa. */
+  .tr-mirando .tr-mercado,
+  .tr-mirando .tr-botones {
+    display: none;
+  }
+  /* Sin flecha, pero sigue partiendo la línea entre las dos ciudades. */
+  .tr-recogida .tr-billete svg {
+    height: 0;
+    margin: 0;
+  }
+  .tr-recogida .tr-billete span {
+    padding: 3px 7px;
+    line-height: 1.25;
+  }
+  .mz .tr-recogida {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    margin: 0 6px 8px;
+    padding: 6px 7px 9px;
+  }
+  .tr-recogida > div:first-of-type {
+    grid-template-columns: 1fr 1fr;
   }
 }

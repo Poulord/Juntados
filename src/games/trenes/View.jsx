@@ -256,7 +256,7 @@ const dista = (x, y, [ax, ay], [bx, by]) => {
   return Math.hypot(ax + t * (bx - ax) - x, ay + t * (by - ay) - y);
 };
 
-function Mapa({ s, puede, marcadas, elegida, elegir }) {
+function Mapa({ s, puede, marcadas, planes, elegida, elegir }) {
   return (
     <svg
       viewBox={`0 0 ${ANCHO} ${ALTO}`}
@@ -427,6 +427,20 @@ function Mapa({ s, puede, marcadas, elegida, elegir }) {
           </g>
         );
       })}
+      {planes.map((id) => {
+        const { a, b } = billete(id),
+          [A, B] = [CIUDADES[a], CIUDADES[b]],
+          // Una curva suave: así no se confunde con las vías.
+          x = (A.x + B.x) / 2 + (B.y - A.y) * 0.14,
+          y = (A.y + B.y) / 2 - (B.x - A.x) * 0.14;
+        return (
+          <path
+            key={id}
+            d={`M${A.x} ${A.y}Q${x} ${y} ${B.x} ${B.y}`}
+            className="tr-plan"
+          />
+        );
+      })}
       {Object.entries(CIUDADES).map(([k, c]) => {
         const d = {
           n: [0, -15, "middle"],
@@ -484,11 +498,15 @@ export default function Trenes({ room, act }) {
     [zoom, setZoom] = useState(false),
     [hoja, setHoja] = useState(null),
     [quiero, setQuiero] = useState([]),
+    [recogida, setRecogida] = useState(false),
     [caja, tam] = useSize(),
     rollo = useRef(null),
     q = (p) => nombreDe(s, p, id),
     r = sel && ruta(sel);
-  useEffect(() => setQuiero([]), [s.oferta?.join()]);
+  useEffect(() => {
+    setQuiero([]);
+    setRecogida(false);
+  }, [s.oferta?.join()]);
   useEffect(() => {
     if (sel && s.rutas[sel]) setSel(null);
   }, [s.seq]);
@@ -669,7 +687,11 @@ export default function Trenes({ room, act }) {
         </>
       }
     >
-      <div className="tr-mesa">
+      <div
+        className={
+          "tr-mesa" + (s.oferta && !fin && recogida ? " tr-mirando" : "")
+        }
+      >
         <div className="tr-marco" ref={caja}>
           <div className={"tr-rollo" + (zoom ? " tr-cerca" : "")} ref={rollo}>
             {w > 0 && (
@@ -678,6 +700,7 @@ export default function Trenes({ room, act }) {
                   s={s}
                   puede={puede}
                   marcadas={marcadas}
+                  planes={s.oferta && !fin ? quiero : []}
                   elegida={sel}
                   elegir={(x) => {
                     if (x) suena.toque();
@@ -839,8 +862,12 @@ export default function Trenes({ room, act }) {
         )}
       </div>
       {s.oferta && !fin && (
-        <div className="tr-oferta" role="dialog" aria-label="Elige billetes">
-          <h2>¿Adónde vas?</h2>
+        <div
+          className={"tr-oferta" + (recogida ? " tr-recogida" : "")}
+          role={recogida ? "group" : "dialog"}
+          aria-label="Elige billetes"
+        >
+          {!recogida && <h2>¿Adónde vas?</h2>}
           <div>
             {s.oferta.map((b) => (
               <Billete
@@ -855,15 +882,25 @@ export default function Trenes({ room, act }) {
               />
             ))}
           </div>
-          <button
-            className="mz-boton"
-            disabled={quiero.length < Math.min(minimo, s.oferta.length)}
-            onClick={() => act({ type: "queda", billetes: quiero })}
-          >
-            {quiero.length < minimo
-              ? `Elige al menos ${minimo === 1 ? "uno" : "dos"}`
-              : `Quedarme con ${quiero.length}`}
-          </button>
+          <div className="tr-decide">
+            <button
+              type="button"
+              className="mz-boton mz-claro"
+              aria-expanded={!recogida}
+              onClick={() => setRecogida(!recogida)}
+            >
+              {recogida ? "Agrandar" : "Ver el mapa"}
+            </button>
+            <button
+              className="mz-boton"
+              disabled={quiero.length < Math.min(minimo, s.oferta.length)}
+              onClick={() => act({ type: "queda", billetes: quiero })}
+            >
+              {quiero.length < minimo
+                ? `Elige al menos ${minimo === 1 ? "uno" : "dos"}`
+                : `Quedarme con ${quiero.length}`}
+            </button>
+          </div>
         </div>
       )}
       {hoja === "billetes" && (
