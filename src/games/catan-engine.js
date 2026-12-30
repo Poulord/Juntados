@@ -303,6 +303,8 @@ function updateAwards(s) {
   }
   if (!s.phase.startsWith("setup") && current(s).points >= (s.goal || 10)) {
     s.winner = current(s).id;
+    // Por si la mesa decide seguir: se retoma justo donde se quedó.
+    s.resume = s.phase;
     s.phase = "finished";
     s.log.push(
       `${current(s).name} alcanza ${s.goal || 10} puntos y gana la partida.`,
@@ -457,6 +459,63 @@ function undoAction(original, a, id) {
     ].slice(-40),
   };
 }
+// Metas para alargar una partida acabada: por encima de lo que ya tiene cualquiera.
+export function longerGoals(s) {
+  const top = Math.max(s.goal || 10, ...s.players.map((p) => p.points));
+  return [7, 9, 10, 12, 15].filter((n) => n > top);
+}
+// Alargar la partida: alguien propone otra meta y tienen que aceptar los demás.
+function extendAction(original, a, id) {
+  const s = structuredClone(original),
+    p = s.players.find((p) => p.id === id);
+  assert(p, "No perteneces a esta partida.");
+  assert(s.phase === "finished", "La partida todavía no ha terminado.");
+  s.seq = (original.seq || 0) + 1;
+  s.last = { type: a.type, player: id };
+  if (a.type === "extend-ask") {
+    assert(!s.extend, "Ya hay una propuesta para seguir.");
+    assert(longerGoals(s).includes(a.goal), "Esa meta no vale.");
+    assert(
+      !(s.extendDenied || []).includes(id),
+      "Ya os han dicho que no. Que lo proponga otra persona.",
+    );
+    s.extend = { by: id, goal: a.goal, yes: [] };
+    return s;
+  }
+  assert(s.extend, "Nadie ha propuesto seguir.");
+  if (a.type === "extend-cancel") {
+    assert(s.extend.by === id, "Solo puede retirarla quien la propuso.");
+    s.extend = null;
+    return s;
+  }
+  assert(
+    s.extend.by !== id && !s.extend.yes.includes(id),
+    "Ya has respondido a esta propuesta.",
+  );
+  if (a.ok !== true) {
+    s.extendDenied = [...(s.extendDenied || []), s.extend.by];
+    s.extend = null;
+    s.last.type = "extend-no";
+    return s;
+  }
+  s.extend.yes.push(id);
+  s.last.type = "extend-yes";
+  if (s.extend.yes.length < s.players.length - 1) return s;
+  s.goal = s.extend.goal;
+  s.phase = s.resume || "main";
+  s.history = [];
+  s.undoDenied = [];
+  s.last = { type: "extend", player: current(s).id };
+  s.log = [
+    ...s.log,
+    `Todos de acuerdo: la partida sigue hasta ${s.goal} puntos.`,
+  ].slice(-40);
+  delete s.winner;
+  delete s.resume;
+  delete s.extend;
+  delete s.extendDenied;
+  return s;
+}
 // Si alguien se desconecta, el anfitrión puede resolver lo imprescindible de su turno.
 function autoAction(s, id) {
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -516,6 +575,14 @@ export function reduceCatan(original, action, playerId) {
         s.last = { type: "cover", player: action.player };
       return s;
     }
+    if (original.extend)
+      return extendAction(
+        original,
+        original.extend.by === action.player
+          ? { type: "extend-cancel" }
+          : { type: "extend-vote", ok: true },
+        action.player,
+      );
     let s = original;
     const start = s.turn,
       setup = s.phase.startsWith("setup");
@@ -532,6 +599,8 @@ export function reduceCatan(original, action, playerId) {
   }
   if (["undo-ask", "undo-vote", "undo-cancel"].includes(action?.type))
     return undoAction(original, action, playerId);
+  if (["extend-ask", "extend-vote", "extend-cancel"].includes(action?.type))
+    return extendAction(original, action, playerId);
   assert(
     !original.undo,
     "Primero hay que responder a la petición de volver atrás.",

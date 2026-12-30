@@ -4,6 +4,7 @@ import {
   RESOURCE_NAMES,
   COSTS,
   tradeRatio,
+  longerGoals,
 } from "./catan-engine.js";
 import Island, { colorOf, nearest, placements } from "./Island.jsx";
 import {
@@ -200,6 +201,16 @@ function announce(s, id) {
     };
   if (e.type === "undo-cancel" && !mine)
     return { title: `${name} ya no quiere volver atrás` };
+  if (e.type === "extend")
+    return {
+      title: `¡La partida sigue hasta ${s.goal}!`,
+      text: mine ? "Sigues tú." : `Sigue ${name}.`,
+      time: 2600,
+    };
+  if (e.type === "extend-no")
+    return { title: `${mine ? "Prefieres" : name + " prefiere"} dejarlo aquí` };
+  if (e.type === "extend-cancel" && !mine)
+    return { title: `${name} retira la propuesta` };
   if (e.type === "cover") return { title: `La mesa ha jugado por ${name}` };
   return null;
 }
@@ -504,6 +515,13 @@ export default function Catan({ room, act }) {
       ? s.players.filter((p) => p.id !== undo.by && !undo.yes.includes(p.id))
       : [],
     myVote = votersLeft.some((p) => p.id === id);
+  const extend = over && s.extend,
+    extendLeft = extend
+      ? s.players.filter(
+          (p) => p.id !== extend.by && !extend.yes.includes(p.id),
+        )
+      : [],
+    myExtend = extendLeft.some((p) => p.id === id);
   function askUndo() {
     if (undo) return;
     if (over) return flash("La partida ha terminado");
@@ -527,7 +545,7 @@ export default function Catan({ room, act }) {
       : s.phase === "discard"
         ? Object.keys(s.discard)
         : over
-          ? []
+          ? extendLeft.map((p) => p.id)
           : [current.id];
   const absent = waiting.find(
     (x) => room.players.find((p) => p.id === x)?.online === false,
@@ -583,7 +601,8 @@ export default function Catan({ room, act }) {
         </p>
         {absent && room.host === id && (
           <button onClick={() => act({ type: "cover", player: absent })}>
-            {nameOf(absent)} no está: jugar por su cuenta
+            {nameOf(absent)} no está:{" "}
+            {extend ? "contar como sí" : "jugar por su cuenta"}
           </button>
         )}
         <div className="ct-tools">
@@ -951,7 +970,11 @@ export default function Catan({ room, act }) {
           </div>
         )}
         {over && (
-          <div className="ct-panel ct-offer ct-final">
+          <div
+            className={
+              "ct-panel ct-offer ct-final" + (extend ? " ct-votando" : "")
+            }
+          >
             <h3>{mine ? "¡La isla es tuya!" : `¡Gana ${current.name}!`}</h3>
             <ol>
               {[...s.players]
@@ -985,6 +1008,68 @@ export default function Catan({ room, act }) {
                   </li>
                 ))}
             </ol>
+            {extend ? (
+              <div className="ct-seguir">
+                <h4>
+                  {extend.by === id
+                    ? "Propones"
+                    : `${nameOf(extend.by)} propone`}{" "}
+                  seguir hasta {extend.goal}
+                </h4>
+                <div className="ct-votes">
+                  {s.players
+                    .filter((p) => p.id !== extend.by)
+                    .map((p) => (
+                      <span key={p.id} style={{ "--seat": colorOf(s, p.id) }}>
+                        {p.id === id ? "Tú" : p.name}:{" "}
+                        {extend.yes.includes(p.id) ? "sí" : "…"}
+                      </span>
+                    ))}
+                </div>
+                <div className="ct-answers">
+                  {myExtend && (
+                    <>
+                      <button
+                        className="ct-go"
+                        onClick={() => act({ type: "extend-vote", ok: true })}
+                      >
+                        ¡Seguimos!
+                      </button>
+                      <button
+                        onClick={() => act({ type: "extend-vote", ok: false })}
+                      >
+                        Lo dejamos aquí
+                      </button>
+                    </>
+                  )}
+                  {extend.by === id && (
+                    <button onClick={() => act({ type: "extend-cancel" })}>
+                      Retirar la propuesta
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : (
+              longerGoals(s).length > 0 &&
+              !s.extendDenied?.includes(id) && (
+                <div className="ct-seguir">
+                  <h4>¿Seguimos esta misma partida?</h4>
+                  <div className="ct-metas">
+                    {longerGoals(s)
+                      .slice(0, 3)
+                      .map((n) => (
+                        <button
+                          key={n}
+                          onClick={() => act({ type: "extend-ask", goal: n })}
+                        >
+                          Hasta <b>{n}</b>
+                        </button>
+                      ))}
+                  </div>
+                  <p>Tiene que aceptar toda la mesa.</p>
+                </div>
+              )
+            )}
           </div>
         )}
         {notice && !(s.offer?.to === id && !notice.tip) && (

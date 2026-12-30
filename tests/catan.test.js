@@ -6,6 +6,7 @@ import {
   makeBoard,
   longestRoad,
   projectCatan,
+  longerGoals,
   RESOURCES,
   COSTS,
 } from "../src/games/catan-engine.js";
@@ -722,4 +723,78 @@ test("volver atrás: nunca cruza una tirada, un robo ni una carta comprada", () 
   s = act(s, { type: "end" });
   assert.equal(projectCatan(s, "a").undoable.length, 1);
   assert.ok(!JSON.stringify(projectCatan(s, "b")).includes('"history"'));
+});
+function wonGame() {
+  const s = rich();
+  s.goal = 7;
+  s.deck = ["knight"];
+  s.players[0].development = Array.from({ length: 7 }, () => ({
+    kind: "vp",
+    bought: -1,
+  }));
+  return s;
+}
+test("una partida acabada sigue con más puntos si acepta toda la mesa", () => {
+  let s = act(wonGame(), { type: "buy-development" });
+  assert.equal(s.phase, "finished");
+  const top = s.players[0].points;
+  assert.ok(longerGoals(s).every((n) => n > top && n > 7));
+  assert.throws(() => act(s, { type: "extend-ask", goal: 7 }, "b"), /meta/);
+  assert.throws(() => act(s, { type: "extend-vote", ok: true }, "b"), /Nadie/);
+  s = act(s, { type: "extend-ask", goal: 10 }, "b");
+  assert.throws(
+    () => act(s, { type: "extend-vote", ok: true }, "b"),
+    /respondido/,
+  );
+  s = act(s, { type: "extend-vote", ok: true }, "a");
+  assert.equal(s.phase, "finished");
+  s = act(s, { type: "extend-vote", ok: true }, "c");
+  assert.equal(s.phase, "main");
+  assert.equal(s.goal, 10);
+  assert.equal(s.winner, undefined);
+  assert.equal(s.extend, undefined);
+  assert.equal(s.players[s.turn].id, "a");
+  // Vuelven a taparse las manos ajenas y no se puede deshacer lo de antes.
+  const seen = projectCatan(s, "b").players.find((p) => p.id === "a");
+  assert.equal(seen.development, undefined);
+  assert.equal(seen.resources, undefined);
+  assert.deepEqual(projectCatan(s, "a").undoable, []);
+  s = act(s, { type: "end" });
+  assert.equal(s.players[s.turn].id, "b");
+  assert.equal(s.phase, "roll");
+});
+test("si alguien no quiere seguir la partida se queda acabada", () => {
+  let s = act(wonGame(), { type: "buy-development" });
+  s = act(s, { type: "extend-ask", goal: 10 }, "b");
+  s = act(s, { type: "extend-vote", ok: false }, "c");
+  assert.equal(s.phase, "finished");
+  assert.equal(s.winner, "a");
+  assert.throws(() => act(s, { type: "extend-ask", goal: 10 }, "b"), /que no/);
+  s = act(s, { type: "extend-ask", goal: 12 }, "a");
+  s = act(s, { type: "extend-cancel" }, "a");
+  assert.equal(s.extend, null);
+  assert.throws(
+    () => act(wonGame(), { type: "extend-ask", goal: 10 }, "a"),
+    /no ha terminado/,
+  );
+});
+test("al seguir se retoma lo pendiente, y se puede volver a ganar", () => {
+  let s = wonGame();
+  s.players[0].development.push({ kind: "knight", bought: -1 });
+  s.players[0].knights = 2;
+  s = act(s, { type: "development", kind: "knight" });
+  assert.equal(s.phase, "finished");
+  s = act(s, { type: "extend-ask", goal: 12 }, "a");
+  s = act(s, { type: "extend-vote", ok: true }, "b");
+  s = act(s, { type: "cover", player: "c" }, s.host);
+  assert.equal(s.phase, "robber");
+  s.players[0].development.push(
+    ...Array.from({ length: 5 }, () => ({ kind: "vp", bought: -1 })),
+  );
+  s = act(s, {
+    type: "robber",
+    tile: s.board.tiles.find((t) => t.id !== s.robber).id,
+  });
+  assert.equal(s.phase, "finished");
+  assert.equal(s.winner, "a");
 });

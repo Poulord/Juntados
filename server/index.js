@@ -122,6 +122,8 @@ function play(r, action, id) {
     r.players.map(({ id, name }) => ({ id, name })),
   );
   if (r.state.phase === "finished") r.finishedAt = Date.now();
+  // Una partida acabada puede seguir: entonces ya no hay que borrarla.
+  else delete r.finishedAt;
   persist(r, String(action.type).slice(0, 40));
   if (r.state.phase !== "finished") return;
   const finishedAt = r.finishedAt;
