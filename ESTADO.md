@@ -109,7 +109,7 @@ Los cinco salen en la portada como cajas precintadas. Para abrir una: motor, vis
 
 1. Probar con móviles de verdad.
 2. Peticiones del dueño en «Explicación de los juegos»: seguir una partida de Catan con más puntos si todos aceptan, y poder ocultar el panel inicial de rutas de Aventureros al tren para ver el mapa.
-3. Publicarlo. `nuevos-juegos` ya está en `develop` y `main`. La rama `github-pages` prepara la web para Pages; falta activarlo en GitHub, pasarla a `main` y alojar el servidor de salas (sin él, solo guías, ruleta, enlaces y el Impostor de un móvil).
+3. Alojar el servidor de salas. La web se publica sola en GitHub Pages (`https://poulord.github.io/Juntados/`) cada vez que cambia `main`, pero sin servidor solo hay guías, ruleta, enlaces y el Impostor de un móvil. En GitHub, «Source» debe ser «GitHub Actions»: con «Deploy from a branch» sale el código sin compilar y la página no abre.
 4. Nombre definitivo. «Juntamos» es provisional. Si se publica, revisar el uso de marcas (Catan, Uno, Monopoly, Trivial, Cluedo, Stratego, Tabú, Simon…) y el arte de las cartas de Catan, que sale de una foto del juego real y ya está en el repositorio público.
 5. Más tarjetas de Verdad o reto: hay 18 por tipo y nivel, y en partidas largas se repiten.
 6. La letra de los títulos se pide a Google. Para jugar sin internet habría que incluirla en la app.
