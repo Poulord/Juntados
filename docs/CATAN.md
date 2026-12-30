@@ -37,6 +37,7 @@ La mesa admite **3–4 personas** y sigue las reglas del [juego base de Catan](h
 - Abundancia comprueba existencias y obtiene dos cartas, o el total disponible si el banco ya no tiene dos. Monopolio recoge todo el recurso elegido de los rivales.
 - Ruta más larga calculada como recorrido sin repetir aristas, incluyendo bucles y cortes por poblados rivales. Mínimo cinco; empates conservan el titular existente, salvo que haya dejado de cumplir el máximo. Mayor ejército desde tres caballeros y transferencia al superarlo.
 - Diez puntos durante el propio turno producen victoria inmediata. Los puntos ocultos comprados ese mismo turno cuentan. Tras finalizar se revelan las manos.
+- Seguir una partida acabada: cualquiera propone otra meta en el podio (`extend-ask`; metas en `longerGoals`) y tienen que aceptar los demás (`extend-vote`). Se retoma justo donde se quedó, sin poder deshacer lo anterior. Un «no» deja la partida acabada y esa persona ya no puede volver a proponer. El anfitrión puede contar como sí a quien esté desconectado. Al terminar se enseñan las manos: quien siga jugando ya las habrá visto.
 
 ## Privacidad, recuperación y controles
 

@@ -78,6 +78,7 @@ Repositorio **público**: https://github.com/Poulord/Juntados. `main` es la vers
 - Catan con interfaz de mesa. Uno, Poker, Mus, Bingo, Caballos y Monopoly nuevos. Trivial, Cartas e Impostor rehechos.
 - En `develop`: Catan con «Atrás» por votación, tablero de colores suaves con un objeto por terreno y piezas con volumen. Trivial con 443 preguntas de tres tipos (cuatro opciones, verdadero o falso, escribir), pistas que aprueban los demás y respuestas escritas que la mesa puede dar por buenas.
 - En `nuevos-juegos`: Catan con las cartas de desarrollo usadas a la vista, puntos para ganar a elegir (5, 7, 9 o 10) y podio final. Tres categorías nuevas (En equipo, De campamento, De la tele). Trece juegos con sala: Stratego, Aventureros al tren, Cluedo, Intelect, Simon, Tabú, Quién es quién, Hundir la flota, Tres en raya, Cuatro en raya, Patata caliente, Verdad o reto y Escape room. Tres guías: La escalera, La palmera y Furor.
+- 30-12-2026, en `develop`: una partida acabada de Catan puede seguir con más puntos si acepta toda la mesa, y en Aventureros al tren el panel de billetes se recoge («Ver el mapa») a una tira que no tapa nada y dibuja los destinos marcados.
 - Acceso desde otros navegadores: ver abajo.
 - Si el anfitrión se va 45 segundos, otra persona conectada toma el mando. El anfitrión puede jugar por quien se desconecte.
 
@@ -108,8 +109,7 @@ Los cinco salen en la portada como cajas precintadas. Para abrir una: motor, vis
 ### Lo demás
 
 1. Probar con móviles de verdad.
-2. Peticiones del dueño en «Explicación de los juegos»: seguir una partida de Catan con más puntos si todos aceptan, y poder ocultar el panel inicial de rutas de Aventureros al tren para ver el mapa.
-3. Publicado el 30-12-2026: web en GitHub Pages (`https://poulord.github.io/Juntados/`) y servidor de salas en Render Free (`https://juntados.onrender.com`), los dos desde `main`. La web sabe dónde está el servidor por la variable `SERVER_URL` de GitHub Actions. En GitHub, «Source» debe ser «GitHub Actions»: con «Deploy from a branch» sale el código sin compilar.
+2. Publicado el 30-12-2026: web en GitHub Pages (`https://poulord.github.io/Juntados/`) y servidor de salas en Render Free (`https://juntados.onrender.com`), los dos desde `main`. La web sabe dónde está el servidor por la variable `SERVER_URL` de GitHub Actions. En GitHub, «Source» debe ser «GitHub Actions»: con «Deploy from a branch» sale el código sin compilar.
    - Decidido: un solo repositorio para web y servidor (comparten 18 archivos).
    - Hecho: límite de salas (`MAX_ROOMS`), avisos de «despertando las salas» y borrador de `render.yaml`. Probado con web y servidor en direcciones distintas.
    - Medido en el PC del dueño, con Uno de 4: 100 personas a la vez, 6 % de un núcleo, 77 MB y 5 ms de respuesta; 240 personas, 15 %, 104 MB y 6 ms.
@@ -122,8 +122,8 @@ Los cinco salen en la portada como cajas precintadas. Para abrir una: motor, vis
    - Revisado el 30-12-2026: ni claves, ni `.env`, ni datos personales en el repositorio o su historial. Los secretos van en Render o en GitHub Secrets, nunca en el código ni en variables `VITE_`.
    - Falta: probar con móviles y con el servidor dormido.
    - Ojo: las salas se guardan en un archivo local. Donde el disco no sea permanente, un reinicio borra las partidas.
-4. Nombre definitivo. «Juntamos» es provisional. Si se publica, revisar el uso de marcas (Catan, Uno, Monopoly, Trivial, Cluedo, Stratego, Tabú, Simon…) y el arte de las cartas de Catan, que sale de una foto del juego real y ya está en el repositorio público.
-5. Más tarjetas de Verdad o reto: hay 18 por tipo y nivel, y en partidas largas se repiten.
-6. La letra de los títulos se pide a Google. Para jugar sin internet habría que incluirla en la app.
+3. Nombre definitivo. «Juntamos» es provisional. Si se publica, revisar el uso de marcas (Catan, Uno, Monopoly, Trivial, Cluedo, Stratego, Tabú, Simon…) y el arte de las cartas de Catan, que sale de una foto del juego real y ya está en el repositorio público.
+4. Más tarjetas de Verdad o reto: hay 18 por tipo y nivel, y en partidas largas se repiten.
+5. La letra de los títulos se pide a Google. Para jugar sin internet habría que incluirla en la app.
 
 Detalle de lo probado: [[Personal/Kahoot_Pro/docs/VALIDACION]].
