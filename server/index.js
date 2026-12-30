@@ -186,6 +186,8 @@ io.on("connection", (socket) => {
     tokens.set(socket.id, i);
     socket.join(r.code);
     emit(r);
+    // Tras un reinicio nadie se ha «desconectado»: el relevo se programa al volver.
+    if (r.host !== p.id) setTimeout(() => passHost(r.code), HOST_GRACE).unref();
     return { session: i, room: projection(r, p.id) };
   }
   handle("create", (p) => {
