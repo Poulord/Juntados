@@ -109,7 +109,12 @@ Los cinco salen en la portada como cajas precintadas. Para abrir una: motor, vis
 
 1. Probar con móviles de verdad.
 2. Peticiones del dueño en «Explicación de los juegos»: seguir una partida de Catan con más puntos si todos aceptan, y poder ocultar el panel inicial de rutas de Aventureros al tren para ver el mapa.
-3. Alojar el servidor de salas. La web se publica sola en GitHub Pages (`https://poulord.github.io/Juntados/`) cada vez que cambia `main`, pero sin servidor solo hay guías, ruleta, enlaces y el Impostor de un móvil. En GitHub, «Source» debe ser «GitHub Actions»: con «Deploy from a branch» sale el código sin compilar y la página no abre.
+3. Alojar el servidor de salas. La web se publica sola en GitHub Pages (`https://poulord.github.io/Juntados/`) cada vez que cambia `main`; sin servidor solo hay guías, ruleta, enlaces y el Impostor de un móvil. En GitHub, «Source» debe ser «GitHub Actions»: con «Deploy from a branch» sale el código sin compilar.
+   - Decidido: un solo repositorio para web y servidor (comparten 18 archivos).
+   - Hecho en la rama `servidor-render`: límite de salas (`MAX_ROOMS`), avisos de «despertando las salas» y borrador de `render.yaml`. Probado con web y servidor en direcciones distintas.
+   - Medido en el PC del dueño, con Uno de 4: 100 personas a la vez, 6 % de un núcleo, 77 MB y 5 ms de respuesta; 240 personas, 15 %, 104 MB y 6 ms.
+   - Falta: elegir alojamiento (se están comparando los gratuitos; Render no es definitivo), crear el servicio, poner `SERVER_URL` en GitHub y medir la latencia real.
+   - Ojo: las salas se guardan en un archivo local. Donde el disco no sea permanente, un reinicio borra las partidas.
 4. Nombre definitivo. «Juntamos» es provisional. Si se publica, revisar el uso de marcas (Catan, Uno, Monopoly, Trivial, Cluedo, Stratego, Tabú, Simon…) y el arte de las cartas de Catan, que sale de una foto del juego real y ya está en el repositorio público.
 5. Más tarjetas de Verdad o reto: hay 18 por tipo y nivel, y en partidas largas se repiten.
 6. La letra de los títulos se pide a Google. Para jugar sin internet habría que incluirla en la app.
