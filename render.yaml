@@ -1,0 +1,27 @@
+# Servidor de salas en Render. La web sale en GitHub Pages y se conecta a este.
+services:
+  - type: web
+    name: juntamos-salas
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # Cada despliegue borra las partidas en curso: solo si pasan las pruebas y
+    # nunca por cambiar notas.
+    autoDeployTrigger: checksPass
+    buildFilter:
+      ignoredPaths:
+        - "**/*.md"
+        - docs/**
+        - tests/**
+        - .github/**
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: ALLOWED_ORIGIN
+        value: https://poulord.github.io
+      - key: MAX_ROOMS
+        value: "40"

@@ -49,14 +49,16 @@ npm test
 
 Cómo está montado y cómo añadir un juego: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Aspecto: [docs/DISEÑO.md](docs/DISEÑO.md). Qué se ha probado: [docs/VALIDACION.md](docs/VALIDACION.md).
 
-Variables opcionales: `PORT` (3000), `DATA_DIR` (`.data`), `ALLOWED_ORIGIN` y, al compilar, `VITE_SERVER_URL` si el servidor vive en otro dominio. Una sola copia del servidor por carpeta de datos.
+Variables opcionales: `PORT` (3000), `DATA_DIR` (`.data`), `ALLOWED_ORIGIN`, `MAX_ROOMS` (200) y, al compilar, `VITE_SERVER_URL` si el servidor vive en otro dominio. Una sola copia del servidor por carpeta de datos.
 
 ## Publicar
 
 GitHub Pages sirve la web, pero no las salas: esas necesitan el servidor de Node. `.github/workflows/pages.yml` pasa las pruebas y compila en `develop` y `github-pages`, y publica al llegar a `main`.
 
 1. En GitHub: Settings → Pages → Source → «GitHub Actions». La web saldrá en `https://poulord.github.io/Juntados/` con las guías, la ruleta, los enlaces y El Impostor de un solo móvil.
-2. Para tener salas, aloja el servidor aparte (hay un `Dockerfile`, con los datos en `/app/.data`) con `ALLOWED_ORIGIN=https://poulord.github.io`.
+2. Salas: en [Render](https://dashboard.render.com), New → Blueprint, y elige este repositorio. `render.yaml` ya lo trae todo: servidor gratis en Fráncfort, web permitida y máximo de 40 salas. En otro alojamiento, usa el `Dockerfile` con `ALLOWED_ORIGIN=https://poulord.github.io`.
 3. En GitHub: Settings → Secrets and variables → Actions → Variables, crea `SERVER_URL` con la dirección `https://` del servidor y vuelve a lanzar el flujo.
+
+En el plan gratis de Render, el servidor se duerme tras 15 minutos sin nadie y tarda cerca de un minuto en despertar. Al dormirse, reiniciarse o actualizarse se pierden las partidas.
 
 Ese mismo servidor también sirve la web entera por su cuenta, sin Pages.
