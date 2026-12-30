@@ -290,7 +290,8 @@ test("la proyección no enseña manos, mazo ni cartas robadas", () => {
     const v = engine.project(s, id);
     assert.equal(typeof v.deck, "number");
     for (const p of v.players) assert.equal(!!p.hand, p.id === id);
-    assert.ok(v.events.every((e) => !e.cards));
+    // Cada cual ve lo que ha robado (un +2 de salida, por ejemplo), nunca lo ajeno.
+    assert.ok(v.events.every((e) => !e.cards || e.by === id));
   }
   assert.ok(engine.project(s, "p0").events.some((e) => e.cards));
 });

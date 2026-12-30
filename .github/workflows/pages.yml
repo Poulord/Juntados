@@ -18,12 +18,13 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: npm test
       - run: npm run build
         env:
           VITE_PAGES: "1"
           # Settings > Secrets and variables > Actions > Variables
           VITE_SERVER_URL: ${{ vars.SERVER_URL }}
+      # Después de compilar: la prueba del servidor abre la web de dist.
+      - run: npm test
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

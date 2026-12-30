@@ -318,6 +318,11 @@ test(
         "/server/index.js",
       ]) {
         const response = await fetch(`http://localhost:${port}${route}`);
+        // Recién clonado aún no hay partidas guardadas: sale la portada.
+        if (!fs.existsSync("." + route)) {
+          assert.match(await response.text(), /<div id="root">/);
+          continue;
+        }
         assert.equal(
           response.status,
           403,
