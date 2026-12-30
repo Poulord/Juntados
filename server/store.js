@@ -1,6 +1,18 @@
 import fs from "node:fs";
 import path from "node:path";
 export const MAX_AGE = 24 * 60 * 60 * 1000;
+// Hace sitio para una sala más: si están todas ocupadas, quita la más antigua
+// que lleve media hora sin nadie. Devuelve false si no hay ninguna así.
+export function hueco(rooms, max, conGente, now = Date.now()) {
+  const codes = Object.keys(rooms);
+  if (codes.length < max) return true;
+  const libre = codes
+    .filter((c) => !conGente(c) && now - rooms[c].updated > 30 * 60 * 1000)
+    .sort((a, b) => rooms[a].updated - rooms[b].updated)[0];
+  if (!libre) return false;
+  delete rooms[libre];
+  return true;
+}
 export function createStore(directory) {
   fs.mkdirSync(directory, { recursive: true });
   const file = path.join(directory, "rooms.json");

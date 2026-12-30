@@ -207,7 +207,9 @@ export default function App() {
               <p className="sin-linea" role="status">
                 {sinSalas
                   ? "Aquí solo hay guías y ruleta: las salas aún no están en línea."
-                  : "Buscando el servidor de salas…"}
+                  : servidor
+                    ? "Despertando las salas: tarda hasta un minuto."
+                    : "Buscando el servidor de salas…"}
               </p>
             )}
           </header>
@@ -412,8 +414,11 @@ export default function App() {
                   </button>
                   {!connected && (
                     <p className="entrada-aviso" role="status">
-                      No llegamos al servidor de salas.
-                      {modal.type === "join" &&
+                      {servidor
+                        ? "Las salas se duermen cuando nadie juega. Dales un minuto: esto se conecta solo."
+                        : "No llegamos al servidor de salas."}
+                      {!servidor &&
+                        modal.type === "join" &&
                         " Comprueba que estás en la misma Wi-Fi que quien ha creado la sala."}{" "}
                       <button
                         className="button ghost"

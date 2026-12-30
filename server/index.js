@@ -6,7 +6,7 @@ import { randomUUID, randomInt } from "node:crypto";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { createStore } from "./store.js";
+import { createStore, hueco } from "./store.js";
 import { engines } from "../src/games/registry-server.js";
 import { games } from "../src/catalog.js";
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -31,6 +31,7 @@ const app = express(),
   });
 const store = createStore(process.env.DATA_DIR || path.join(root, ".data"));
 const tokens = new Map();
+const MAX_ROOMS = Number(process.env.MAX_ROOMS) || 200;
 function debug(event) {
   if (production) return;
   const file = path.join(
@@ -192,6 +193,10 @@ io.on("connection", (socket) => {
       throw Error("Sal de tu sala antes de crear otra.");
     if (!Object.hasOwn(engines, String(p.game)) || !name(p.name))
       throw Error("Elige juego y apodo.");
+    const conGente = (code) =>
+      [...tokens.values()].some((t) => t.code === code);
+    if (!hueco(store.rooms, MAX_ROOMS, conGente))
+      throw Error("Ahora mismo no caben más salas. Prueba en un rato.");
     let code;
     do {
       code = String(randomInt(100000, 1000000));
