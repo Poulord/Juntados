@@ -10,7 +10,8 @@ import Tapa from "./home/tapas.jsx";
 import Atasco from "./home/Atasco.jsx";
 import "./table.css";
 import { read, tabStore, preferences } from "./storage.js";
-const socket = io(import.meta.env.VITE_SERVER_URL || undefined, {
+import { servidor, sinSalas } from "./servidor.js";
+const socket = io(servidor, {
   autoConnect: false,
   tryAllTransports: true,
   timeout: 8000,
@@ -34,6 +35,7 @@ export default function App() {
     [original, setOriginal] = useState(false);
   const notify = (t) => setToast(t);
   useEffect(() => {
+    if (sinSalas) return;
     if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname))
       fetch("/api/lan")
         .then((r) => r.json())
@@ -203,7 +205,9 @@ export default function App() {
             </a>
             {!connected && (
               <p className="sin-linea" role="status">
-                Buscando el servidor de salas…
+                {sinSalas
+                  ? "Aquí solo hay guías y ruleta: las salas aún no están en línea."
+                  : "Buscando el servidor de salas…"}
               </p>
             )}
           </header>
@@ -347,73 +351,81 @@ export default function App() {
                 ))}
               </ol>
             )}
-            {["play", "join"].includes(modal.type) && !original && (
-              <form
-                className="entrada"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  send(modal.type === "join" ? "join" : "create", {
-                    name,
-                    code,
-                    game: selected?.id,
-                  });
-                }}
-              >
-                {modal.type === "join" && (
-                  <label className="field campo-codigo">
-                    Código de la sala
+            {sinSalas && ["play", "join"].includes(modal.type) && !original && (
+              <p className="precinto">
+                Este juego necesita el servidor de salas, que aún no está en
+                línea.
+              </p>
+            )}
+            {!sinSalas &&
+              ["play", "join"].includes(modal.type) &&
+              !original && (
+                <form
+                  className="entrada"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    send(modal.type === "join" ? "join" : "create", {
+                      name,
+                      code,
+                      game: selected?.id,
+                    });
+                  }}
+                >
+                  {modal.type === "join" && (
+                    <label className="field campo-codigo">
+                      Código de la sala
+                      <input
+                        required
+                        inputMode="numeric"
+                        autoComplete="off"
+                        pattern="[0-9]{6}"
+                        title="Son seis cifras"
+                        value={code}
+                        onChange={(e) =>
+                          setCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                        }
+                        placeholder="123456"
+                      />
+                    </label>
+                  )}
+                  <label className="field">
+                    Tu apodo
                     <input
                       required
-                      inputMode="numeric"
-                      autoComplete="off"
-                      pattern="[0-9]{6}"
-                      title="Son seis cifras"
-                      value={code}
-                      onChange={(e) =>
-                        setCode(e.target.value.replace(/\D/g, "").slice(0, 6))
-                      }
-                      placeholder="123456"
+                      maxLength={24}
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="El que verán los demás"
+                      autoComplete="nickname"
                     />
                   </label>
-                )}
-                <label className="field">
-                  Tu apodo
-                  <input
-                    required
-                    maxLength={24}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="El que verán los demás"
-                    autoComplete="nickname"
-                  />
-                </label>
-                <button
-                  disabled={busy || !connected}
-                  className="button primary grande"
-                  type="submit"
-                >
-                  {busy || !connected
-                    ? "Conectando…"
-                    : modal.type === "join"
-                      ? "Entrar en la sala"
-                      : "Crear la sala"}
-                </button>
-                {!connected && (
-                  <p className="entrada-aviso" role="status">
-                    No llegamos al servidor de salas.
-                    {modal.type === "join" &&
-                      " Comprueba que estás en la misma Wi-Fi que quien ha creado la sala."}{" "}
-                    <button
-                      className="button ghost"
-                      type="button"
-                      onClick={() => socket.disconnect().connect()}
-                    >
-                      Reintentar
-                    </button>
-                  </p>
-                )}
-              </form>
-            )}
+                  <button
+                    disabled={busy || !connected}
+                    className="button primary grande"
+                    type="submit"
+                  >
+                    {busy || !connected
+                      ? "Conectando…"
+                      : modal.type === "join"
+                        ? "Entrar en la sala"
+                        : "Crear la sala"}
+                  </button>
+                  {!connected && (
+                    <p className="entrada-aviso" role="status">
+                      No llegamos al servidor de salas.
+                      {modal.type === "join" &&
+                        " Comprueba que estás en la misma Wi-Fi que quien ha creado la sala."}{" "}
+                      <button
+                        className="button ghost"
+                        type="button"
+                        onClick={() => socket.disconnect().connect()}
+                      >
+                        Reintentar
+                      </button>
+                    </p>
+                  )}
+                </form>
+              )}
             {selected?.id === "impostor" && modal.type === "play" && (
               <button
                 type="button"

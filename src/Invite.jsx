@@ -3,7 +3,11 @@ import qrcode from "qrcode-generator";
 
 // Un enlace completo (con http://) evita que cada navegador interprete la dirección a su manera.
 export default function Invite({ code, origin, notify }) {
-  const url = (origin || location.origin) + "/?sala=" + code;
+  // La web puede vivir en una subcarpeta (GitHub Pages: /Juntados/).
+  const url =
+    (origin ? origin + "/" : new URL(".", location.href).href) +
+    "?sala=" +
+    code;
   const local = /\/\/(localhost|127\.|\[::1\])/.test(url);
   const { path, size } = useMemo(() => {
     const qr = qrcode(0, "M");
