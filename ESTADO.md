@@ -109,7 +109,7 @@ Los cinco salen en la portada como cajas precintadas. Para abrir una: motor, vis
 
 1. Probar con móviles de verdad.
 2. Peticiones del dueño en «Explicación de los juegos»: seguir una partida de Catan con más puntos si todos aceptan, y poder ocultar el panel inicial de rutas de Aventureros al tren para ver el mapa.
-3. Alojar el servidor de salas. La web se publica sola en GitHub Pages (`https://poulord.github.io/Juntados/`) cada vez que cambia `main`; sin servidor solo hay guías, ruleta, enlaces y el Impostor de un móvil. En GitHub, «Source» debe ser «GitHub Actions»: con «Deploy from a branch» sale el código sin compilar.
+3. Publicado el 30-12-2026: web en GitHub Pages (`https://poulord.github.io/Juntados/`) y servidor de salas en Render Free (`https://juntados.onrender.com`), los dos desde `main`. La web sabe dónde está el servidor por la variable `SERVER_URL` de GitHub Actions. En GitHub, «Source» debe ser «GitHub Actions»: con «Deploy from a branch» sale el código sin compilar.
    - Decidido: un solo repositorio para web y servidor (comparten 18 archivos).
    - Hecho en la rama `servidor-render`: límite de salas (`MAX_ROOMS`), avisos de «despertando las salas» y borrador de `render.yaml`. Probado con web y servidor en direcciones distintas.
    - Medido en el PC del dueño, con Uno de 4: 100 personas a la vez, 6 % de un núcleo, 77 MB y 5 ms de respuesta; 240 personas, 15 %, 104 MB y 6 ms.
@@ -118,7 +118,8 @@ Los cinco salen en la portada como cajas precintadas. Para abrir una: motor, vis
      - Railway Free: 5 $ de uso al mes sin tarjeta, 1 vCPU, 0,5 GB y disco de 0,5 GB que conserva las partidas. Unas 200 a la vez. No deja elegir región y su soporte dice que en Europa no despliega de 8 a 20 h. Habría que quitar `VOLUME` del `Dockerfile`.
      - Descartados: Fly.io y Northflank (piden tarjeta), Cloud Run (cobra por conexión abierta), Oracle (retira máquinas ociosas), Cloudflare (reescribir la conexión), Vercel y Netlify (sin conexiones largas).
      - Cambiar de uno a otro es cambiar `SERVER_URL`. A partir de unas 100 personas, guardar por sala en Redis o Postgres; varias copias del servidor, solo pasadas las 1.000.
-   - Falta: que el dueño elija alojamiento, crear el servicio, poner `SERVER_URL` en GitHub y medir la latencia real.
+   - Probado en la web publicada: dos navegadores juegan un Tres en raya entero. Uno de 4 contra Render: 60 jugadas, mediana 217 ms, máximo 599 ms (quizá con VPN).
+   - Falta: fusionar `servidor-render` en `develop` y `main` (límite de salas, avisos de «despertando» y relevo de anfitrión), y probar con móviles y con el servidor dormido.
    - Ojo: las salas se guardan en un archivo local. Donde el disco no sea permanente, un reinicio borra las partidas.
 4. Nombre definitivo. «Juntamos» es provisional. Si se publica, revisar el uso de marcas (Catan, Uno, Monopoly, Trivial, Cluedo, Stratego, Tabú, Simon…) y el arte de las cartas de Catan, que sale de una foto del juego real y ya está en el repositorio público.
 5. Más tarjetas de Verdad o reto: hay 18 por tipo y nivel, y en partidas largas se repiten.
