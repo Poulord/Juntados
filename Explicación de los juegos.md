@@ -29,3 +29,10 @@ Es un juego de contar números al igual que el 40, pero con la diferencia que en
 ### Catan
 - Un historial de cartas de desarrollo usados, para poder ver lo que has usado y que tienes, y que no desaparezca visualmente. (Quiero mejorar un poco en general ese tipo de cosas visuales)
 - Poder configurar el numero de puntos necesarios para ganar la partida 5/7/9/10.
+
+- Posibilidad de continuar una partida una vez que se ha acabado y poner u n nuevo margen para ganar, como por ejemplo que alguien gane a 7 puntos y que ahora se pongo la victoria a 10 puntos si todos los jugadores aceptan
+
+---
+### Viajeros al Tren
+- En la interfaz de ordenador, al principio de la partida cunado tienes que elegir dos rutas al menos, no se deja quitar esa interfaz para ver el mapa, lo cual dificulta saber que estrategia seguir por el tablero. Por lo cual, deberia de haber un boton de ocultar ese panel, para poder ver el mapa y saber que rutas elegir
+  ![[Apuntes/Adjuntos/Pasted image 20261227213840.png]]
