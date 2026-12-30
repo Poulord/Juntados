@@ -1,7 +1,7 @@
 ---
 tipo: estado
 tags: [proyecto, juegos, memoria]
-actualizado: 2026-12-27
+actualizado: 2026-12-30
 ---
 
 # Estado de Juntamos
@@ -21,6 +21,7 @@ No leas la carpeta entera. Abre la nota y, si hace falta, el archivo.
 | Añadir un juego nuevo                                       | [[Personal/Kahoot_Pro/docs/ARQUITECTURA]]                         | `src/games/registry-server.js`, `src/catalog.js`, copiar la forma de `quien/` (usa el kit de `mesa/`)                   |
 | Aspecto general                                             | [[Personal/Kahoot_Pro/docs/DISEÑO]]                               | `src/styles.css`, `src/home/`                                                                                           |
 | Portada, catálogo, sala de espera                           | [[Personal/Kahoot_Pro/docs/DISEÑO]]                               | `src/App.jsx`, `src/home/`, `src/catalog.js`                                                                            |
+| Publicar en GitHub Pages                                    | README, «Publicar»                                                | `.github/workflows/pages.yml`, `src/servidor.js`                                                                        |
 | QR y enlace para entrar                                     |                                                                   | `src/Invite.jsx`                                                                                                        |
 | Salas, conexión, guardado                                   | [[Personal/Kahoot_Pro/docs/ARQUITECTURA]]                         | `server/index.js`, `server/store.js`                                                                                    |
 | Barra superior durante la partida                           |                                                                   | `src/table.css`                                                                                                         |
@@ -107,8 +108,8 @@ Los cinco salen en la portada como cajas precintadas. Para abrir una: motor, vis
 ### Lo demás
 
 1. Probar con móviles de verdad.
-2. Fusionar `nuevos-juegos` en `develop` cuando el dueño dé el visto bueno.
-3. Publicarlo. GitHub Pages no puede tener las salas: hace falta un alojamiento con Node. Hay `Dockerfile`.
+2. Peticiones del dueño en «Explicación de los juegos»: seguir una partida de Catan con más puntos si todos aceptan, y poder ocultar el panel inicial de rutas de Aventureros al tren para ver el mapa.
+3. Publicarlo. `nuevos-juegos` ya está en `develop` y `main`. La rama `github-pages` prepara la web para Pages; falta activarlo en GitHub, pasarla a `main` y alojar el servidor de salas (sin él, solo guías, ruleta, enlaces y el Impostor de un móvil).
 4. Nombre definitivo. «Juntamos» es provisional. Si se publica, revisar el uso de marcas (Catan, Uno, Monopoly, Trivial, Cluedo, Stratego, Tabú, Simon…) y el arte de las cartas de Catan, que sale de una foto del juego real y ya está en el repositorio público.
 5. Más tarjetas de Verdad o reto: hay 18 por tipo y nivel, y en partidas largas se repiten.
 6. La letra de los títulos se pide a Google. Para jugar sin internet habría que incluirla en la app.

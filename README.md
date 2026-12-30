@@ -53,4 +53,10 @@ Variables opcionales: `PORT` (3000), `DATA_DIR` (`.data`), `ALLOWED_ORIGIN` y, a
 
 ## Publicar
 
-GitHub Pages solo sirve páginas estáticas: valdría para el catálogo, pero no para las salas. Lo más sencillo es un alojamiento con Node o Docker que sirva todo junto. Hay un `Dockerfile` listo, con los datos en `/app/.data`. Todavía no está publicado en ningún sitio.
+GitHub Pages sirve la web, pero no las salas: esas necesitan el servidor de Node. `.github/workflows/pages.yml` pasa las pruebas y compila en `develop` y `github-pages`, y publica al llegar a `main`.
+
+1. En GitHub: Settings → Pages → Source → «GitHub Actions». La web saldrá en `https://poulord.github.io/Juntados/` con las guías, la ruleta, los enlaces y El Impostor de un solo móvil.
+2. Para tener salas, aloja el servidor aparte (hay un `Dockerfile`, con los datos en `/app/.data`) con `ALLOWED_ORIGIN=https://poulord.github.io`.
+3. En GitHub: Settings → Secrets and variables → Actions → Variables, crea `SERVER_URL` con la dirección `https://` del servidor y vuelve a lanzar el flujo.
+
+Ese mismo servidor también sirve la web entera por su cuenta, sin Pages.
